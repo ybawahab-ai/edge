@@ -1,0 +1,13 @@
+# Edge — daily brain training
+
+A 5 to 10 minute daily brain-training session with 12 adaptive games: Split Focus, Dual N-Back, Arrow Storm, Rule Switch, Number Logic, Word Pairs, Turn & Match, Glow Trail, Swarm Watch, Rule Hunter, Missing Piece and Odd One Out. Plus untrained benchmarks every 4 weeks, a daily check-in, and progress charts.
+
+This is the web version of the Edge app that also lives as a Claude artifact. It works offline once opened, and can be installed to the home screen (Chrome menu, then Install app).
+
+## Your data
+- Saved on this device in two places (localStorage `edge.v1` and IndexedDB `edge`). Nothing is sent anywhere.
+- Backups use the same format as the Claude version, so a backup from either one restores into the other. Restoring merges: nothing you already have is deleted.
+- The Claude version syncs across devices through your Claude account. This web version doesn't sync; use Download backup and Restore to move progress.
+
+## How it's built
+`index.html` is generated from the artifact's HTML (`tools/artifact.html`) by `tools/build.sh`, which runs `tools/build_web.py` (swaps Claude-only parts for web ones: IndexedDB copy, file downloads, service worker, self-hosted fonts) and stamps a version into `index.html` and `sw.js`. `tools/patch.py`, `new.js` and `new.css` added the four December 2026 games to the artifact.

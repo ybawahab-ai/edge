@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0E13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Edge — daily brain training</title>
+<meta name="description" content="Edge: a 5 to 10 minute daily brain-training session.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#0B0E13;--card:#131820;--card2:#1A212C;--line:#252E3C;--tx:#E9EEF6;--mu:#8D99AE;--dim:#5C6779;
+  --ac:#7CF2C6;--ok:#4ADE80;--bad:#FF6B6B;--warn:#FFB454;
+  --split:#7CF2C6;--nback:#8AB4FF;--flanker:#FF8FA3;--switch:#FFB454;--series:#C5A3FF;--pairs:#6EE7F9;--bench:#F5F5F5;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,sans-serif;overscroll-behavior:none}
+body{-webkit-font-smoothing:antialiased}
+#app{min-height:100%;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 96px) calc(env(safe-area-inset-left) + 16px)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
+h1{font-size:28px;margin:2px 0 0}
+h2{font-size:26px;margin:8px 0 4px}
+h3{font-size:15px;margin:0 0 10px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-family:Inter}
+.mu{color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;padding-top:12px}
+.date{color:var(--mu);font-size:13px;font-weight:500}
+.sync{font-size:11px;color:var(--mu);display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;margin-top:4px;white-space:nowrap}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--dim);display:inline-block}
+.sync.synced i{background:var(--ok)}.sync.syncing i{background:var(--warn)}.sync.offline i{background:var(--bad)}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
+.stats3>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stats3 b{display:block;font:700 24px "Space Grotesk"}
+.stats3 span{font-size:11px;color:var(--mu)}
+.pbar{height:6px;background:var(--card2);border-radius:9px;overflow:hidden;margin:10px 0 8px}
+.pbar i{display:block;height:100%;background:var(--ac);border-radius:9px}
+.ph-t{font-weight:600}.ph-s{font-size:13px;color:var(--mu)}
+.glist{list-style:none;padding:0;margin:4px 0 14px}
+.glist li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.glist li:last-child{border:0}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--gc)}
+.gl-n{font-weight:600}.gl-t{font-size:12px;color:var(--mu)}
+.gl-l{margin-left:auto;font-size:12px;color:var(--mu);text-align:right;font-variant-numeric:tabular-nums}
+.primary{display:block;width:100%;background:var(--ac);color:#06110D;font-weight:700;font-size:17px;padding:16px;border-radius:14px}
+.primary:active{transform:scale(.98)}
+.ghost{display:block;width:100%;border:1px solid var(--line);background:var(--card);padding:14px;border-radius:14px;font-weight:600;margin-top:10px}
+.link{color:var(--mu);font-size:14px;padding:8px}
+.done{text-align:center;color:var(--ok);font-size:13px;margin-top:10px;font-weight:600}
+.callout{border-color:#3a3420;background:#1a1810}
+.callout b{color:var(--warn)}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(11,14,19,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{padding:10px 0 12px;font-size:11px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs button span{font-size:19px;line-height:1}
+.tabs button.on{color:var(--ac)}
+/* intro / result */
+.intro{min-height:calc(100vh - 120px);display:flex;flex-direction:column;padding-top:8px}
+.i-top{display:flex;justify-content:space-between;align-items:center;color:var(--mu);font-size:13px}
+.i-badge{width:56px;height:56px;border-radius:16px;background:color-mix(in srgb,var(--gc) 18%,transparent);border:1px solid color-mix(in srgb,var(--gc) 45%,transparent);display:grid;place-items:center;font-size:26px;color:var(--gc);margin-top:28px}
+.i-tr{color:var(--gc);font-weight:600;font-size:14px}
+.intro ol{padding-left:20px;line-height:1.55;color:#cfd6e2;margin:18px 0}
+.intro ol li{margin:6px 0}
+.i-lv{font-size:14px;color:var(--mu);margin-bottom:auto}
+.i-lv b{color:var(--tx)}
+.intro .primary{margin-top:24px;background:var(--gc)}
+.res-big{display:flex;align-items:center;gap:12px;margin:22px 0 6px;font:600 22px "Space Grotesk"}
+.res-big .ar{font-size:18px}.up{color:var(--ok)}.down{color:var(--warn)}.same{color:var(--mu)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.kv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kv b{display:block;font:600 20px "Space Grotesk"}.kv span{font-size:12px;color:var(--mu)}
+.insight{background:var(--card2);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;color:#d5dbe6}
+/* game screen */
+.game{position:fixed;inset:0;display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 14px);user-select:none;-webkit-user-select:none;overflow:hidden;touch-action:manipulation}
+.gtop{display:flex;align-items:center;gap:10px;height:48px}
+.x{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--mu);font-size:15px}
+.gt{flex:1;min-width:0}.gname{font-weight:700;font-size:15px}.glv{font-size:12px;color:var(--gc);font-variant-numeric:tabular-nums}
+.gidx{font-size:12px;color:var(--mu)}
+.gbar{height:4px;background:var(--card2);border-radius:4px;overflow:hidden;margin:4px 0 6px}
+.gbar div{height:100%;width:0;background:var(--gc);transition:width .3s linear}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
+.controls{min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.q{text-align:center;font-weight:600;font-size:16px;min-height:22px}
+.okc{color:var(--ok)!important}.noc{color:var(--bad)!important}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{background:var(--card2);border:1px solid var(--line);border-radius:16px;min-height:76px;font-size:20px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .06s}
+.big:active{transform:scale(.97);background:#232c3a}
+.big small{font-size:10px;color:var(--dim);font-weight:500}
+.big.ok,.opt.ok{background:color-mix(in srgb,var(--ok) 28%,var(--card2));border-color:var(--ok)}
+.big.no,.opt.no{background:color-mix(in srgb,var(--bad) 28%,var(--card2));border-color:var(--bad)}
+.big.miss{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn) inset}
+.toast{position:absolute;left:50%;top:76px;transform:translateX(-50%) translateY(-8px);background:var(--card2);border:1px solid var(--gc);color:var(--tx);padding:9px 14px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;z-index:3;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.fix{color:var(--dim);font-weight:300}
+.overlay{position:fixed;inset:0;background:rgba(5,7,10,.78);display:flex;align-items:center;justify-content:center;z-index:20;padding:24px}
+.overlay .card{max-width:360px;width:100%;text-align:center}
+.overlay .row2{margin-top:14px}
+.btn2{padding:14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:600}
+.btn2.danger{background:color-mix(in srgb,var(--bad) 22%,var(--card2));border-color:var(--bad)}
+.count{font:700 84px "Space Grotesk";color:var(--gc)}
+/* split focus */
+.arena{position:relative;border-radius:50%;background:radial-gradient(circle,#161c26 0,#11161e 70%);border:1px solid var(--line)}
+.slot{position:absolute;transform:translate(-50%,-50%);width:17%;height:17%;border-radius:50%;display:grid;place-items:center;line-height:1}
+.slot.cen{left:50%;top:50%;width:24%;height:24%;font-size:1.6em;background:#0f141b;border:1px solid var(--line)}
+.slot.per.tap{border:2px dashed #3a4558;cursor:pointer}
+.slot.per.tap:active{background:#253042}
+.slot.reveal{box-shadow:0 0 0 3px var(--ok) inset}
+.slot.wrong{box-shadow:0 0 0 3px var(--bad) inset}
+.star{color:var(--split);font-size:1.15em}.dis{color:#7c8799;font-size:.9em}.dis3{color:#9fb7ae;font-size:1.1em}
+.mask{color:#4a5466;font-size:1.1em}.shp{color:#f0f3f8}
+.shpbtn{font-size:34px}
+/* nback */
+.nbwrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.nbn{font-size:13px;color:var(--mu);font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(78vw,330px,46vh);aspect-ratio:1}
+.cell{background:var(--card2);border-radius:16px;display:grid;place-items:center;font:700 34px "Space Grotesk";color:#0b0e13;transition:background .08s}
+.cell.on{background:var(--nback)}
+/* flanker */
+.flank{display:flex;gap:6px;font:600 52px "Space Grotesk";color:#dfe5ee}
+.flank .mid.red{color:var(--bad)}
+.arr{font-size:38px;min-height:96px}
+/* switch */
+.sw{display:flex;flex-direction:column;align-items:center;gap:16px}
+.sw-rule{font-size:14px;font-weight:700;letter-spacing:.12em}
+.sw-card{width:150px;height:150px;border-radius:28px;display:grid;place-items:center;font:700 72px "Space Grotesk";color:#0b0e13}
+.sw-card.par{background:var(--ac)}.sw-card.mag{background:var(--switch)}
+.swb{min-height:96px}
+.swb .l1{color:var(--ac);font-size:17px}.swb .l2{color:var(--switch);font-size:17px}
+/* series */
+.series{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:100%}
+.series span{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:600 24px "Space Grotesk";min-width:54px;text-align:center}
+.series .qm{border-color:var(--series);color:var(--series)}
+.opt{font:600 24px "Space Grotesk"}
+/* pairs */
+.pair{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 34px "Space Grotesk"}
+.pair .amp{color:var(--dim);font-size:22px}.pair .qm{color:var(--pairs)}
+.pair .pc{font:500 12px Inter;color:var(--mu);margin-top:12px}
+.wopt{font-size:16px;font-weight:700;letter-spacing:.03em}
+/* bench */
+.digit{font:700 110px "Space Grotesk"}
+.kp-q{position:absolute;top:10px;left:0;right:0;text-align:center;color:var(--mu);font-size:14px;font-weight:600}
+.kp-d{font:600 38px "Space Grotesk";letter-spacing:.08em;min-height:48px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kp .big{min-height:58px;font-size:24px}
+.stroopw{font:800 54px "Space Grotesk";letter-spacing:.04em}
+.sw4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.swatch{min-height:76px;border-radius:16px;border:2px solid transparent}
+/* checkin */
+.ck-row{margin:18px 0}
+.ck-l{font-weight:600;margin-bottom:8px;font-size:15px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:12px 4px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.seg button.on{background:color-mix(in srgb,var(--ac) 20%,var(--card));border-color:var(--ac);color:var(--ac)}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:52px;height:52px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:22px}
+.step b{font:700 30px "Space Grotesk";min-width:90px;text-align:center}
+/* progress */
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px}
+.heat i{aspect-ratio:1;border-radius:4px;background:var(--card2)}
+.heat i.l1{background:#1f5a48}.heat i.l2{background:#36a283}.heat i.l3{background:var(--ac)}.heat i.fut{background:transparent}
+.heat i.today{outline:1.5px solid var(--tx);outline-offset:1px}
+.pg{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pg:last-child{border:0}
+.pg .t{flex:1;min-width:0}
+.pg svg{flex:none}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tbl th{color:var(--mu);font-weight:600;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.pat{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pat:last-child{border:0}
+.pat .bars{display:grid;grid-template-columns:90px 1fr 46px;gap:8px;align-items:center;font-size:12px;color:var(--mu);margin-top:6px}
+.pat .bar{height:8px;background:var(--card2);border-radius:6px;position:relative;overflow:hidden}
+.pat .bar i{position:absolute;top:0;bottom:0;border-radius:6px}
+.note{font-size:12px;color:var(--mu);line-height:1.45}
+.sci p,.sci li{line-height:1.55;color:#d0d7e2;font-size:15px}
+.sci li{margin:6px 0}
+.sci a{color:var(--ac)}
+.set{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border:0}
+.tog{width:50px;height:30px;border-radius:99px;background:var(--card2);border:1px solid var(--line);position:relative}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mu);transition:.2s}
+.tog.on{background:color-mix(in srgb,var(--ac) 35%,var(--card2));border-color:var(--ac)}
+.tog.on::after{left:23px;background:var(--ac)}
+.small-btn{padding:9px 14px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:600}
+.pb{display:inline-block;align-self:flex-start;margin-top:10px;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--warn) 20%,var(--card2));border:1px solid var(--warn);color:var(--warn);font-weight:700;font-size:14px}
+
+/* === polish v2: aurora glass theme === */
+body{background:transparent}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:
+  radial-gradient(38% 30% at 18% 14%,rgba(124,242,198,.22),transparent 70%),
+  radial-gradient(34% 28% at 86% 24%,rgba(138,180,255,.22),transparent 70%),
+  radial-gradient(42% 30% at 60% 92%,rgba(197,163,255,.17),transparent 70%);
+  animation:drift 24s ease-in-out infinite alternate;transition:opacity .4s}
+body:has(.game)::before{opacity:.3}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
+h1{font-size:31px;background:linear-gradient(95deg,#fff 15%,var(--ac) 62%,var(--nback));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card,.stats3>div,.kv div{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.022));border-color:rgba(255,255,255,.09);
+  box-shadow:0 20px 44px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07)}
+.card{border-radius:22px}
+.stats3{gap:10px}
+.stats3>div{border-radius:18px;padding:14px 12px}
+.stats3 b{font-size:29px;background:linear-gradient(180deg,#fff 20%,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats3>div:nth-child(2) b{background-image:linear-gradient(180deg,#fff 20%,var(--nback))}
+.stats3>div:nth-child(3) b{background-image:linear-gradient(180deg,#fff 20%,var(--series))}
+.primary{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(100deg,var(--ac),#6EE7F9);
+  box-shadow:0 16px 36px -12px rgba(124,242,198,.7),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .12s ease}
+.primary::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 36%,rgba(255,255,255,.5) 50%,transparent 64%);transform:translateX(-120%);animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,72%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.intro{--gc:var(--ac)}
+.intro .primary{background:linear-gradient(100deg,var(--gc),color-mix(in srgb,var(--gc) 62%,#fff));box-shadow:0 16px 36px -12px var(--gc),inset 0 1px 0 rgba(255,255,255,.5)}
+.ghost{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.11);border-radius:16px}
+.dot{width:11px;height:11px;box-shadow:0 0 0 4px color-mix(in srgb,var(--gc) 18%,transparent),0 0 14px var(--gc)}
+.glist li{padding:12px 0;border-color:rgba(255,255,255,.07)}
+.pbar{height:8px}.pbar i{background:linear-gradient(90deg,var(--ac),var(--nback));box-shadow:0 0 12px rgba(124,242,198,.65)}
+.callout{background:linear-gradient(180deg,rgba(255,180,84,.14),rgba(255,180,84,.03));border-color:rgba(255,180,84,.32)}
+.sync{background:rgba(255,255,255,.05)}
+.sync.synced i{box-shadow:0 0 8px var(--ok)}
+.tabs{background:transparent;border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 14px calc(env(safe-area-inset-bottom) + 10px);pointer-events:none}
+.tabs div{pointer-events:auto;background:rgba(19,24,32,.74);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:6px;box-shadow:0 18px 40px -14px rgba(0,0,0,.95)}
+.tabs button{border-radius:18px;padding:8px 0 9px;transition:background .2s,color .2s}
+.tabs button.on{background:rgba(124,242,198,.14);text-shadow:0 0 14px rgba(124,242,198,.7)}
+.i-badge{width:66px;height:66px;border-radius:20px;font-size:30px;box-shadow:0 0 44px -6px var(--gc)}
+.intro h2{font-size:30px}
+.res-big{font-size:26px}
+.insight{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);border-radius:16px}
+.gbar{height:6px}.gbar div{box-shadow:0 0 10px var(--gc)}
+.x{background:rgba(255,255,255,.07)}
+
+/* === v3: new games, profile, badges === */
+:root{--rotate:#FFD166;--trail:#B8F27C}
+.rot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;width:100%;max-width:420px}
+.rot-p{aspect-ratio:1;border-radius:22px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);display:grid;place-items:center}
+.rot-svg{width:92%;height:92%;filter:drop-shadow(0 0 10px rgba(255,209,102,.35))}
+.rot-vs{font:700 24px "Space Grotesk";color:var(--mu);min-width:22px;text-align:center}
+.rotb{min-height:86px;font-size:19px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:min(82vw,340px,46vh);aspect-ratio:1}
+.tile{border-radius:14px;background:var(--card2);border:1px solid rgba(255,255,255,.06);display:grid;place-items:center;font:700 20px "Space Grotesk";color:#0b0e13;transition:background .12s,box-shadow .12s,transform .08s}
+.tile.on{background:var(--trail);box-shadow:0 0 26px var(--trail);transform:scale(1.04)}
+.tile.tap{cursor:pointer}.tile.tap:active{transform:scale(.95)}
+.tile.hit{background:color-mix(in srgb,var(--trail) 70%,var(--card2))}
+.tile.miss{background:var(--bad)}
+.tile.show{background:color-mix(in srgb,var(--trail) 35%,var(--card2));color:var(--tx)}
+.trail-dots{display:flex;justify-content:center;gap:7px;min-height:76px;align-items:center;flex-wrap:wrap}
+.trail-dots i{width:12px;height:12px;border-radius:50%;background:var(--card2);border:1px solid var(--line)}
+.trail-dots i.on{background:var(--trail);box-shadow:0 0 10px var(--trail);border-color:transparent}
+.tabs div{grid-template-columns:repeat(5,1fr)!important}
+.tabs button{font-size:10.5px}
+.radar{width:100%;max-width:400px;display:block;margin:0 auto 6px;overflow:visible}
+.rd-ring{fill:none;stroke:rgba(255,255,255,.08)}.rd-ax{stroke:rgba(255,255,255,.06)}
+.rd-l{fill:#cfd6e2;font:600 10.5px Inter}.rd-l.off{fill:var(--dim)}.rd-v{font:700 12px "Space Grotesk"}
+.rd-shape{animation:grow .9s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes grow{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.gcards{display:flex;flex-direction:column;gap:8px}
+.gcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--gc) 12%,transparent),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--gc) 28%,transparent)}
+.gcard:active{transform:scale(.985)}
+.gc-ic{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:21px;color:var(--gc);background:color-mix(in srgb,var(--gc) 16%,transparent);box-shadow:0 0 22px -8px var(--gc)}
+.gc-t{flex:1;min-width:0;display:flex;flex-direction:column}.gc-t small{color:var(--mu);font-size:12px;margin-top:2px}
+.gc-r{text-align:right;display:flex;flex-direction:column}.gc-r b{font:700 22px "Space Grotesk";color:var(--gc)}.gc-r small{font-size:11px;color:var(--mu)}
+.gc-r em{font-style:normal;font-size:11px;font-weight:700;color:var(--gc);border:1px solid var(--gc);border-radius:99px;padding:3px 8px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badge{border-radius:14px;padding:10px 6px;text-align:center;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.1);display:flex;flex-direction:column;gap:2px;opacity:.5}
+.badge .bi{font-size:22px;color:var(--dim)}.badge b{font-size:12px}.badge small{font-size:10px;color:var(--mu);line-height:1.25}
+.badge.got{opacity:1;border:1px solid rgba(255,209,102,.4);background:linear-gradient(180deg,rgba(255,209,102,.14),rgba(255,209,102,.03))}
+.badge.got .bi{color:#FFD166;text-shadow:0 0 14px rgba(255,209,102,.7)}
+.hero{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center}
+.ring{width:132px;height:132px}.ring-bg{fill:none;stroke:rgba(255,255,255,.07);stroke-width:11}
+.ring-fg{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:60px 60px;animation:ringin 1.1s cubic-bezier(.3,1,.4,1) both;filter:drop-shadow(0 0 6px rgba(124,242,198,.55))}
+@keyframes ringin{from{stroke-dashoffset:var(--c)}}
+.ring-n{font:700 30px "Space Grotesk";fill:#fff}.ring-s{font:500 10px Inter;fill:var(--mu)}
+.hero-s{display:flex;flex-direction:column;gap:10px}
+.hero-s div{display:flex;align-items:baseline;gap:8px}.hero-s b{font:700 26px "Space Grotesk"}.hero-s span{font-size:12px;color:var(--mu)}
+.wk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wk div{border-radius:14px;padding:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}.wk b{font:700 22px "Space Grotesk";display:block}.wk span{font-size:12px;color:var(--mu)}
+.newb{margin-top:14px;border-radius:16px;padding:12px 14px;background:linear-gradient(90deg,rgba(255,209,102,.16),rgba(255,209,102,.04));border:1px solid rgba(255,209,102,.4)}
+.newb b{color:#FFD166}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+.res-big .up{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media (prefers-reduced-motion: reduce){body::before,.primary::after,.rd-shape,.ring-fg,.res-big .up{animation:none}}
+/* polish dec 2026 */
+.pk-week .pk-flame{display:flex;align-items:baseline;gap:6px}.pk-week .pk-flame b{font-size:1.7rem;line-height:1;color:var(--accent)}.pk-week .pk-flame b::before{content:"🔥 ";font-size:1.2rem}
+.pk-week .pk-flame span{font-weight:600}
+.pk-dots{display:flex;gap:6px;margin-top:10px}.pk-d{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.7rem;color:var(--muted)}
+.pk-dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:block;box-sizing:border-box}
+.pk-dot.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.pk-dot.today:not(.on){border-color:var(--accent);border-style:dashed}.pk-dot.fut{opacity:.45}
+.pk-l7 .pk-bars{display:flex;gap:6px;align-items:flex-end;height:64px;margin:10px 0 6px}.pk-bars>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.pk-bars i{display:block;width:100%;max-width:26px;border-radius:6px 6px 3px 3px;background:var(--line)}.pk-bars i.on{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 60%,transparent))}
+.pk-bars span{font-size:.68rem;color:var(--muted)}
+.pk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pk-grid>div{background:var(--raise,var(--surface));border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pk-grid small{font-size:.72rem;color:var(--muted)}.pk-grid b{font-size:1.25rem}.pk-up{color:var(--good);font-weight:700}.pk-down{color:var(--bad);font-weight:700}
+.pk-resume{border:1.5px solid var(--accent)!important}
+.pk-safe{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.pk-safe select{padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit}
+@keyframes pkpop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.pk-pop{animation:pkpop .45s ease-out both}
+:where(button.mini){padding:6px 12px;font-size:.85rem;min-height:34px;width:auto}
+@keyframes pkspin{to{transform:rotate(360deg)}}
+:where(.spin){display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:pkspin .8s linear infinite;vertical-align:-2px}
+.card.focus{border-color:color-mix(in srgb,var(--gc) 55%,transparent)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 16%,transparent),rgba(255,255,255,.02))!important}
+.fc-h{display:flex;align-items:center;gap:10px}.fc-h .dot{width:12px;height:12px;border-radius:50%;background:var(--gc);box-shadow:0 0 12px var(--gc);flex:none}.fc-h b{font:700 18px "Space Grotesk",sans-serif}
+.fc-n{margin-left:auto;font:700 18px "Space Grotesk",sans-serif;color:var(--gc)}
+.fc-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:12px}.fc-bar i{display:block;height:100%;background:var(--gc);border-radius:6px}
+.l7-bars{display:flex;gap:6px;align-items:flex-end;height:64px;margin:12px 0 8px}.l7-bars>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.l7-bars i{display:block;width:100%;max-width:24px;border-radius:6px 6px 3px 3px;background:rgba(255,255,255,.08)}.l7-bars i.on{background:linear-gradient(180deg,#7CF2C6,#8AB4FF)}
+.l7-bars span{font-size:11px;color:var(--mu)}
+.l7-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.l7-grid>div{border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0;background:rgba(255,255,255,.03)}
+.l7-grid small{font-size:11px;color:var(--mu)}.l7-grid b{font:700 20px "Space Grotesk",sans-serif}
+/* === v4: Swarm Watch, Rule Hunter, Missing Piece, Odd One Out === */
+:root{--track:#F0ABFC;--hunt:#FF8A5B;--matrix:#2DD4BF;--search:#E9D5A1}
+.mot{border-radius:22px;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.05),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);touch-action:none;overflow:hidden}
+.mot canvas{display:block;touch-action:none}
+.hunt{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.h-refs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.h-ref{aspect-ratio:3/4;border-radius:14px;background:var(--card2);border:1.5px solid var(--line);display:grid;place-items:center;padding:6px;transition:transform .06s}
+.h-ref:active{transform:scale(.95)}
+.h-ref svg,.h-cur svg{width:100%;height:100%}
+.h-ref.ok{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 35%,transparent)}
+.h-ref.no{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 35%,transparent)}
+.h-arrow{font-size:12px;color:var(--mu);font-weight:600}
+.h-cur{width:min(40vw,150px,24vh);aspect-ratio:3/4;border-radius:18px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--hunt) 55%,transparent);box-shadow:0 0 30px -10px var(--hunt);padding:10px;display:grid;place-items:center}
+.h-cur.pop{animation:pkpop .3s ease-out both}
+.h-dots{display:flex;align-items:center;gap:6px;min-height:18px;font-size:12px;color:var(--mu)}
+.h-dots i{width:10px;height:10px;border-radius:50%;background:var(--hunt);box-shadow:0 0 8px var(--hunt)}
+.h-dots span{margin-left:4px}
+.mx{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px}
+.mx-c{border-radius:12px;background:var(--card2);border:1px solid rgba(255,255,255,.06);display:grid;place-items:center;padding:4px}
+.mx-c svg,.mx-o svg{width:100%;height:100%}
+.mx-q{border:1.5px dashed var(--matrix);color:var(--matrix);font:700 30px "Space Grotesk"}
+.mx-q.ok{border-style:solid;border-color:var(--ok)}.mx-q.no{border-style:solid;border-color:var(--bad)}
+.mx-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mx-o{aspect-ratio:1;min-height:0;padding:6px}
+.srch{display:grid;gap:5px}
+.s-it{border-radius:10px;background:var(--card2);border:1px solid rgba(255,255,255,.05);color:#cfd6e2;display:grid;place-items:center;min-width:0;min-height:0}
+.s-it span{display:block;width:100%;height:100%}.s-it svg{width:100%;height:100%;display:block}
+.s-it:active{background:#232c3a}
+.s-it.hit{color:#0b0e13;background:var(--ok);box-shadow:0 0 18px var(--ok)}
+.s-it.miss{background:color-mix(in srgb,var(--bad) 40%,var(--card2))}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ---------- utils ---------- */
+const $=(s,el=document)=>el.querySelector(s);
+const app=$('#app');
+const rand=n=>Math.floor(Math.random()*n);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
+const r0=x=>Number.isFinite(x)?Math.round(x):null;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const todayKey=(d=new Date())=>{const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
+const parseKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const daysBetween=(a,b)=>Math.round((parseKey(b)-parseKey(a))/864e5);
+const addDays=(k,n)=>{const d=parseKey(k);d.setDate(d.getDate()+n);return todayKey(d)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct=x=>Number.isFinite(x)?Math.round(x*100)+'%':'—';
+
+/* ---------- state ---------- */
+const LKEY='edge.v1';
+const DEF_LEVELS=()=>({split:{ms:350,stage:1},nback:{n:1},flanker:{d:1100},switch:{d:1800},series:{tier:1,streak:0},pairs:{k:4},rotate:{d:3400,cells:4},trail:{span:3},track:{k:3,sp:.24},hunt:{lv:1},matrix:{tier:1,streak:0},search:{lv:1}});
+const DEFAULT=()=>({v:1,updatedAt:0,createdAt:Date.now(),blockStart:todayKey(),levels:DEF_LEVELS(),settings:{sound:true,haptics:true},sessions:[],benchmarks:[]});
+function normalize(x){
+  const d=DEFAULT(),o=Object.assign(d,x||{});
+  const L=DEF_LEVELS();for(const k in L)o.levels[k]=Object.assign(L[k],(x&&x.levels&&x.levels[k])||{});
+  o.settings=Object.assign({sound:true,haptics:true},o.settings||{});
+  o.sessions=Array.isArray(o.sessions)?o.sessions:[];o.benchmarks=Array.isArray(o.benchmarks)?o.benchmarks:[];
+  return o;
+}
+let S=(()=>{try{const r=localStorage.getItem(LKEY);if(r)return normalize(JSON.parse(r))}catch(e){}return DEFAULT()})();
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}idbLater()}
+/* Saving on the web version: every change goes to localStorage AND to IndexedDB on this device.
+   If one copy is lost, the newer one wins at the next start. */
+const APP_VERSION='20261212-2238';let PERSISTED=null,idbT=null;
+const IDB={db:null,
+  open(){if(this.db)return Promise.resolve(this.db);return new Promise(res=>{try{const r=indexedDB.open('edge',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res(this.db)};r.onerror=r.onblocked=()=>res(null)}catch(e){res(null)}})},
+  async req(mode,fn){const db=await this.open();if(!db)return null;return new Promise(res=>{try{const tx=db.transaction('kv',mode);const q=fn(tx.objectStore('kv'));tx.oncomplete=()=>res(q&&q.result!==undefined?q.result:true);tx.onerror=tx.onabort=()=>res(null)}catch(e){res(null)}})},
+  get(k){return this.req('readonly',s=>s.get(k))},set(k,v){return this.req('readwrite',s=>s.put(v,k))}};
+function idbSave(){clearTimeout(idbT);idbT=null;IDB.set('state',JSON.parse(JSON.stringify(S)))}
+function idbLater(){clearTimeout(idbT);idbT=setTimeout(idbSave,400)}
+addEventListener('pagehide',()=>{if(idbT)idbSave()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&idbT)idbSave()});
+async function initStore(){
+  try{if(navigator.storage&&navigator.storage.persist){PERSISTED=await navigator.storage.persisted();if(!PERSISTED)PERSISTED=await navigator.storage.persist()}}catch(e){}
+  try{const c=await IDB.get('state');
+    if(c&&(c.updatedAt||0)>(S.updatedAt||0)){S=normalize(c);try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}if(currentTab&&!PLAYING)renderTab(currentTab)}
+    else if((S.updatedAt||0)>0)idbSave()}catch(e){}
+}
+function fileDownload(name,text,type){try{const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}catch(e){return false}}
+
+/* ---------- sync (claude db) ---------- */
+let DB=null,UID=null,syncState='local';
+function setSync(s){syncState=s;const el=$('#sync');if(el){el.className='sync '+s;el.innerHTML=syncHTML()}}
+function syncHTML(){return '<i></i>'+({local:'This device',syncing:'Syncing…',synced:'Synced',offline:'Offline · saved here'}[syncState])}
+const stateDoc=()=>({v:1,updatedAt:S.updatedAt,createdAt:S.createdAt,blockStart:S.blockStart,levels:S.levels,settings:S.settings,benchmarks:S.benchmarks});
+async function initSync(){
+  try{
+    if(!window.claude||typeof claude.use!=='function')return;
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    DB=db;UID=id;setSync('syncing');
+    const timer=setTimeout(()=>{if(syncState==='syncing')setSync('offline')},10000);
+    const snap=await db.collection('data/users/'+id).get();
+    clearTimeout(timer);
+    let rs=null;const rSess=[];
+    snap.docs.forEach(d=>{const x=d.data()||{};if(d.id==='state')rs=x;else if(d.id.startsWith('m-'))rSess.push(...(x.sessions||[]))});
+    const localIds=new Set(S.sessions.map(s=>s.id));
+    const remoteIds=new Set(rSess.map(s=>s.id));
+    const dirtyMonths=new Set(S.sessions.filter(s=>!remoteIds.has(s.id)).map(s=>s.date.slice(0,7)));
+    rSess.forEach(s=>{if(!localIds.has(s.id))S.sessions.push(s)});
+    S.sessions.sort((a,b)=>a.ts-b.ts);
+    let pushState=true;
+    if(rs){
+      const bIds=new Set(S.benchmarks.map(b=>b.id));const rb=rs.benchmarks||[];
+      const extraLocalB=S.benchmarks.some(b=>!rb.find(x=>x.id===b.id));
+      if((rs.updatedAt||0)>(S.updatedAt||0)){
+        const keepB=S.benchmarks;S=normalize(Object.assign({},rs,{sessions:S.sessions,benchmarks:rb}));
+        keepB.forEach(b=>{if(!S.benchmarks.find(x=>x.id===b.id))S.benchmarks.push(b)});
+        pushState=extraLocalB;
+      }else{rb.forEach(b=>{if(!bIds.has(b.id))S.benchmarks.push(b)})}
+      S.benchmarks.sort((a,b)=>a.ts-b.ts);
+    }
+    saveLocal();
+    if(pushState||dirtyMonths.size)await pushNow([...dirtyMonths],pushState);
+    setSync('synced');
+    if(currentTab)renderTab(currentTab);
+  }catch(e){setSync(DB?'offline':'local')}
+}
+let wq=Promise.resolve();
+function pushNow(months,withState=true){
+  if(!DB)return Promise.resolve();
+  wq=wq.then(async()=>{
+    try{
+      setSync('syncing');const base='data/users/'+UID;
+      if(withState)await DB.doc(base+'/state').set(stateDoc());
+      for(const m of months)await DB.doc(base+'/m-'+m).set({sessions:S.sessions.filter(s=>s.date.slice(0,7)===m)});
+      setSync('synced');
+    }catch(e){setSync('offline')}
+  });
+  return wq;
+}
+function commit(months=[]){S.updatedAt=Date.now();saveLocal();pushNow(months,true)}
+
+/* ---------- feedback fx ---------- */
+let actx=null;
+function beep(f,d=.07,type='sine',vol=.05){
+  if(!S.settings.sound)return;
+  try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+    const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.type=type;o.frequency.value=f;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d+.02)}catch(e){}
+}
+function vib(p){if(!S.settings.haptics)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+const goodFx=(soft)=>{beep(soft?740:880,.06);vib(8)};
+const badFx=()=>{beep(200,.13,'triangle',.06);vib([25,40,25])};
+
+/* ---------- run control ---------- */
+class Run{
+  constructor(){this.aborted=false;this.cbs=new Set();this.paused=false;this.pausedTotal=0;this._ps=0}
+  on(f){if(this.aborted)f();else this.cbs.add(f)}
+  off(f){this.cbs.delete(f)}
+  abort(){if(this.aborted)return;this.aborted=true;[...this.cbs].forEach(f=>f());this.cbs.clear()}
+  check(){if(this.aborted)throw new Error('abort')}
+  pause(){if(this.paused||this.aborted)return;this.paused=true;this._ps=performance.now()}
+  resume(){if(!this.paused)return;this.paused=false;this.pausedTotal+=performance.now()-this._ps}
+  now(){return (this.paused?this._ps:performance.now())-this.pausedTotal}
+  wait(ms){return new Promise((res,rej)=>{let left=ms,last=performance.now(),t;const ab=()=>{clearTimeout(t);rej(new Error('abort'))};
+    const tick=()=>{const n=performance.now();if(!this.paused)left-=n-last;last=n;if(left<=0){this.off(ab);res()}else t=setTimeout(tick,Math.min(left,120))};
+    t=setTimeout(tick,Math.min(ms,120));this.on(ab)})}
+}
+let CUR_RUN=null;
+function waitTap(el,timeout,run,keymap){
+  return new Promise((res,rej)=>{
+    const t0=performance.now();let done=false,to=null;
+    const fin=k=>{if(done)return;done=true;el.removeEventListener('pointerdown',ph);window.removeEventListener('keydown',kh);if(to)clearTimeout(to);run.off(ab);
+      if(k==='__abort')rej(new Error('abort'));else res({k,rt:performance.now()-t0})};
+    const ph=e=>{const b=e.target.closest('[data-k]');if(!b||!el.contains(b))return;e.preventDefault();fin(b.dataset.k)};
+    const kh=e=>{if(run.paused)return;if(keymap&&keymap[e.key]!==undefined){e.preventDefault();fin(keymap[e.key])}};
+    const ab=()=>fin('__abort');
+    el.addEventListener('pointerdown',ph);window.addEventListener('keydown',kh);
+    const arm=ms=>{to=setTimeout(()=>{if(!run.paused)return fin(null);const w=()=>{if(done)return;if(run.paused)to=setTimeout(w,200);else arm(timeout)};w()},ms)};
+    if(timeout)arm(timeout);
+    run.on(ab);
+  });
+}
+let _fm=null;
+async function frameMs(){
+  if(_fm)return _fm;const ts=[];
+  await new Promise(res=>{let n=0;const f=t=>{ts.push(t);if(++n<14)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+  const d=[];for(let i=1;i<ts.length;i++)d.push(ts[i]-ts[i-1]);d.sort((a,b)=>a-b);
+  _fm=clamp(d[Math.floor(d.length/2)]||16.7,6,40);return _fm;
+}
+const frames=n=>new Promise(res=>{let c=0;const f=()=>{if(++c>=n)res();else requestAnimationFrame(f)};requestAnimationFrame(f)});
+
+/* ---------- games ---------- */
+const GAMES={
+  split:{id:'split',name:'Split Focus',icon:'◎',color:'var(--split)',trains:'Processing speed · divided attention',
+    how:['Keep your eyes on the center circle.','A shape appears in the center and a ★ appears around the edge, both for a split second.','Tap which shape was in the center, then tap where the ★ was.','The flash gets shorter as you improve. Later stages add look-alike shapes and distractors.'],
+    label:()=>{const L=S.levels.split;return `Stage ${L.stage} · ${Math.round(L.ms)} ms`},run:gameSplit},
+  nback:{id:'nback',name:'Dual N-Back',icon:'▦',color:'var(--nback)',trains:'Working memory',
+    how:['Every 2.5 s a square lights up with a letter on it.','Tap POSITION if the square is in the same spot as N steps back.','Tap LETTER if the letter is the same as N steps back.','Sometimes both match, sometimes neither. On a laptop, use the A and L keys.'],
+    label:()=>`${S.levels.nback.n}-back`,run:gameNback},
+  flanker:{id:'flanker',name:'Arrow Storm',icon:'⇄',color:'var(--flanker)',trains:'Focus · filtering out distraction',
+    how:['Tap the direction of the MIDDLE arrow.','Ignore the arrows around it. They often point the other way.','If the middle arrow is RED, don\'t tap. Just wait.','Your time window shrinks as you get faster.'],
+    label:()=>`${Math.round(S.levels.flanker.d)} ms window`,run:gameFlanker},
+  switch:{id:'switch',name:'Rule Switch',icon:'⇆',color:'var(--switch)',trains:'Cognitive flexibility',
+    how:['A number appears on a colored card.','TEAL card: is the number ODD or EVEN?','AMBER card: is the number LOW (1–4) or HIGH (6–9)?','The rule changes without warning, so read the color every time.'],
+    label:()=>`${Math.round(S.levels.switch.d)} ms window`,run:gameSwitch},
+  series:{id:'series',name:'Number Logic',icon:'∑',color:'var(--series)',trains:'Reasoning · pattern finding',
+    how:['Find the rule behind the sequence of numbers.','Pick the number that comes next.','Solve two in a row to unlock harder patterns.'],
+    label:()=>`Tier ${S.levels.series.tier} of 5`,run:gameSeries},
+  pairs:{id:'pairs',name:'Word Pairs',icon:'⌘',color:'var(--pairs)',trains:'Associative memory',
+    how:['Memorize the pairs of words as they appear.','Then you\'ll see the first word of a pair. Pick its partner.','Get 85% or more and you get an extra pair next round.'],
+    label:()=>`${S.levels.pairs.k} pairs`,run:gamePairs},
+  rotate:{id:'rotate',name:'Turn & Match',icon:'⟳',color:'var(--rotate)',trains:'Spatial reasoning · mental rotation',
+    how:['Two shapes made of blocks appear, each turned to a different angle.','Tap SAME if the right one is the left one, just turned.','Tap MIRROR if it\'s flipped over, like your left hand vs your right.','Shapes get more blocks and stranger angles as you improve.'],
+    label:()=>`${S.levels.rotate.cells} blocks · ${(S.levels.rotate.d/1000).toFixed(1)} s`,run:gameRotate},
+  trail:{id:'trail',name:'Glow Trail',icon:'✧',color:'var(--trail)',trains:'Spatial memory · sequence',
+    how:['Tiles light up one after another.','When it\'s your turn, tap the same tiles in the same order.','Get it right and the trail grows by one. Miss twice and it shrinks.'],
+    label:()=>`${S.levels.trail.span}-tile trail`,run:gameTrail},
+};
+const ROT=['switch','series','pairs','rotate','trail','track','hunt','matrix','search'];
+const dayIndex=()=>Math.floor(parseKey(todayKey())/864e5);
+const rotating=()=>ROT[((dayIndex()%ROT.length)+ROT.length)%ROT.length];
+const dailyList=()=>{const f=weekFocus();return ['split','nback','flanker',f&&ROT.includes(f)&&dayIndex()%2===0?f:rotating()]};
+const lastPlayed=id=>{for(let i=S.sessions.length-1;i>=0;i--)if(S.sessions[i].games.some(r=>r.g===id))return i;return -1};
+const deepList=()=>{const core=['split','nback','flanker'];const rest=ROT.filter(k=>!dailyList().includes(k));
+  const pick=rest.map((k,i)=>({k,i,l:lastPlayed(k)})).sort((a,b)=>a.l-b.l||a.i-b.i).slice(0,4).map(x=>x.k);
+  return [...core,dailyList()[3],...pick]};
+
+/* Split Focus — speed of processing / useful field of view style */
+const SH1=['●','◆'],SH2=['◐','◑'];
+async function gameSplit(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.split;
+  const fm=await frameMs();const MIN=Math.max(2*fm,30);
+  const W=Math.max(220,Math.min(stage.clientWidth-8,stage.clientHeight-8,380));
+  const pos=i=>{const a=i*Math.PI/4-Math.PI/2;return `left:${50+40*Math.cos(a)}%;top:${50+40*Math.sin(a)}%`};
+  stage.innerHTML=`<div class="arena" style="width:${W}px;height:${W}px;font-size:${Math.round(W*.085)}px"><div class="slot cen"></div>${[0,1,2,3,4,5,6,7].map(i=>`<div class="slot per" style="${pos(i)}"></div>`).join('')}</div>`;
+  const arena=stage.firstElementChild,cen=$('.cen',arena),per=[...arena.querySelectorAll('.per')];
+  const t0=run.now(),DUR=100000;let streak=0,n=0,ok=0;const shown=[];
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    controls.innerHTML='<div class="q mu">Eyes on the center</div>';
+    per.forEach(p=>{p.innerHTML='';p.className='slot per';delete p.dataset.k});
+    cen.innerHTML='<span class="fix">+</span>';
+    await run.wait(650+rand(300));
+    const shapes=L.stage>=2?SH2:SH1,sh=rand(2),tg=rand(8);
+    const dis=L.stage>=3?'<span class="dis3">✦</span>':L.stage>=2?'<span class="dis">■</span>':'';
+    cen.innerHTML=`<span class="shp">${shapes[sh]}</span>`;
+    per.forEach((p,i)=>p.innerHTML=i===tg?'<span class="star">★</span>':dis);
+    const nf=Math.max(2,Math.round(L.ms/fm));
+    await frames(1);const ts=performance.now();await frames(nf);
+    cen.innerHTML='<span class="mask">▩</span>';per.forEach(p=>p.innerHTML='<span class="mask">▩</span>');
+    shown.push(performance.now()-ts);
+    await run.wait(260);
+    cen.innerHTML='';per.forEach(p=>p.innerHTML='');
+    controls.innerHTML=`<div class="q">Which shape was in the center?</div><div class="row2"><button class="big shpbtn" data-k="0">${shapes[0]}</button><button class="big shpbtn" data-k="1">${shapes[1]}</button></div>`;
+    const r1=await waitTap(controls,0,run,{ArrowLeft:'0',ArrowRight:'1','1':'0','2':'1'});
+    controls.innerHTML='<div class="q">Where was the ★?</div><div style="height:76px"></div>';
+    per.forEach((p,i)=>{p.classList.add('tap');p.dataset.k=i});
+    const r2=await waitTap(arena,0,run);
+    per.forEach(p=>{p.classList.remove('tap');delete p.dataset.k});
+    const g1=+r1.k===sh,g2=+r2.k===tg,good=g1&&g2;n++;
+    per[tg].classList.add('reveal');if(!g2)per[+r2.k].classList.add('wrong');
+    cen.innerHTML=`<span class="shp" style="opacity:.55">${shapes[sh]}</span>`;
+    controls.innerHTML=`<div class="q ${good?'okc':'noc'}">${good?'Correct':!g1&&!g2?'Missed both':!g1?'Wrong shape':'Wrong spot'}</div><div style="height:76px"></div>`;
+    if(good){ok++;goodFx();if(++streak>=2){streak=0;L.ms=Math.max(MIN,L.ms*.86)}}
+    else{badFx();streak=0;L.ms=Math.min(500,L.ms*1.2)}
+    if(good&&L.ms<70&&L.stage<3){L.stage++;L.ms=320;ctx.toast(L.stage===2?'Stage 2: look-alike shapes + distractors':'Stage 3: star-like distractors')}
+    ctx.setLevel();
+    await run.wait(700);
+  }
+  const thr=r0(mean(shown.slice(-8)));
+  return {acc:ok/n,score:(L.stage-1)*100+100*Math.log(500/L.ms)/Math.log(500/33),extra:{thr,stage:L.stage,trials:n},
+    insight:`You caught the center shape and the ★ position from flashes of about <b>${thr} ms</b> (stage ${L.stage}). In the ACTIVE trial, this kind of speed training was the one that lasted.`};
+}
+
+/* Dual N-Back (visual position + letter) */
+const LET='CHKLQRST';
+function genMod(T,n,V){
+  const idx=[];for(let i=n;i<T;i++)idx.push(i);
+  const m=new Set(shuffle(idx).slice(0,Math.round((T-n)*.3)));const s=[];
+  for(let i=0;i<T;i++){if(i>=n&&m.has(i))s.push(s[i-n]);else{let v;do{v=rand(V)}while(i>=n&&v===s[i-n]);s.push(v)}}
+  return s;
+}
+async function gameNback(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.nback;
+  stage.innerHTML=`<div class="nbwrap"><div class="nbn"></div><div class="grid3">${'<div class="cell"></div>'.repeat(9)}</div></div>`;
+  const cells=[...stage.querySelectorAll('.cell')],nbn=$('.nbn',stage);
+  controls.innerHTML='<div class="row2"><button class="big" data-k="pos">Position<small>A key</small></button><button class="big" data-k="let">Letter<small>L key</small></button></div>';
+  const btn={pos:$('[data-k=pos]',controls),let:$('[data-k=let]',controls)};
+  const flash=(b,c)=>{b.classList.remove('ok','no','miss');void b.offsetWidth;b.classList.add(c);setTimeout(()=>b.classList.remove(c),420)};
+  const blocks=[];
+  for(let b=0;b<2;b++){
+    const n=L.n,T=20+n;
+    nbn.textContent=`${n}-back · block ${b+1} of 2`;
+    ctx.toast(`${n}-back: compare with ${n} step${n>1?'s':''} ago`);
+    await run.wait(1800);
+    const P=genMod(T,n,9),Q=genMod(T,n,LET.length);
+    const pr={pos:new Set(),let:new Set()};let cur=-1;
+    const press=k=>{if(cur<0||pr[k].has(cur))return;pr[k].add(cur);
+      if(cur<n){flash(btn[k],'no');return}
+      const m=k==='pos'?P[cur]===P[cur-n]:Q[cur]===Q[cur-n];flash(btn[k],m?'ok':'no');m?goodFx(true):badFx()};
+    const ph=e=>{const x=e.target.closest('[data-k]');if(!x)return;e.preventDefault();press(x.dataset.k)};
+    const kh=e=>{if(run.paused)return;const k=e.key.toLowerCase();if(k==='a')press('pos');else if(k==='l')press('let')};
+    controls.addEventListener('pointerdown',ph);window.addEventListener('keydown',kh);
+    try{
+      for(cur=0;cur<T;cur++){
+        const c=cells[P[cur]];c.textContent=LET[Q[cur]];c.classList.add('on');
+        await run.wait(650);c.classList.remove('on');c.textContent='';
+        await run.wait(1850);
+        if(cur>=n){if(P[cur]===P[cur-n]&&!pr.pos.has(cur))flash(btn.pos,'miss');if(Q[cur]===Q[cur-n]&&!pr.let.has(cur))flash(btn.let,'miss')}
+        ctx.setProgress((b+(cur+1)/T)/2);
+      }
+    }finally{controls.removeEventListener('pointerdown',ph);window.removeEventListener('keydown',kh)}
+    const sc=(A,set)=>{let h=0,m=0,f=0;for(let i=n;i<T;i++){const t=A[i]===A[i-n],p=set.has(i);if(t&&p)h++;else if(t)m++;else if(p)f++}return{h,m,f,e:m+f}};
+    const sp=sc(P,pr.pos),sl=sc(Q,pr.let);
+    const acc=(sp.h+sl.h)/Math.max(1,sp.h+sp.m+sp.f+sl.h+sl.m+sl.f);
+    blocks.push({n,acc,pe:sp.e,le:sl.e});
+    let msg;
+    if(sp.e<3&&sl.e<3){L.n=Math.min(9,n+1);msg=`Great block → ${L.n}-back`}
+    else if(sp.e>5||sl.e>5){L.n=Math.max(1,n-1);msg=L.n<n?`Tough one → ${L.n}-back`:`Staying at ${L.n}-back`}
+    else msg=`Solid → staying at ${n}-back`;
+    ctx.setLevel();ctx.toast(msg);await run.wait(1500);
+  }
+  const acc=mean(blocks.map(x=>x.acc));
+  return {acc,score:mean(blocks.map(x=>x.n+x.acc)),extra:{blocks},
+    insight:`Blocks: ${blocks.map(x=>`${x.n}-back (${x.pe} position errors, ${x.le} letter errors)`).join(' · ')}. You move up a level with fewer than 3 errors on each.`};
+}
+
+/* Arrow Storm — flanker + no-go */
+async function gameFlanker(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.flanker;
+  stage.innerHTML='<div class="flank"></div>';const fl=stage.firstElementChild;
+  controls.innerHTML='<div class="q" id="fq"></div><div class="row2"><button class="big arr" data-k="L">←</button><button class="big arr" data-k="R">→</button></div>';
+  const fq=$('#fq');const t0=run.now(),DUR=90000;const log=[];
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    fl.innerHTML='<span class="fix">+</span>';
+    await run.wait(350+rand(400));
+    const nogo=Math.random()<.2,dir=rand(2),cong=Math.random()<.5;
+    const c=dir?'→':'←',o=cong?c:(dir?'←':'→');
+    fl.innerHTML=`<span>${o}</span><span>${o}</span><span class="mid${nogo?' red':''}">${c}</span><span>${o}</span><span>${o}</span>`;
+    const r=await waitTap(controls,L.d,run,{ArrowLeft:'L',ArrowRight:'R'});
+    const ok=nogo?r.k===null:r.k===(dir?'R':'L');
+    log.push({nogo,cong,ok,rt:r.k?r.rt:null});
+    if(ok){if(!nogo){L.d=Math.max(300,L.d*.97);beep(760,.04,'sine',.03)}fq.textContent=nogo?'Nice hold':'';fq.className='q okc'}
+    else{badFx();L.d=Math.min(1500,L.d*1.12);fq.textContent=nogo?'Red means hold':r.k===null?'Too slow':'Wrong way';fq.className='q noc'}
+    ctx.setLevel();
+    fl.innerHTML='';
+    await run.wait(ok?150:550);fq.textContent='';
+  }
+  const go=log.filter(x=>!x.nogo),ng=log.filter(x=>x.nogo);
+  const rtC=r0(mean(go.filter(x=>x.ok&&x.cong).map(x=>x.rt))),rtI=r0(mean(go.filter(x=>x.ok&&!x.cong).map(x=>x.rt)));
+  const cost=rtC!=null&&rtI!=null?rtI-rtC:null;const held=ng.filter(x=>x.ok).length;
+  return {acc:log.filter(x=>x.ok).length/Math.max(1,log.length),rt:r0(mean(go.filter(x=>x.ok).map(x=>x.rt))),
+    score:100*Math.log(1500/L.d)/Math.log(5),extra:{rtC,rtI,cost,held,nogo:ng.length,trials:log.length},
+    insight:cost!=null?`Distraction cost: <b>${cost} ms</b>. That's how much slower you were when the side arrows disagreed. You held back on ${held}/${ng.length} red arrows.`:`You held back on ${held}/${ng.length} red arrows.`};
+}
+
+/* Rule Switch — task switching */
+async function gameSwitch(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.switch;
+  stage.innerHTML='<div class="sw"><div class="sw-rule"></div><div class="sw-card"></div></div>';
+  const rl=$('.sw-rule',stage),card=$('.sw-card',stage);
+  controls.innerHTML='<div class="q" id="sq"></div><div class="row2"><button class="big swb" data-k="L"><span class="l1">ODD</span><span class="l2">LOW</span></button><button class="big swb" data-k="R"><span class="l1">EVEN</span><span class="l2">HIGH</span></button></div>';
+  const sq=$('#sq');const t0=run.now(),DUR=90000;const log=[];let prev=null;
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    card.style.visibility='hidden';rl.textContent='';
+    await run.wait(300+rand(250));
+    const rule=prev===null?rand(2):(Math.random()<.5?prev:1-prev);const sw=prev!==null&&rule!==prev;prev=rule;
+    let num;do{num=1+rand(9)}while(num===5);
+    card.className='sw-card '+(rule?'mag':'par');card.textContent=num;card.style.visibility='visible';
+    rl.textContent=rule?'LOW  ·  HIGH':'ODD  ·  EVEN';rl.style.color=rule?'var(--switch)':'var(--ac)';
+    const r=await waitTap(controls,L.d,run,{ArrowLeft:'L',ArrowRight:'R'});
+    const want=rule?(num<5?'L':'R'):(num%2?'L':'R');const ok=r.k===want;
+    log.push({sw,ok,rt:r.k?r.rt:null});
+    if(ok){L.d=Math.max(450,L.d*.97);beep(760,.04,'sine',.03);sq.textContent=''}
+    else{badFx();L.d=Math.min(2500,L.d*1.12);sq.textContent=r.k===null?'Too slow':'Check the color';sq.className='q noc'}
+    ctx.setLevel();
+    await run.wait(ok?120:600);sq.textContent='';
+  }
+  const rep=r0(mean(log.filter(x=>x.ok&&!x.sw).map(x=>x.rt))),swr=r0(mean(log.filter(x=>x.ok&&x.sw).map(x=>x.rt)));
+  const cost=rep!=null&&swr!=null?swr-rep:null;
+  return {acc:log.filter(x=>x.ok).length/Math.max(1,log.length),rt:r0(mean(log.filter(x=>x.ok).map(x=>x.rt))),
+    score:100*Math.log(2500/L.d)/Math.log(2500/450),extra:{rep,sw:swr,cost,trials:log.length},
+    insight:cost!=null?`Switch cost: <b>${cost} ms</b>. That's the extra time you needed when the rule changed. Lower means more flexible.`:'Keep going to measure your switch cost.'};
+}
+
+/* Number Logic — series completion */
+function genSeries(tier){
+  const R=(a,b)=>a+rand(b-a+1);const I=[0,1,2,3,4,5];
+  const lin=(a,k)=>I.map(i=>a+k*i);
+  const rec=(a,f)=>{const s=[a];for(let i=1;i<6;i++)s.push(f(s[i-1],i));return s};
+  const T={
+    1:[()=>lin(R(1,20),R(2,9)),()=>lin(R(60,99),-R(2,9)),()=>lin(R(0,9),R(10,15))],
+    2:[()=>rec(R(1,4),x=>x*2),()=>rec(R(1,3),x=>x*3),()=>{const p=R(4,9),q=R(1,3);return rec(R(5,20),(x,i)=>i%2?x+p:x-q)},()=>lin(R(10,40),R(12,25))],
+    3:[()=>{let d=R(1,4);const dd=R(1,3);return rec(R(1,10),x=>{const y=x+d;d+=dd;return y})},
+       ()=>{const a=R(1,9),k=R(2,5),b=R(30,50),m=R(2,5);return [a,b,a+k,b-m,a+2*k,b-2*m]},
+       ()=>{const c=R(-1,4);return [1,2,3,4,5,6].map(i=>i*i+c)}],
+    4:[()=>{const s=[R(1,5),R(2,7)];while(s.length<6)s.push(s[s.length-1]+s[s.length-2]);return s},
+       ()=>{const k=R(2,3),c=[-1,1,2,3][rand(4)];return rec(R(1,4),x=>x*k+c)},
+       ()=>{const c=R(1,5);return rec(R(1,5),(x,i)=>i%2?x*2:x+c)},
+       ()=>{const st=R(1,4);return I.map(i=>{const n=st+i;return n*(n+1)/2})}],
+    5:[()=>{const st=R(1,3);return I.map(i=>(st+i)**3)},
+       ()=>{let d=R(1,3);return rec(R(1,9),x=>{const y=x+d;d*=2;return y})},
+       ()=>{const P=[2,3,5,7,11,13,17,19,23,29,31,37];const o=rand(5);return P.slice(o,o+6)},
+       ()=>{const a=R(2,5);return rec(a,(x,i)=>i%2?x*x-x:x+i)},
+       ()=>{const k=R(2,4);return rec(R(2,6),(x,i)=>x*k-i)}],
+  };
+  return T[tier][rand(T[tier].length)]();
+}
+function seriesOptions(s){
+  const ans=s[5],d=s[4]-s[3],d2=s[3]-s[2];const c=[];
+  const add=v=>{if(Number.isFinite(v)&&v!==ans&&!c.includes(v))c.push(v)};
+  add(s[4]+d);add(s[4]+d2);
+  shuffle([ans+1,ans-1,ans+2,ans-2,ans+d,ans-d,Math.round(ans*1.1),ans+10,ans-10]).forEach(add);
+  const o=c.slice(0,3);o.push(ans);return shuffle(o);
+}
+async function gameSeries(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.series;
+  const t0=run.now(),DUR=120000;let pts=0,n=0,ok=0,ws=0;
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    const s=genSeries(L.tier),opts=seriesOptions(s);
+    stage.innerHTML=`<div class="series">${s.slice(0,5).map(v=>`<span>${v}</span>`).join('')}<span class="qm">?</span></div>`;
+    controls.innerHTML=`<div class="grid2">${opts.map(v=>`<button class="big opt" data-k="${v}">${v}</button>`).join('')}</div>`;
+    const km={};opts.forEach((v,i)=>km[String(i+1)]=String(v));
+    const r=await waitTap(controls,30000,run,km);n++;
+    const good=r.k!==null&&+r.k===s[5];
+    controls.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.k===s[5])b.classList.add('ok');else if(b.dataset.k===r.k)b.classList.add('no')});
+    $('.qm',stage).textContent=s[5];
+    if(good){ok++;pts+=L.tier;goodFx();ws=0;if(++L.streak>=2){L.streak=0;if(L.tier<5){L.tier++;ctx.toast(`Tier ${L.tier} unlocked`)}}}
+    else{badFx();L.streak=0;if(++ws>=2&&L.tier>1){L.tier--;ws=0;ctx.toast(`Back to tier ${L.tier}`)}}
+    ctx.setLevel();
+    await run.wait(good?750:1700);
+  }
+  return {acc:ok/Math.max(1,n),score:pts,extra:{items:n,correct:ok,tier:L.tier},insight:`${ok} of ${n} patterns solved, worth ${pts} points (harder tiers score more).`};
+}
+
+/* Word Pairs — associative memory */
+const WORDS='RIVER LAMP CANDLE MIRROR GARDEN PENCIL ANCHOR BUCKET CASTLE DESERT FEATHER GUITAR HAMMER ISLAND JACKET KETTLE LADDER MAGNET NAPKIN ORANGE PARROT PILLOW ROCKET SADDLE TICKET TOWER VIOLIN WALLET WINDOW ZIPPER BASKET BRIDGE CAMERA DONKEY ENGINE FOREST GLOVES HELMET IGLOO JUNGLE KNIFE LEMON MARBLE NEEDLE OCEAN PEPPER QUEEN RABBIT SPOON TABLE UMBRELLA VALLEY WHALE YACHT BOTTLE CARPET DRAGON FOUNTAIN GLACIER HARBOR LANTERN MEADOW OYSTER PIANO SPIDER TRUMPET VOLCANO WAGON BALLOON CACTUS DIAMOND FALCON GRAPE HONEY JEWEL KITE MAPLE NEST PEARL QUILT ROBIN SHELL TIGER TULIP VELVET WHEEL CLOCK BREAD CHAIR FLUTE STONE CLOUD TRAIN SNAIL BEACH TORCH COMPASS COFFEE MUFFIN PUZZLE SOCKET TEAPOT BANJO CHERRY DOLPHIN EAGLE FERRY GOBLET HAMMOCK INK JAR KAYAK LOBSTER MITTEN NUTMEG OLIVE PAPAYA RADIO SCARF TRACTOR VASE'.split(' ');
+async function gamePairs(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.pairs;const t0=run.now();const rounds=[];
+  do{
+    const k=L.k;const w=shuffle([...WORDS]).slice(0,2*k);const pairs=[];for(let i=0;i<k;i++)pairs.push([w[2*i],w[2*i+1]]);
+    controls.innerHTML='<div class="q mu">Memorize</div><div style="height:76px"></div>';
+    ctx.toast(`Round ${rounds.length+1}: memorize ${k} pairs`);await run.wait(1300);
+    for(let i=0;i<k;i++){
+      stage.innerHTML=`<div class="pair"><div>${pairs[i][0]}</div><div class="amp">↓</div><div>${pairs[i][1]}</div><div class="pc">${i+1} / ${k}</div></div>`;
+      ctx.setProgress(Math.min(.98,(run.now()-t0)/90000));
+      await run.wait(2700);stage.innerHTML='';await run.wait(300);
+    }
+    stage.innerHTML='<div class="q mu">Recall…</div>';await run.wait(1200);
+    let ok=0;
+    for(const i of shuffle(pairs.map((_,j)=>j))){
+      const [a,b]=pairs[i];const opts=shuffle([b,...shuffle(pairs.filter((_,j)=>j!==i).map(p=>p[1])).slice(0,3)]);
+      stage.innerHTML=`<div class="pair"><div>${a}</div><div class="amp">↓</div><div class="qm">?</div></div>`;
+      controls.innerHTML=`<div class="grid2">${opts.map(v=>`<button class="big opt wopt" data-k="${v}">${v}</button>`).join('')}</div>`;
+      const r=await waitTap(controls,15000,run);const good=r.k===b;
+      controls.querySelectorAll('.opt').forEach(x=>{if(x.dataset.k===b)x.classList.add('ok');else if(x.dataset.k===r.k)x.classList.add('no')});
+      if(good){ok++;goodFx(true)}else badFx();
+      ctx.setProgress(Math.min(.98,(run.now()-t0)/90000));
+      await run.wait(good?450:1100);
+    }
+    const acc=ok/k;rounds.push({k,acc});
+    if(acc>=.85)L.k=Math.min(12,L.k+1);else if(acc<.6)L.k=Math.max(3,L.k-1);
+    ctx.setLevel();ctx.toast(`${ok}/${k} recalled`);await run.wait(1200);
+  }while(run.now()-t0<70000);
+  const acc=mean(rounds.map(r=>r.acc));
+  return {acc,score:mean(rounds.map(r=>r.k*r.acc)),extra:{rounds},insight:`Rounds: ${rounds.map(r=>`${Math.round(r.acc*r.k)}/${r.k}`).join(', ')}. Tip: link each pair in a vivid image (a LAMP floating down a RIVER).`};
+}
+
+/* Turn & Match — mental rotation (same shape, or its mirror image?) */
+const rotPt=([x,y])=>[y,-x],mirPt=([x,y])=>[-x,y];
+const canon=cs=>{const mx=Math.min(...cs.map(c=>c[0])),my=Math.min(...cs.map(c=>c[1]));return cs.map(([x,y])=>(x-mx)+','+(y-my)).sort().join(' ')};
+function polyo(k){
+  for(let guard=0;guard<200;guard++){
+    const cs=[[0,0]],has=new Set(['0,0']);
+    while(cs.length<k){const [x,y]=cs[rand(cs.length)];const [dx,dy]=[[1,0],[-1,0],[0,1],[0,-1]][rand(4)];const key=(x+dx)+','+(y+dy);if(!has.has(key)){has.add(key);cs.push([x+dx,y+dy])}}
+    const rots=new Set();let r=cs;for(let i=0;i<4;i++){rots.add(canon(r));r=r.map(rotPt)}
+    if(!rots.has(canon(cs.map(mirPt))))return cs;
+  }
+  return [[0,0],[1,0],[2,0],[2,1]];
+}
+function polySVG(cs,angle,color){
+  const cx=mean(cs.map(c=>c[0]))+.5,cy=mean(cs.map(c=>c[1]))+.5;
+  return `<svg viewBox="-4.2 -4.2 8.4 8.4" class="rot-svg" aria-hidden="true"><g transform="rotate(${angle})">${cs.map(([x,y])=>`<rect x="${(x-cx+.04).toFixed(2)}" y="${(y-cy+.04).toFixed(2)}" width=".92" height=".92" rx=".16" fill="${color}"/>`).join('')}</g></svg>`;
+}
+async function gameRotate(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.rotate;
+  stage.innerHTML='<div class="rot"><div class="rot-p" id="rA"></div><div class="rot-vs">?</div><div class="rot-p" id="rB"></div></div>';
+  const A=$('#rA',stage),B=$('#rB',stage),vs=$('.rot-vs',stage);
+  controls.innerHTML='<div class="q" id="rq"></div><div class="row2"><button class="big rotb" data-k="S">Same<small>just turned</small></button><button class="big rotb" data-k="M">Mirror<small>flipped over</small></button></div>';
+  const rq=$('#rq');const t0=run.now(),DUR=80000;const log=[];let streak=0;
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    A.innerHTML='';B.innerHTML='';vs.textContent='';await run.wait(300+rand(200));
+    const cs=polyo(L.cells),mir=Math.random()<.5;
+    const step=L.cells<=4?90:L.cells===5?45:30;const turns=360/step;
+    const a1=rand(turns)*step,a2=a1+(1+rand(turns-1))*step;
+    A.innerHTML=polySVG(cs,a1,'var(--rotate)');B.innerHTML=polySVG(mir?cs.map(mirPt):cs,a2,'var(--rotate)');vs.textContent='?';
+    const r=await waitTap(controls,L.d,run,{ArrowLeft:'S',ArrowRight:'M',s:'S',m:'M'});
+    const ok=r.k===(mir?'M':'S');log.push({ok,rt:r.k?r.rt:null,mir});
+    vs.textContent=mir?'⇋':'=';
+    if(ok){goodFx(true);rq.textContent='';if(++streak>=2){streak=0;L.d=Math.max(1100,L.d*.9);if(L.d<1800&&L.cells<7){L.cells++;L.d=3400;ctx.toast(`${L.cells} blocks: more angles, more to turn`)}}}
+    else{badFx();streak=0;L.d=Math.min(5000,L.d*1.15);rq.textContent=r.k===null?'Too slow':mir?'It was a mirror image':'Same shape, just turned';rq.className='q noc'}
+    ctx.setLevel();await run.wait(ok?260:1100);rq.textContent='';
+  }
+  const good=log.filter(x=>x.ok);
+  return {acc:good.length/Math.max(1,log.length),rt:r0(mean(good.map(x=>x.rt))),
+    score:(L.cells-4)*100+100*Math.log(5000/L.d)/Math.log(5000/1100),extra:{cells:L.cells,d:Math.round(L.d),trials:log.length},
+    insight:`${good.length} of ${log.length} correct at ${L.cells} blocks. Tip: pick one corner of the left shape and find the same corner on the right, then check which side the rest sits on.`};
+}
+
+/* Glow Trail — visuospatial span (Corsi-style) */
+async function gameTrail(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.trail;
+  stage.innerHTML=`<div class="nbwrap"><div class="nbn" id="tn"></div><div class="grid4">${'<div class="tile"></div>'.repeat(16)}</div></div>`;
+  const tiles=[...stage.querySelectorAll('.tile')],tn=$('#tn',stage),grid=$('.grid4',stage);
+  const t0=run.now(),DUR=85000;const log=[];let fails=0,best=0;
+  const lit=async(i,ms)=>{tiles[i].classList.add('on');await run.wait(ms);tiles[i].classList.remove('on')};
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    const n=L.span;tn.textContent=`Watch ${n} tiles`;controls.innerHTML='<div class="q mu">Watch the trail</div><div style="height:76px"></div>';
+    await run.wait(700);
+    const seq=[];for(let i=0;i<n;i++){let t;do{t=rand(16)}while(seq.includes(t)&&seq.length<16);seq.push(t)}
+    for(const t of seq){await lit(t,560);await run.wait(220)}
+    tn.textContent='Your turn';controls.innerHTML=`<div class="q">Tap the tiles in the same order</div><div class="trail-dots">${seq.map(()=>'<i></i>').join('')}</div>`;
+    tiles.forEach((t,i)=>{t.dataset.k=i;t.classList.add('tap')});
+    let ok=true;const dots=[...controls.querySelectorAll('.trail-dots i')];
+    for(let j=0;j<n;j++){
+      const r=await waitTap(grid,12000,run);
+      if(r.k===null){ok=false;break}
+      const i=+r.k;tiles[i].classList.add(i===seq[j]?'hit':'miss');setTimeout(()=>tiles[i].classList.remove('hit','miss'),280);
+      if(i!==seq[j]){ok=false;break}
+      dots[j].classList.add('on');beep(520+j*70,.05,'sine',.03);
+    }
+    tiles.forEach(t=>{t.classList.remove('tap');delete t.dataset.k});
+    log.push({n,ok});
+    if(ok){goodFx();best=Math.max(best,n);fails=0;if(L.span<10){L.span++;}controls.innerHTML='<div class="q okc">Perfect trail</div><div style="height:76px"></div>'}
+    else{badFx();seq.forEach((t,k)=>setTimeout(()=>{tiles[t].classList.add('show');tiles[t].textContent=k+1},k*90));
+      controls.innerHTML='<div class="q noc">Here\'s how it went</div><div style="height:76px"></div>';
+      if(++fails>=2&&L.span>2){L.span--;fails=0}}
+    ctx.setLevel();await run.wait(ok?800:1700);
+    tiles.forEach(t=>{t.classList.remove('show');t.textContent=''});
+  }
+  return {acc:log.filter(x=>x.ok).length/Math.max(1,log.length),score:best||Math.max(2,L.span-1),extra:{best,trials:log.length,span:L.span},
+    insight:best?`Longest trail you repeated: <b>${best} tiles</b>. Most adults land around 5 or 6. Tip: trace the trail as a shape, like a zigzag or a letter, rather than single tiles.`:'Tip: trace the trail as a shape, like a zigzag or a letter, rather than remembering single tiles.'};
+}
+
+
+/* ===== v4 games (Dec 2026): Swarm Watch, Rule Hunter, Missing Piece, Odd One Out ===== */
+
+/* Swarm Watch — multiple object tracking */
+async function gameTrack(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.track;
+  const W=Math.max(240,Math.min(stage.clientWidth-8,stage.clientHeight-8,400));const dpr=Math.min(3,devicePixelRatio||1);
+  stage.innerHTML=`<div class="mot" style="width:${W}px;height:${W}px"><canvas width="${Math.round(W*dpr)}" height="${Math.round(W*dpr)}" style="width:${W}px;height:${W}px"></canvas></div>`;
+  const cv=$('canvas',stage),g=cv.getContext('2d');g.scale(dpr,dpr);
+  const css=getComputedStyle(document.documentElement);const TC=(css.getPropertyValue('--track')||'#F0ABFC').trim();
+  const r=W*.042;const t0=run.now(),DUR=95000;const log=[];
+  let dots=[];
+  const place=n=>{const a=[];let guard=0;while(a.length<n&&guard++<5000){const x=r*1.6+Math.random()*(W-r*3.2),y=r*1.6+Math.random()*(W-r*3.2);
+    if(a.every(d=>Math.hypot(d.x-x,d.y-y)>r*3.2)){const th=Math.random()*Math.PI*2;a.push({x,y,th})}}return a};
+  const draw=(mode,sel=[],tg=new Set())=>{
+    g.clearRect(0,0,W,W);
+    dots.forEach((d,i)=>{const isT=tg.has(i),isS=sel.includes(i);
+      g.beginPath();g.arc(d.x,d.y,r,0,Math.PI*2);
+      let fill='#8D99AE',glow=0,stroke=null;
+      if(mode==='cue'&&isT){fill=TC;glow=18}
+      if(mode==='pick'&&isS){fill='#E9EEF6';stroke=TC}
+      if(mode==='reveal'){if(isT&&isS){fill='#4ADE80';glow=12}else if(isS){fill='#FF6B6B'}else if(isT){fill='#8D99AE';stroke='#4ADE80'}}
+      g.shadowBlur=glow;g.shadowColor=fill;g.fillStyle=fill;g.fill();g.shadowBlur=0;
+      if(stroke){g.lineWidth=4;g.strokeStyle=stroke;g.beginPath();g.arc(d.x,d.y,r+4,0,Math.PI*2);g.stroke()}});
+  };
+  const step=(dt,sp)=>{const v=sp*W;
+    dots.forEach(d=>{d.th+=(Math.random()-.5)*.35;d.x+=Math.cos(d.th)*v*dt;d.y+=Math.sin(d.th)*v*dt;
+      if(d.x<r){d.x=r;d.th=Math.PI-d.th}if(d.x>W-r){d.x=W-r;d.th=Math.PI-d.th}
+      if(d.y<r){d.y=r;d.th=-d.th}if(d.y>W-r){d.y=W-r;d.th=-d.th}});
+    for(let i=0;i<dots.length;i++)for(let j=i+1;j<dots.length;j++){const a=dots[i],b=dots[j],dx=b.x-a.x,dy=b.y-a.y,q=Math.hypot(dx,dy);
+      if(q<r*2.3&&q>0){const t=a.th;a.th=b.th;b.th=t;const push=(r*2.3-q)/2,ux=dx/q,uy=dy/q;a.x-=ux*push;a.y-=uy*push;b.x+=ux*push;b.y+=uy*push}}
+  };
+  const animate=(ms,sp)=>new Promise((res,rej)=>{let left=ms,last=performance.now(),raf;
+    const ab=()=>{cancelAnimationFrame(raf);rej(new Error('abort'))};run.on(ab);
+    const f=()=>{const now=performance.now();const dt=Math.min((now-last)/1000,.05);last=now;
+      if(!run.paused){left-=dt*1000;step(dt,sp);draw('move')}
+      if(left<=0){run.off(ab);res()}else raf=requestAnimationFrame(f)};
+    raf=requestAnimationFrame(f)});
+  const pick=k=>new Promise((res,rej)=>{const sel=[];
+    const fin=v=>{cv.removeEventListener('pointerdown',ph);run.off(ab);if(v==='abort')rej(new Error('abort'));else res(sel)};
+    const ab=()=>fin('abort');
+    const ph=e=>{e.preventDefault();if(run.paused)return;const rc=cv.getBoundingClientRect();const x=(e.clientX-rc.left)/rc.width*W,y=(e.clientY-rc.top)/rc.height*W;
+      let best=-1,bd=1e9;dots.forEach((d,i)=>{const q=Math.hypot(d.x-x,d.y-y);if(q<bd){bd=q;best=i}});
+      if(best<0||bd>r*2.6)return;const j=sel.indexOf(best);if(j>=0)sel.splice(j,1);else sel.push(best);
+      beep(620,.03,'sine',.02);vib(6);draw('pick',sel);const q=$('#tq');if(q)q.textContent=`Tap the ${k} you tracked · ${sel.length}/${k}`;
+      if(sel.length>=k)fin()};
+    cv.addEventListener('pointerdown',ph);run.on(ab)});
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    const k=L.k,n=k*2+2;dots=place(n);const tg=new Set(shuffle([...Array(n).keys()]).slice(0,k));
+    controls.innerHTML=`<div class="q" style="color:var(--gc)">Remember the ${k} glowing dots</div><div style="height:76px"></div>`;
+    draw('cue',[],tg);await run.wait(2200);
+    controls.innerHTML='<div class="q mu">Follow them…</div><div style="height:76px"></div>';
+    await animate(5200+rand(1600),L.sp);
+    controls.innerHTML=`<div class="q" id="tq">Tap the ${k} you tracked · 0/${k}</div><div class="note" style="text-align:center;min-height:54px">Tap a dot again to unselect it.</div>`;
+    draw('pick');
+    const sel=await pick(k);
+    const hits=sel.filter(i=>tg.has(i)).length,perfect=hits===k;
+    log.push({k,hits,perfect,sp:L.sp});draw('reveal',sel,tg);
+    if(perfect){goodFx();L.sp=Math.min(.62,L.sp*1.1);
+      if(L.sp>=.55&&L.k<5){L.k++;L.sp=.26;ctx.toast(`Level up: track ${L.k} dots`)}}
+    else{badFx();L.sp=Math.max(.14,L.sp*.88);
+      if(L.sp<=.16&&L.k>2&&log.slice(-2).every(x=>!x.perfect)){L.k--;L.sp=.42;ctx.toast(`Easing off: ${L.k} dots`)}}
+    controls.innerHTML=`<div class="q ${perfect?'okc':'noc'}">${perfect?'All found':`${hits} of ${k} found`}</div><div style="height:76px"></div>`;
+    ctx.setLevel();await run.wait(perfect?1000:1800);
+  }
+  const tot=log.reduce((a,x)=>a+x.k,0),hit=log.reduce((a,x)=>a+x.hits,0),pf=log.filter(x=>x.perfect).length;
+  return {acc:hit/Math.max(1,tot),score:levelPct('track',true),kv:[`${pf}/${log.length}`,'perfect rounds'],extra:{k:L.k,sp:+L.sp.toFixed(3),rounds:log.length,perfect:pf,hit,tot},
+    insight:`You kept hold of <b>${hit} of ${tot}</b> target dots across ${log.length} rounds. Tip: soften your gaze on the middle of the box and watch the targets as one stretching shape, not dot by dot.`};
+}
+
+/* Rule Hunter — set shifting, in the style of the Wisconsin card sort */
+const HC=['#FF6B6B','#4DA3FF','#3DDC84','#FFD43B'];
+function huntShape(s,x,y,R,c){
+  if(s===0)return `<circle cx="${x}" cy="${y}" r="${R}" fill="${c}"/>`;
+  if(s===1)return `<polygon points="${x},${y-R} ${x+R*.95},${y+R*.75} ${x-R*.95},${y+R*.75}" fill="${c}"/>`;
+  if(s===2){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?R*.45:R*1.05;p+=`${(x+q*Math.cos(a)).toFixed(1)},${(y+q*Math.sin(a)).toFixed(1)} `}return `<polygon points="${p}" fill="${c}"/>`}
+  const w=R*.42;return `<path d="M${x-w} ${y-R}h${2*w}v${R-w}h${R-w}v${2*w}h${-(R-w)}v${R-w}h${-2*w}v${-(R-w)}h${-(R-w)}v${-2*w}h${R-w}z" fill="${c}"/>`;
+}
+function huntCard(c,s,n){
+  const P={1:[[50,50]],2:[[50,28],[50,72]],3:[[50,20],[50,50],[50,80]],4:[[29,29],[71,29],[29,71],[71,71]]}[n];
+  const R=n===1?20:n===2?15:n===3?11.5:14;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${P.map(([x,y])=>huntShape(s,x,y,R,HC[c])).join('')}</svg>`;
+}
+const HUNT_LV=[null,{need:6,d:0},{need:5,d:0},{need:4,d:0},{need:4,d:4000},{need:3,d:3200},{need:3,d:2500}];
+async function gameHunt(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.hunt;
+  stage.innerHTML=`<div class="hunt"><div class="h-refs">${[0,1,2,3].map(i=>`<button class="h-ref" data-k="${i}">${huntCard(i,i,i+1)}</button>`).join('')}</div>
+    <div class="h-arrow">↑ match it to one of these</div><div class="h-cur"></div><div class="h-dots"></div></div>`;
+  const cur=$('.h-cur',stage),refs=[...stage.querySelectorAll('.h-ref')],hd=$('.h-dots',stage);
+  controls.innerHTML='<div class="q" id="hq"></div><div style="height:76px"></div>';const hq=$('#hq');
+  const t0=run.now(),DUR=100000;const log=[];
+  let rule=rand(3),prev=null,streak=0,cats=0,pts=0,catErr=0,afterSwitch=false,toFind=0;const finds=[];let persev=0;
+  const dots=()=>{hd.innerHTML=`${'<i class="on"></i>'.repeat(cats)}<span>${cats} rule${cats===1?'':'s'} cracked</span>`};dots();
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    const p=shuffle([0,1,2,3]).slice(0,3);const card={c:p[0],s:p[1],n:p[2]+1};
+    const want=rule===0?card.c:rule===1?card.s:card.n-1;
+    cur.innerHTML=huntCard(card.c,card.s,card.n);cur.classList.remove('pop');void cur.offsetWidth;cur.classList.add('pop');
+    const lv=HUNT_LV[L.lv];
+    const rr=await waitTap(stage,lv.d||0,run,{'1':'0','2':'1','3':'2','4':'3'});
+    const pickI=rr.k===null?-1:+rr.k;const ok=pickI===want;
+    const pv=prev!==null&&afterSwitch&&pickI>=0&&pickI===(prev===0?card.c:prev===1?card.s:card.n-1);
+    if(pv)persev++;
+    log.push({ok,rt:rr.k!==null?rr.rt:null,pv});if(afterSwitch)toFind++;
+    if(pickI>=0)refs[pickI].classList.add(ok?'ok':'no');
+    if(ok){beep(760,.05,'sine',.03);vib(6);hq.textContent='Right';hq.className='q okc';streak++;if(afterSwitch){afterSwitch=false;finds.push(toFind)}}
+    else{badFx();hq.textContent=rr.k===null?'Too slow':'Wrong';hq.className='q noc';streak=0;catErr++}
+    if(streak>=lv.need){
+      cats++;pts+=L.lv;dots();
+      if(catErr<=2&&L.lv<6){L.lv++;ctx.toast(`Level ${L.lv}: ${HUNT_LV[L.lv].need} in a row${HUNT_LV[L.lv].d?`, ${HUNT_LV[L.lv].d/1000}s each`:''}`)}
+      else if(catErr>=6&&L.lv>1){L.lv--}
+      ctx.setLevel();
+      prev=rule;rule=(rule+1+rand(2))%3;streak=0;catErr=0;afterSwitch=true;toFind=0;
+    }
+    await run.wait(ok?420:700);refs.forEach(b=>b.classList.remove('ok','no'));hq.textContent='';hq.className='q';
+  }
+  if(cats===0&&L.lv>1&&log.length>=12&&log.filter(x=>x.ok).length/log.length<.6)L.lv--;
+  const avgFind=finds.length?+(mean(finds)).toFixed(1):null;
+  return {acc:log.filter(x=>x.ok).length/Math.max(1,log.length),rt:r0(mean(log.filter(x=>x.ok&&x.rt).map(x=>x.rt))),score:pts,kv:[String(cats),'rules cracked'],
+    extra:{cats,persev,avgFind,trials:log.length,lv:L.lv},
+    insight:`You cracked <b>${cats} rule${cats===1?'':'s'}</b>.${avgFind!=null?` After a silent switch you needed about <b>${avgFind} cards</b> to find the new rule.`:''}${persev?` ${persev} time${persev===1?'':'s'} you stuck with the old rule after it stopped working; that's the habit this game trains you out of.`:''} Tip: after a "Wrong" that breaks a run, test a different feature on the very next card.`};
+}
+
+/* Missing Piece — matrix reasoning */
+const MX_COL=['#7CF2C6','#FF8FA3','#FFD166'];
+function mxShape(s,x,y,R,c,f){
+  const st=f?`fill="none" stroke="${c}" stroke-width="3.2"`:`fill="${c}"`;
+  if(s===0)return `<circle cx="${x}" cy="${y}" r="${R}" ${st}/>`;
+  if(s===1)return `<rect x="${x-R*.86}" y="${y-R*.86}" width="${R*1.72}" height="${R*1.72}" rx="2" ${st}/>`;
+  if(s===2)return `<polygon points="${x},${y-R} ${x+R*.98},${y+R*.78} ${x-R*.98},${y+R*.78}" ${st} stroke-linejoin="round"/>`;
+  return `<polygon points="${x},${y-R*1.1} ${x+R*.85},${y} ${x},${y+R*1.1} ${x-R*.85},${y}" ${st}/>`;
+}
+function mxCell(a){
+  const P={1:[[50,50]],2:[[29,50],[71,50]],3:[[50,27],[27,71],[73,71]]}[a.n];
+  const R=(a.n===1?[15,21,28]:[10,14,18])[a.sz];
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${P.map(([x,y])=>mxShape(a.sh,x,y,R,MX_COL[a.co],a.fi)).join('')}</svg>`;
+}
+const MX_ATTR={sh:4,n:3,co:3,fi:2,sz:3};
+function genMatrix(tier){
+  const nv=Math.min(4,tier);const can=shuffle(['sh','n','co','sz','fi']);
+  const varying=can.filter(k=>k!=='fi'||tier>=4).slice(0,nv);
+  const rules={};
+  for(const k of Object.keys(MX_ATTR)){
+    const V=MX_ATTR[k];
+    if(!varying.includes(k)){const v=rand(V)+(k==='n'?1:0);rules[k]=()=>v;continue}
+    if(k==='fi'){const base=rand(2);rules[k]=(r,c)=>(base+r+c)%2;continue}
+    const ordered=k==='n'||k==='sz';
+    const useProg=ordered&&(tier<3?true:Math.random()<.5);
+    if(useProg){const dir=tier>=5&&Math.random()<.5?-1:1;rules[k]=(r,c)=>{const v=dir>0?c:2-c;return v+(k==='n'?1:0)};continue}
+    const vals=shuffle([...Array(V).keys()]).slice(0,3);const sh=Math.random()<.5?1:2;
+    rules[k]=(r,c)=>vals[(c+r*sh)%3]+(k==='n'?1:0);
+  }
+  const cell=(r,c)=>{const o={};for(const k in rules)o[k]=rules[k](r,c);return o};
+  const M=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)M.push(cell(r,c));
+  const A=M[8];
+  const alt=(k,v)=>{const lo=k==='n'?1:0,hi=lo+MX_ATTR[k]-1;let w;do{w=lo+rand(hi-lo+1)}while(w===v);return w};
+  const pool=shuffle(Object.keys(MX_ATTR));const x=varying[rand(varying.length)];const y=pool.find(k=>k!==x);
+  const xv=alt(x,A[x]),yv=alt(y,A[y]);
+  const D1=Object.assign({},A,{[x]:xv}),D2=Object.assign({},A,{[y]:yv}),D3=Object.assign({},A,{[x]:xv,[y]:yv});
+  return {M,A,opts:shuffle([A,D1,D2,D3]),varying};
+}
+async function gameMatrix(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.matrix;
+  const t0=run.now(),DUR=120000;let pts=0,n=0,ok=0,ws=0;const rts=[];
+  const same=(a,b)=>Object.keys(MX_ATTR).every(k=>a[k]===b[k]);
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    const G=genMatrix(L.tier);
+    const side=Math.max(180,Math.min(stage.clientWidth-8,stage.clientHeight-8,330));
+    stage.innerHTML=`<div class="mx" style="width:${side}px;height:${side}px">${G.M.map((a,i)=>i===8?'<div class="mx-c mx-q">?</div>':`<div class="mx-c">${mxCell(a)}</div>`).join('')}</div>`;
+    controls.innerHTML=`<div class="q mu">Which piece completes the grid?</div><div class="mx-opts">${G.opts.map((a,i)=>`<button class="big mx-o" data-k="${i}">${mxCell(a)}</button>`).join('')}</div>`;
+    const r=await waitTap(controls,45000,run,{'1':'0','2':'1','3':'2','4':'3'});n++;
+    const good=r.k!==null&&same(G.opts[+r.k],G.A);
+    const btns=[...controls.querySelectorAll('.mx-o')];btns.forEach((b,i)=>{if(same(G.opts[i],G.A))b.classList.add('ok');else if(r.k!==null&&+r.k===i)b.classList.add('no')});
+    const q=$('.mx-q',stage);q.classList.add(good?'ok':'no');q.innerHTML=mxCell(G.A);
+    if(good){ok++;pts+=L.tier;rts.push(r.rt);goodFx();ws=0;if(++L.streak>=2){L.streak=0;if(L.tier<5){L.tier++;ctx.toast(`Tier ${L.tier}: ${Math.min(4,L.tier)} features change`)}}}
+    else{badFx();L.streak=0;if(++ws>=2&&L.tier>1){L.tier--;ws=0;ctx.toast(`Back to tier ${L.tier}`)}}
+    controls.querySelector('.q').textContent=good?'Correct':r.k===null?'Time\'s up':'Not quite. Check each feature along the rows.';controls.querySelector('.q').className='q '+(good?'okc':'noc');
+    ctx.setLevel();await run.wait(good?900:2200);
+  }
+  return {acc:ok/Math.max(1,n),score:pts,kv:[String(pts),'points'],extra:{items:n,correct:ok,tier:L.tier,rt:r0(mean(rts))},
+    insight:`${ok} of ${n} grids solved, worth <b>${pts} points</b> (harder tiers score more). Tip: take one feature at a time (number, shape, color, size, fill) and ask what it does along each row.`};
+}
+
+/* Odd One Out — visual search (T among L) */
+function tlGlyph(isT,rot){
+  const p=isT?'M18 22h64M50 22v60':'M28 18v62h52';
+  return `<svg viewBox="0 0 100 100" style="transform:rotate(${rot}deg)" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+async function gameSearch(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.search;
+  const t0=run.now(),DUR=85000;const log=[];let up=0,best=0;
+  controls.innerHTML='<div class="q" id="oq"></div><div class="note" style="text-align:center;min-height:54px">Find the <b style="color:var(--gc)">T</b> hiding among the Ls and tap it.</div>';const oq=$('#oq');
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    const side=3+Math.floor((L.lv-1)/2),all=L.lv%2===0,N=side*side,ti=rand(N);
+    const rots=all?[0,90,180,270]:[0,180];
+    const W=Math.max(200,Math.min(stage.clientWidth-8,stage.clientHeight-8,360));
+    stage.innerHTML=`<div class="srch" style="width:${W}px;height:${W}px;grid-template-columns:repeat(${side},1fr)">${[...Array(N)].map((_,i)=>{const j=()=>(Math.random()*16-8).toFixed(0);
+      return `<button class="s-it" data-k="${i}" style="padding:${Math.round(W/side*.16)}px"><span style="transform:translate(${j()}%,${j()}%)">${tlGlyph(i===ti,rots[rand(rots.length)])}</span></button>`}).join('')}</div>`;
+    const grid=stage.firstElementChild;
+    const r=await waitTap(grid,9000,run);
+    const ok=r.k!==null&&+r.k===ti;
+    grid.children[ti].classList.add('hit');if(r.k!==null&&!ok)grid.children[+r.k].classList.add('miss');
+    log.push({ok,rt:ok?r.rt:null,N,lv:L.lv});
+    if(ok){beep(760,.05,'sine',.03);vib(6);best=Math.max(best,L.lv);oq.textContent=`${(r.rt/1000).toFixed(2)} s`;oq.className='q okc';
+      if(++up>=2){up=0;if(L.lv<10){L.lv++;if(L.lv%2===1)ctx.toast(`Bigger grid: ${3+Math.floor((L.lv-1)/2)}×${3+Math.floor((L.lv-1)/2)}`);else ctx.toast('Now the letters turn every way')}}}
+    else{badFx();up=0;oq.textContent=r.k===null?'Time\'s up. It was here.':'That one was an L';oq.className='q noc';if(L.lv>1)L.lv--}
+    ctx.setLevel();await run.wait(ok?450:1500);oq.textContent='';oq.className='q';
+  }
+  const okr=log.filter(x=>x.ok);let slope=null;
+  if(new Set(okr.map(x=>x.N)).size>=2&&okr.length>=4){const xs=okr.map(x=>x.N),ys=okr.map(x=>x.rt),mx=mean(xs),my=mean(ys);let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2});if(sxx)slope=Math.round(sxy/sxx)}
+  return {acc:okr.length/Math.max(1,log.length),rt:r0(mean(okr.map(x=>x.rt))),score:best||1,extra:{best,lv:L.lv,found:okr.length,trials:log.length,slope},
+    insight:`Found ${okr.length} of ${log.length}.${slope!=null&&slope>0?` Your search cost about <b>${slope} ms per extra letter</b> on the grid; that number drops as scanning gets more efficient.`:''} Tip: sweep row by row like reading, rather than jumping around.`};
+}
+
+Object.assign(GAMES,{
+  track:{id:'track',name:'Swarm Watch',icon:'◉',color:'var(--track)',trains:'Sustained attention · tracking',
+    how:['Some dots glow for 2 seconds. Remember which ones.','Then all the dots look the same and start moving.','When they stop, tap the ones that glowed.','Get them all and the dots speed up. Faster still, and you track one more.'],
+    label:()=>{const L=S.levels.track;return `${L.k} dots · speed ${Math.round(L.sp*100)}`},run:gameTrack},
+  hunt:{id:'hunt',name:'Rule Hunter',icon:'⚑',color:'var(--hunt)',trains:'Rule finding · mental flexibility',
+    how:['Four cards sit at the top. A new card appears in the middle.','Tap the top card it goes with. It could match by color, shape or number, and nobody tells you which.','You only hear Right or Wrong. Use that to work out the rule.','After a run of right answers the rule changes without warning. Notice, and hunt for the new one.'],
+    label:()=>{const l=HUNT_LV[S.levels.hunt.lv];return `Level ${S.levels.hunt.lv} of 6${l.d?` · ${(l.d/1000).toFixed(1)} s`:''}`},run:gameHunt},
+  matrix:{id:'matrix',name:'Missing Piece',icon:'▣',color:'var(--matrix)',trains:'Abstract reasoning · patterns',
+    how:['A 3×3 grid of pictures has one piece missing.','Each feature (number, shape, color, size, fill) follows its own rule along the rows.','Pick the piece that fits every rule.','Two right in a row unlocks a harder tier with more features changing.'],
+    label:()=>`Tier ${S.levels.matrix.tier} of 5`,run:gameMatrix},
+  search:{id:'search',name:'Odd One Out',icon:'⌕',color:'var(--search)',trains:'Visual search · scanning',
+    how:['A grid fills with Ls. One of them is a T.','Find the T and tap it, as fast as you can.','Two quick finds in a row and the grid grows or the letters start turning.','A miss makes it a little easier. You have 9 seconds per grid.'],
+    label:()=>{const l=S.levels.search.lv,s=3+Math.floor((l-1)/2);return `${s}×${s} grid${l%2===0?' · turned':''}`},run:gameSearch},
+});
+
+/* ---------- benchmark tasks (never trained) ---------- */
+const BENCH={
+  span:{id:'span',name:'Backward Digit Span',icon:'⟲',color:'var(--bench)',trains:'Benchmark · working memory',
+    how:['Digits appear one at a time.','Type them in REVERSE order (for 3 · 8 · 1, type 1 · 8 · 3).','The list gets one longer each time you get it right. Two misses at the same length ends the task.']},
+  stroop:{id:'stroop',name:'Color Word',icon:'◧',color:'var(--bench)',trains:'Benchmark · inhibition',
+    how:['A color word appears in colored ink.','Tap the INK color, not what the word says.','Be quick but accurate. 32 trials.']},
+};
+async function keypad(ctx,prompt){
+  const {stage,controls,run}=ctx;const v=[];
+  const draw=()=>{stage.innerHTML=`<div class="kp-q">${prompt}</div><div class="kp-d">${v.join(' ')||'&nbsp;'}</div>`};draw();
+  controls.innerHTML=`<div class="kp">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button class="big" data-k="${k}">${k}</button>`).join('')}</div>`;
+  const km={Backspace:'⌫',Enter:'✓'};for(let i=0;i<10;i++)km[String(i)]=String(i);
+  for(;;){const r=await waitTap(controls,0,run,km);if(r.k==='⌫')v.pop();else if(r.k==='✓'){if(v.length)return v}else if(v.length<12)v.push(+r.k);draw()}
+}
+async function benchSpan(ctx){
+  const {stage,controls,run}=ctx;let len=3,best=0;
+  while(len<=10){
+    let any=false;
+    for(let t=0;t<2;t++){
+      controls.innerHTML='<div class="q mu">Watch the digits</div>';stage.innerHTML='';await run.wait(1000);
+      const ds=[];for(let i=0;i<len;i++){let d;do{d=rand(10)}while(i&&d===ds[i-1]);ds.push(d)}
+      for(const d of ds){stage.innerHTML=`<div class="digit">${d}</div>`;await run.wait(800);stage.innerHTML='';await run.wait(250)}
+      const a=await keypad(ctx,`Type the ${len} digits in reverse`);
+      const good=a.join('')===[...ds].reverse().join('');
+      stage.innerHTML=`<div class="q ${good?'okc':'noc'}">${good?'Correct':'Answer: '+[...ds].reverse().join(' ')}</div>`;
+      good?goodFx():badFx();await run.wait(good?700:1600);
+      if(good){any=true;best=len;break}
+    }
+    ctx.setProgress(Math.min(.95,(len-2)/7));
+    if(!any)break;len++;
+  }
+  return best;
+}
+const COLS=[['RED','#FF5A5A'],['BLUE','#4DA3FF'],['GREEN','#3DDC84'],['YELLOW','#FFD43B']];
+async function benchStroop(ctx){
+  const {stage,controls,run}=ctx;
+  controls.innerHTML=`<div class="sw4">${COLS.map((c,i)=>`<button class="swatch" data-k="${i}" aria-label="${c[0]}" style="background:${c[1]}"></button>`).join('')}</div>`;
+  const N=32,types=shuffle([...Array(N)].map((_,i)=>i%2===0));const log=[];
+  for(let i=0;i<N;i++){
+    stage.innerHTML='<span class="fix" style="font-size:40px">+</span>';await run.wait(350+rand(250));
+    const inc=types[i],ink=rand(4);let w=ink;if(inc)do{w=rand(4)}while(w===ink);
+    stage.innerHTML=`<div class="stroopw" style="color:${COLS[ink][1]}">${COLS[w][0]}</div>`;
+    const r=await waitTap(controls,3000,run,{'1':'0','2':'1','3':'2','4':'3'});
+    const ok=r.k!==null&&+r.k===ink;log.push({inc,ok,rt:r.rt});
+    if(!ok)badFx();
+    stage.innerHTML='';ctx.setProgress((i+1)/N);await run.wait(ok?100:450);
+  }
+  const con=r0(mean(log.filter(x=>x.ok&&!x.inc).map(x=>x.rt))),inc=r0(mean(log.filter(x=>x.ok&&x.inc).map(x=>x.rt)));
+  return {con,inc,effect:con!=null&&inc!=null?inc-con:null,acc:log.filter(x=>x.ok).length/N};
+}
+
+/* ---------- screens: game shell ---------- */
+function gameScreen(g,idx,total,run){
+  hideTabs();CUR_RUN=run;
+  app.innerHTML=`<div class="game" style="--gc:${g.color}">
+    <div class="gtop"><button class="x" id="quit" aria-label="End">✕</button><div class="gt"><div class="gname">${g.name}</div><div class="glv" id="glv">${g.label?g.label():g.trains}</div></div><div class="gidx">${total>1?`${idx+1}/${total}`:''}</div></div>
+    <div class="gbar"><div id="gprog"></div></div>
+    <div class="stage" id="stage"></div><div class="toast" id="toast"></div>
+    <div class="controls" id="controls"></div></div>`;
+  let tt;
+  $('#quit').onclick=()=>{if(document.querySelector('.overlay'))return;run.pause();overlay('Paused','End this session? Finished games are saved. This game won\'t count.','Keep going','End',()=>run.abort(),true,()=>run.resume())};
+  return {run,stage:$('#stage'),controls:$('#controls'),
+    setProgress:f=>{const e=$('#gprog');if(e)e.style.width=clamp(f,0,1)*100+'%'},
+    setLevel:()=>{const e=$('#glv');if(e&&g.label)e.textContent=g.label()},
+    toast:m=>{const e=$('#toast');if(!e)return;e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1900)}};
+}
+function overlay(title,body,no,yes,onYes,danger=true,onNo=null){
+  const o=document.createElement('div');o.className='overlay';
+  o.innerHTML=`<div class="card"><div style="font-weight:700;font-size:18px">${title}</div><div class="mu" style="font-size:14px;margin-top:6px">${body}</div><div class="row2"><button class="btn2" data-a="n">${no}</button><button class="btn2 ${danger?'danger':''}" data-a="y">${yes}</button></div></div>`;
+  o.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;o.remove();if(a.dataset.a==='y')onYes();else if(onNo)onNo()};
+  document.body.appendChild(o);
+}
+async function countdown(ctx){
+  for(const n of [3,2,1]){ctx.stage.innerHTML=`<div class="count">${n}</div>`;beep(520,.05,'sine',.03);await ctx.run.wait(650)}
+  ctx.stage.innerHTML='';
+}
+function intro(g,i,total,lvl=true){
+  hideTabs();
+  return new Promise(res=>{
+    app.innerHTML=`<div class="intro" style="--gc:${g.color}">
+      <div class="i-top"><span>${total>1?`Game ${i+1} of ${total}`:''}</span><button class="link" id="iq">${total>1?'End session':'Cancel'}</button></div>
+      <div class="i-badge">${g.icon}</div><h2>${g.name}</h2><div class="i-tr">${g.trains}</div>
+      <ol>${g.how.map(x=>`<li>${x}</li>`).join('')}</ol>
+      ${lvl&&g.label?`<div class="i-lv">Your level: <b>${g.label()}</b></div>`:'<div class="i-lv"></div>'}
+      <button class="primary" id="ig">Start</button></div>`;
+    window.scrollTo(0,0);
+    $('#ig').onclick=()=>{beep(1,.001);res(true)};$('#iq').onclick=()=>res(false);
+  });
+}
+function resultCard(g,res,lv0,nextName){
+  return new Promise(r=>{
+    const lv1=g.label();const d=levelPct(g.id,true)-res._p0;const cls=lv1===lv0||Math.abs(d)<1e-9?'same':d>0?'up':'down';
+    app.innerHTML=`<div class="intro" style="--gc:${g.color}">
+      <div class="i-top"><span>${g.name}</span><span></span></div>
+      <div class="res-big"><span class="mu" style="font-size:16px">${lv0}</span><span class="ar ${cls}">${cls==='same'?'→':cls==='up'?'↗':'↘'}</span><span class="${cls}">${lv1}</span></div>
+      <div class="mu" style="font-size:13px">${cls==='same'?'Level held':cls==='up'?'Level up. The game adapts to keep you at about 80% correct.':'Eased off a bit. That\'s the adaptive engine keeping it challenging but doable.'}</div>
+      ${res._pb!=null&&res.score>res._pb+1e-9?'<div class="pb">🏆 New personal best</div>':res._pb==null?'<div class="mu" style="font-size:13px;margin-top:6px">First score for this game. Beat it next time.</div>':''}
+      <div class="kv"><div><b data-count="${Number.isFinite(res.acc)?Math.round(res.acc*100):0}" data-suf="%">${pct(res.acc)}</b><span>accuracy</span></div><div><b>${res.kv?res.kv[0]:g.id==='trail'?(res.extra.best||'—')+' tiles':res.rt?res.rt+' ms':g.id==='split'?res.extra.thr+' ms':g.id==='series'?res.score:g.id==='nback'?S.levels.nback.n+'-back':pct(res.acc)}</b><span>${res.kv?res.kv[1]:g.id==='trail'?'longest trail':res.rt?'avg response':g.id==='split'?'flash threshold':g.id==='series'?'points':g.id==='nback'?'next level':'recall'}</span></div></div>
+      <div class="insight">${res.insight}</div>
+      <div style="margin-top:auto"></div>
+      <button class="primary" id="nx">${nextName?'Next: '+nextName:'Finish'}</button></div>`;
+    $('#nx').onclick=()=>r();countUp(app);
+    if((res._pb!=null&&res.score>res._pb+1e-9)||cls==='up')setTimeout(confetti,250);
+  });
+}
+
+/* ---------- session flow ---------- */
+function checkin(){
+  hideTabs();
+  return new Promise(res=>{
+    const last=[...S.sessions].reverse().find(s=>s.ck);const ck=Object.assign({sleep:7,ex:'none',caf:'1',st:2},last?last.ck:{});
+    const seg=(key,vals,labels)=>`<div class="seg" data-f="${key}">${vals.map((v,i)=>`<button data-v="${v}" class="${String(ck[key])===String(v)?'on':''}">${labels[i]}</button>`).join('')}</div>`;
+    app.innerHTML=`<div class="intro">
+      <div class="i-top"><span>Quick check-in · 10 s</span><button class="link" id="cx">Cancel</button></div>
+      <h2 style="margin-top:18px">How are you today?</h2>
+      <div class="mu" style="font-size:14px">This lets you see what actually moves your scores.</div>
+      <div class="ck-row"><div class="ck-l">Sleep last night</div><div class="step"><button data-s="-1">−</button><b id="slp">${ck.sleep.toFixed(1)} h</b><button data-s="1">+</button></div></div>
+      <div class="ck-row"><div class="ck-l">Exercise yesterday</div>${seg('ex',['none','light','hard'],['None','Light','Hard'])}</div>
+      <div class="ck-row"><div class="ck-l">Caffeine so far today</div>${seg('caf',['0','1','2'],['None','1 cup','2+'])}</div>
+      <div class="ck-row"><div class="ck-l">Stress right now</div>${seg('st',[1,2,3,4,5],['1','2','3','4','5'])}</div>
+      <div style="margin-top:auto"></div>
+      <button class="primary" id="cg">Continue</button><button class="link" id="cs" style="width:100%;margin-top:6px">Skip check-in</button></div>`;
+    app.onclick=e=>{
+      const s=e.target.closest('[data-s]');if(s){ck.sleep=clamp(ck.sleep+.5*+s.dataset.s,3,12);$('#slp').textContent=ck.sleep.toFixed(1)+' h';return}
+      const b=e.target.closest('.seg button');if(b){const f=b.parentElement.dataset.f;ck[f]=f==='st'?+b.dataset.v:b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
+    };
+    const done=v=>{app.onclick=null;res(v)};
+    $('#cg').onclick=()=>done(ck);$('#cs').onclick=()=>done(null);$('#cx').onclick=()=>done('cancel');
+  });
+}
+async function runSession(kind,only){PLAYING++;try{return await runSession0(kind,only)}finally{PLAYING--}}
+async function runSession0(kind,only){
+  const back=kind==='single'?'games':'home';
+  const list=kind==='single'?[only]:kind==='deep'?deepList():dailyList();
+  const before=new Set(achievements().filter(a=>a.got).map(a=>a.id));
+  const ck=kind==='single'?null:await checkin();if(ck==='cancel')return nav(back);
+  const start=Date.now();const results=[];
+  for(let i=0;i<list.length;i++){
+    const g=GAMES[list[i]];
+    if(!await intro(g,i,list.length))break;
+    const snap=JSON.stringify(S.levels[g.id]);const lv0=g.label();const p0=levelPct(g.id,true);
+    const run=new Run();const ctx=gameScreen(g,i,list.length,run);
+    try{
+      await countdown(ctx);
+      const s0=Object.assign({},S.levels[g.id]);
+      const res=await g.run(ctx);
+      res.g=g.id;res.lv0=lv0;res.lv1=g.label();
+      res._s0=prevScore(g.id,res.score);res._p0=p0;res._pb=bestScore(g.id);
+      results.push(res);commit([]);
+      await resultCard(g,res,lv0,i<list.length-1?GAMES[list[i+1]].name:null);
+    }catch(e){
+      if(e&&e.message==='abort'){S.levels[g.id]=JSON.parse(snap);break}
+      console.error(e);S.levels[g.id]=JSON.parse(snap);break;
+    }
+  }
+  if(!results.length){saveLocal();return nav(back)}
+  const sess={id:uid(),date:todayKey(),ts:start,kind,dur:Math.round((Date.now()-start)/1000),ck:ck||null,
+    games:results.map(r=>({g:r.g,lv0:r.lv0,lv1:r.lv1,acc:Number.isFinite(r.acc)?+r.acc.toFixed(3):null,rt:r.rt||null,score:+(+r.score).toFixed(3),extra:r.extra}))};
+  S.sessions.push(sess);commit([sess.date.slice(0,7)]);
+  summary(sess,achievements().filter(a=>a.got&&!before.has(a.id)),back);
+}
+function prevScore(g,cur){const a=[];S.sessions.forEach(s=>s.games.forEach(r=>{if(r.g===g)a.push(r.score)}));return a.length?a[a.length-1]:cur}
+function summary(sess,fresh=[],back='home'){
+  const st=calcStreak();
+  app.innerHTML=`<div class="intro">
+    <div class="i-top"><span>${sess.kind==='deep'?'Deep session':sess.kind==='single'?'Game':'Daily session'} complete</span><span></span></div>
+    <div class="i-badge" style="--gc:var(--ac)">✓</div>
+    <h2>Nice work.</h2>
+    <div class="mu">${Math.max(1,Math.round(sess.dur/60))} min · ${st} day streak · ${Math.round(weekMinutes())} of 60 min this week</div>
+    <ul class="glist" style="margin-top:18px">${sess.games.map(r=>{const g=GAMES[r.g];return `<li style="--gc:${g.color}"><span class="dot"></span><div><div class="gl-n">${g.name}</div><div class="gl-t">${pct(r.acc)} accuracy</div></div><div class="gl-l">${r.lv0}<br><b style="color:var(--tx)">→ ${r.lv1}</b></div></li>`}).join('')}</ul>
+    ${fresh.length?`<div class="newb"><b>New achievement${fresh.length>1?'s':''}</b>${badgesHTML(fresh).replace('class="badges"','class="badges" style="margin-top:10px"')}</div>`:''}
+    <div class="note" style="margin-top:14px">The games get harder as you improve, so a level that holds steady is still training you. Watch the long-term trend in Progress, and the benchmarks for anything beyond the games.</div>
+    <div style="margin-top:auto"></div>
+    <button class="primary" id="hm">Done</button></div>`;
+  $('#hm').onclick=()=>nav(back);if(fresh.length)setTimeout(confetti,300);
+}
+async function runBenchmark(){PLAYING++;try{return await runBenchmark0()}finally{PLAYING--}}
+async function runBenchmark0(){
+  hideTabs();
+  const res={id:uid(),date:todayKey(),ts:Date.now()};
+  for(const [i,key] of ['span','stroop'].entries()){
+    const g=BENCH[key];
+    if(!await intro(g,i,2,false))return nav('home');
+    const run=new Run();const ctx=gameScreen(g,i,2,run);
+    try{
+      await countdown(ctx);
+      if(key==='span')res.span=await benchSpan(ctx);
+      else Object.assign(res,{stroop:await benchStroop(ctx)});
+    }catch(e){return nav('home')}
+  }
+  S.benchmarks.push(res);commit([]);
+  const prev=S.benchmarks.length>1?S.benchmarks[0]:null;
+  app.innerHTML=`<div class="intro">
+    <div class="i-top"><span>Benchmark complete</span><span></span></div>
+    <div class="i-badge" style="--gc:var(--bench)">◇</div><h2>Your benchmark</h2>
+    <div class="kv"><div><b>${res.span}</b><span>backward digit span${prev?` (first: ${prev.span})`:''}</span></div>
+    <div><b>${res.stroop.effect!=null?res.stroop.effect+' ms':'—'}</b><span>color-word interference${prev&&prev.stroop.effect!=null?` (first: ${prev.stroop.effect})`:''}</span></div>
+    <div><b>${pct(res.stroop.acc)}</b><span>color-word accuracy</span></div><div><b>${res.stroop.inc??'—'} ms</b><span>mismatched-word response</span></div></div>
+    <div class="insight">You never practice these two tasks, so if they improve across blocks, that's a sign your gains are carrying beyond the games. Next benchmark: <b>${fmtShort(addDays(res.date,28))}</b>.</div>
+    <div style="margin-top:auto"></div><button class="primary" id="hm">Done</button></div>`;
+  $('#hm').onclick=()=>nav('home');
+}
+
+/* ---------- derived stats ---------- */
+function calcStreak(){
+  const days=new Set(S.sessions.map(s=>s.date));let d=todayKey(),n=0;
+  if(!days.has(d))d=addDays(d,-1);
+  while(days.has(d)){n++;d=addDays(d,-1)}
+  return n;
+}
+function mondayKey(){const d=new Date();const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd);return todayKey(d)}
+function weekMinutes(){const m=mondayKey();return S.sessions.filter(s=>s.date>=m).reduce((a,s)=>a+s.dur/60,0)}
+function benchDue(){if(!S.benchmarks.length)return 'baseline';const l=S.benchmarks[S.benchmarks.length-1];return daysBetween(l.date,todayKey())>=28?'due':null}
+const fmtShort=k=>parseKey(k).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+function phase(){
+  const d=daysBetween(S.blockStart,todayKey());
+  if(d<42)return `<div class="ph-t">Training block · week ${Math.floor(d/7)+1} of 6</div><div class="pbar"><i style="width:${Math.min(100,(d+1)/42*100)}%"></i></div><div class="ph-s">Aim for 5 or more sessions a week. Add a deep session on the weekend for a bigger dose.</div>`;
+  if(d<56)return `<div class="ph-t">Maintenance · week ${Math.floor((d-42)/7)+1} of 2</div><div class="pbar"><i style="width:${(d-41)/14*100}%;background:var(--warn)"></i></div><div class="ph-s">Lighter phase: 3 sessions a week keeps your gains. A new block comes next, like the ACTIVE "boosters".</div>`;
+  return `<div class="ph-t">Block complete</div><div class="ph-s" style="margin:6px 0 12px">Take a benchmark, then start a fresh 6-week block.</div><button class="small-btn" id="nb">Start new block</button>`;
+}
+/* detrended composite: per game, residual of score vs. practice order, z-scored */
+function composites(){
+  const by={};S.sessions.forEach((s,si)=>s.games.forEach(r=>{(by[r.g]=by[r.g]||[]).push({si,score:r.score})}));
+  const z={};
+  for(const g in by){const a=by[g];if(a.length<4)continue;const xs=a.map((_,i)=>i),ys=a.map(x=>x.score);
+    const mx=mean(xs),my=mean(ys);let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2});const b=sxx?sxy/sxx:0;
+    const res=ys.map((y,i)=>y-(my+b*(xs[i]-mx)));const sd=Math.sqrt(mean(res.map(e=>e*e)));if(!sd)continue;
+    a.forEach((x,i)=>{(z[x.si]=z[x.si]||[]).push(res[i]/sd)})}
+  return S.sessions.map((s,si)=>z[si]?mean(z[si]):null);
+}
+function patterns(){
+  const c=composites();const rows=S.sessions.map((s,i)=>({ck:s.ck,c:c[i]})).filter(x=>x.ck&&x.c!=null);
+  const T=[['Sleep',x=>x.ck.sleep>=7,'7 h or more','under 7 h'],['Exercise the day before',x=>x.ck.ex!=='none','some','none'],['Caffeine',x=>x.ck.caf!=='0','1 cup or more','none'],['Stress',x=>x.ck.st<=2,'low (1–2)','higher (3–5)']];
+  return T.map(([name,f,a,b])=>{const A=rows.filter(f),B=rows.filter(x=>!f(x));return{name,a,b,nA:A.length,nB:B.length,mA:mean(A.map(x=>x.c)),mB:mean(B.map(x=>x.c))}});
+}
+function spark(vals,color,w=110,h=34){
+  if(vals.length<2)return `<svg width="${w}" height="${h}"><text x="${w}" y="${h/2+4}" fill="#5C6779" font-size="11" text-anchor="end">need 2+ sessions</text></svg>`;
+  const mn=Math.min(...vals),mx=Math.max(...vals),rg=mx-mn||1;
+  const pts=vals.map((v,i)=>[i/(vals.length-1)*(w-6)+3,h-3-(v-mn)/rg*(h-6)]);
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' ')}"/><circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="3" fill="${color}"/></svg>`;
+}
+function toCSV(){
+  const q=v=>{if(v==null)return '';const s=String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const rows=[['type','date','time','session_kind','game','level_start','level_end','accuracy','mean_rt_ms','score','sleep_h','exercise','caffeine','stress','detail']];
+  S.sessions.forEach(s=>{const t=new Date(s.ts).toTimeString().slice(0,5);s.games.forEach(r=>rows.push(['game',s.date,t,s.kind,r.g,r.lv0,r.lv1,r.acc,r.rt,r.score,s.ck?.sleep,s.ck?.ex,s.ck?.caf,s.ck?.st,JSON.stringify(r.extra||{})]))});
+  S.benchmarks.forEach(b=>rows.push(['benchmark',b.date,new Date(b.ts).toTimeString().slice(0,5),'','span+stroop','','','',b.stroop?.inc,'','','','','',JSON.stringify({span:b.span,stroop:b.stroop})]));
+  return rows.map(r=>r.map(q).join(',')).join('\n');
+}
+
+/* ---------- brain profile ---------- */
+const DOMAIN={split:'Speed',nback:'Working memory',flanker:'Focus',switch:'Flexibility',series:'Reasoning',pairs:'Word memory',rotate:'Spatial reasoning',trail:'Spatial memory',track:'Tracking',hunt:'Rule finding',matrix:'Abstract reasoning',search:'Visual search'};
+function levelPct(id,raw){const L=S.levels[id];const lg=(a,b,x)=>100*Math.log(a/x)/Math.log(a/b);let v;
+  switch(id){case 'split':v=((L.stage-1)*100+lg(500,33,L.ms))/3;break;case 'nback':v=(L.n-1)/4*100;break;case 'flanker':v=lg(1500,300,L.d);break;
+    case 'switch':v=lg(2500,450,L.d);break;case 'series':v=(L.tier-1)/4*100;break;case 'pairs':v=(L.k-3)/9*100;break;
+    case 'rotate':v=((L.cells-4)*100+lg(5000,1100,L.d))/3.6;break;case 'trail':v=(L.span-2)/7*100;break;case 'track':v=((L.k-2)*100+100*Math.log(L.sp/.14)/Math.log(.55/.14))/4;break;case 'hunt':v=(L.lv-1)/5*100;break;case 'matrix':v=(L.tier-1)/4*100;break;case 'search':v=(L.lv-1)/9*100;break;default:v=0}
+  return raw?v:clamp(Math.round(v),0,100)}
+const played=id=>S.sessions.some(s=>s.games.some(r=>r.g===id));
+function radar(){
+  const ids=Object.keys(GAMES),n=ids.length,W=360,H=330,cx=180,cy=165,R=98;
+  const pt=(i,f)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+R*f*Math.cos(a),cy+R*f*Math.sin(a)]};
+  const ring=f=>ids.map((_,i)=>pt(i,f).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const vals=ids.map(id=>played(id)?Math.max(.06,levelPct(id)/100):0);
+  const poly=vals.map((v,i)=>pt(i,v).map(x=>x.toFixed(1)).join(',')).join(' ');
+  const lab=ids.map((id,i)=>{const [x,y0]=pt(i,1.17);const anc=Math.abs(x-cx)<8?'middle':x>cx?'start':'end';const p=played(id);
+    const words=DOMAIN[id].split(' '),lines=words.length>1?words:[DOMAIN[id]];const top=y0-(lines.length-1)*6+(y0<cy-20?-8:y0>cy+20?6:0);
+    return `<text text-anchor="${anc}" class="rd-l${p?'':' off'}">${lines.map((w,k)=>`<tspan x="${x.toFixed(1)}" y="${(top+k*12+3).toFixed(1)}">${w}</tspan>`).join('')}<tspan x="${x.toFixed(1)}" y="${(top+lines.length*12+5).toFixed(1)}" class="rd-v" fill="${GAMES[id].color}">${p?levelPct(id):'·'}</tspan></text>`}).join('');
+  return `<svg class="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Brain profile by skill">
+    <defs><radialGradient id="rdg"><stop offset="0" stop-color="#7CF2C6" stop-opacity=".55"/><stop offset="1" stop-color="#8AB4FF" stop-opacity=".22"/></radialGradient></defs>
+    ${[.25,.5,.75,1].map(f=>`<polygon points="${ring(f)}" class="rd-ring"/>`).join('')}
+    ${ids.map((_,i)=>{const [x,y]=pt(i,1);return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rd-ax"/>`}).join('')}
+    <g class="rd-shape" style="transform-origin:${cx}px ${cy}px"><polygon points="${poly}" fill="url(#rdg)" stroke="#7CF2C6" stroke-width="2" stroke-linejoin="round"/>
+    ${vals.map((v,i)=>v?`<circle cx="${pt(i,v)[0].toFixed(1)}" cy="${pt(i,v)[1].toFixed(1)}" r="4.5" fill="${GAMES[ids[i]].color}"/>`:'').join('')}</g>${lab}</svg>`;
+}
+
+/* ---------- achievements (worked out from history, nothing extra is stored) ---------- */
+function longestStreak(){const ds=[...new Set(S.sessions.map(s=>s.date))].sort();let best=0,cur=0,prev=null;
+  ds.forEach(d=>{cur=prev&&daysBetween(prev,d)===1?cur+1:1;best=Math.max(best,cur);prev=d});return best}
+function peak(id,f){let b=null;S.sessions.forEach(s=>s.games.forEach(r=>{if(r.g===id){const v=f(r);if(v!=null&&(b==null||v>b))b=v}}));return b}
+const num=s=>{const m=String(s||'').match(/[\d.]+/);return m?+m[0]:null};
+function achievements(){
+  const ls=longestStreak(),ns=S.sessions.length,deep=S.sessions.some(s=>s.kind==='deep');
+  const nb=Math.max(S.levels.nback.n,peak('nback',r=>num(r.lv1))||0);
+  const allP=Object.keys(GAMES).every(played);
+  return [
+    ['first','✦','First step','Finish your first session',ns>=1],
+    ['s3','◔','Warming up','3-day streak',ls>=3],
+    ['s7','◑','One full week','7-day streak',ls>=7],
+    ['s21','●','Habit formed','21-day streak',ls>=21],
+    ['n10','⬡','Ten down','10 sessions',ns>=10],
+    ['n50','⬢','Regular','50 sessions',ns>=50],
+    ['deep','◎','Deep diver','Finish a deep session',deep],
+    ['all','✺','Full set',`Play all ${Object.keys(GAMES).length} games`,allP],
+    ['base','◇','Baseline','Take your first benchmark',S.benchmarks.length>=1],
+    ['nb3','▦','Three back','Reach 3-back',nb>=3],
+    ['nb5','▩','Memory athlete','Reach 5-back',nb>=5],
+    ['spd','↯','Lightning eyes','Split Focus stage 3',S.levels.split.stage>=3],
+    ['ser','∑','Pattern master','Number Logic tier 5',S.levels.series.tier>=5||(peak('series',r=>num(r.lv1))||0)>=5],
+    ['trl','✧','Long trail','Repeat a 7-tile trail',(peak('trail',r=>r.extra&&r.extra.best)||0)>=7],
+    ['rot','⟳','Shape shifter','Turn & Match at 6 blocks',S.levels.rotate.cells>=6],
+    ['trk','◉','Eagle eye','Track 5 dots in Swarm Watch',S.levels.track.k>=5],
+    ['hnt','⚑','Rule breaker','Rule Hunter level 5',S.levels.hunt.lv>=5],
+    ['mtx','▣','Missing link','Missing Piece tier 5',S.levels.matrix.tier>=5],
+    ['srh','⌕','Sharp scanner','Odd One Out 7×7 grid',S.levels.search.lv>=9],
+  ].map(([id,icon,name,desc,got])=>({id,icon,name,desc,got:!!got}));
+}
+function badgesHTML(list){return `<div class="badges">${list.map(a=>`<div class="badge${a.got?' got':''}" title="${esc(a.desc)}"><span class="bi">${a.icon}</span><b>${a.name}</b><small>${a.desc}</small></div>`).join('')}</div>`}
+
+/* ---------- fx: confetti and count-up ---------- */
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.createElement('canvas');cv.className='confetti';document.body.appendChild(cv);
+  const dpr=devicePixelRatio||1,W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);
+  const cols=['#7CF2C6','#8AB4FF','#FF8FA3','#FFB454','#C5A3FF','#6EE7F9','#FFD166','#B8F27C'];
+  const P=[...Array(110)].map(()=>({x:W/2+(Math.random()-.5)*60,y:H*.38,vx:(Math.random()-.5)*11,vy:-Math.random()*12-4,s:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[rand(cols.length)]}));
+  const t0=performance.now();
+  const f=t=>{const k=(t-t0)/1600;g.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.globalAlpha=Math.max(0,1-k);g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);g.restore()});
+    if(k<1)requestAnimationFrame(f);else cv.remove()};
+  requestAnimationFrame(f);
+}
+function countUp(root){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  root.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now();
+    const f=t=>{const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+}
+function weekRing(min,goal=60){
+  const f=clamp(min/goal,0,1),R=46,C=2*Math.PI*R;
+  return `<svg viewBox="0 0 120 120" class="ring"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#7CF2C6"/><stop offset="1" stop-color="#8AB4FF"/></linearGradient></defs>
+  <circle cx="60" cy="60" r="${R}" class="ring-bg"/><circle cx="60" cy="60" r="${R}" class="ring-fg" stroke="url(#rg)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-f)).toFixed(1)}" style="--c:${C.toFixed(1)}"/>
+  <text x="60" y="58" text-anchor="middle" class="ring-n">${Math.round(min)}</text><text x="60" y="76" text-anchor="middle" class="ring-s">of ${goal} min</text></svg>`;
+}
+function lastWeekMinutes(){const m=mondayKey(),p=addDays(m,-7);return S.sessions.filter(s=>s.date>=p&&s.date<m).reduce((a,s)=>a+s.dur/60,0)}
+
+/* ---------- games tab ---------- */
+function renderGames(){
+  const cards=Object.values(GAMES).map(g=>{const best=bestScore(g.id),p=played(g.id),n=S.sessions.reduce((a,s)=>a+s.games.filter(r=>r.g===g.id).length,0);
+    return `<button class="gcard" data-play="${g.id}" style="--gc:${g.color}"><span class="gc-ic">${g.icon}</span><span class="gc-t"><b>${g.name}</b><small>${DOMAIN[g.id]} · ${g.label()}</small></span><span class="gc-r">${p?`<b>${levelPct(g.id)}</b><small>${n} play${n===1?'':'s'}</small>`:'<em>New</em>'}</span></button>`}).join('');
+  app.innerHTML=`<header class="hd"><div><div class="date">${Object.keys(GAMES).length} games · ${Object.keys(GAMES).length} skills</div><h1>Games</h1></div><div class="sync ${syncState}" id="sync">${syncHTML()}</div></header>
+    <div class="card"><h3>Your brain profile</h3>${radar()}<div class="note">Each axis is your current level in that game, scaled 0 to 100 (100 ≈ the top of the game's range). It shows where you're strong and where there's room, inside these games. It isn't an IQ score.</div></div>
+    <div class="card"><h3>Play one game</h3><div class="note" style="margin:-4px 0 10px">Short on time, or want to work on one skill? A single game counts toward your streak and weekly minutes.</div><div class="gcards">${cards}</div></div>`;
+  app.onclick=e=>{const b=e.target.closest('[data-play]');if(b)runSession('single',b.dataset.play)};
+}
+
+/* ---------- tabs ---------- */
+let currentTab=null;
+function hideTabs(){currentTab=null;const t=$('.tabs');if(t)t.remove();app.onclick=null}
+function tabsBar(active){
+  let t=$('.tabs');if(!t){t=document.createElement('nav');t.className='tabs';document.body.appendChild(t)}
+  t.innerHTML=`<div>${[['home','◉','Today'],['games','◇','Games'],['progress','↗','Progress'],['science','◈','Science'],['settings','⚙','Settings']].map(([k,i,l])=>`<button data-t="${k}" class="${k===active?'on':''}"><span>${i}</span>${l}</button>`).join('')}</div>`;
+  t.onclick=e=>{const b=e.target.closest('[data-t]');if(b)nav(b.dataset.t)};
+}
+function nav(tab){currentTab=tab;app.onclick=null;renderTab(tab);window.scrollTo(0,0)}
+function renderTab(tab){({home:renderHome,games:renderGames,progress:renderProgress,science:renderScience,settings:renderSettings}[tab])();tabsBar(tab)}
+
+
+/* ===== Polish Dec 2026: screen stays on during games; weekly focus on your weakest game; last 7 days ===== */
+let PLAYING=0,WL=null;
+async function keepAwake(on){try{if(on){if(!WL&&navigator.wakeLock&&document.visibilityState==='visible'){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}else if(WL){const w=WL;WL=null;await w.release()}}catch(e){WL=null}}
+setInterval(()=>keepAwake(PLAYING>0),2500);
+const FKEY='edge.focus';
+function weekFocus(){const m=mondayKey();try{const o=JSON.parse(localStorage.getItem(FKEY)||'null');if(o&&o.week===m&&GAMES[o.g])return o.g}catch(e){}
+  const ids=Object.keys(GAMES).filter(played);if(ids.length<3)return null;
+  const since=addDays(todayKey(),-14),recent=id=>S.sessions.filter(s=>s.date>=since&&s.games.some(r=>r.g===id)).length;
+  const g=ids.slice().sort((a,b)=>(levelPct(a)+recent(a)*4)-(levelPct(b)+recent(b)*4))[0];
+  try{localStorage.setItem(FKEY,JSON.stringify({week:m,g}))}catch(e){}return g}
+function focusCard(){const f=weekFocus();if(!f)return '';const g=GAMES[f],m=mondayKey();
+  const n=S.sessions.filter(s=>s.date>=m&&s.games.some(r=>r.g===f)).length,goal=3;
+  return `<div class="card focus" style="--gc:${g.color}"><div class="fc-h"><span class="dot"></span><div><div class="mu" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase">This week's focus</div><b>${g.name}</b></div><div class="fc-n">${Math.min(n,goal)}/${goal}</div></div>
+    <div class="mu" style="font-size:13px;margin:6px 0 10px">${DOMAIN[f]||g.trains} is your lowest area right now (level ${levelPct(f)}%). It shows up in your daily session every other day; a few extra rounds this week help most.</div>
+    <div class="fc-bar"><i style="width:${Math.round(Math.min(n,goal)/goal*100)}%"></i></div>
+    <button class="small-btn" id="fc-go">Play ${g.name} · ~2 min</button></div>`}
+function last7Card(){const td=todayKey(),c=[0,1,2,3,4,5,6].map(i=>addDays(td,-i)),p=[7,8,9,10,11,12,13].map(i=>addDays(td,-i));
+  const ss=ds=>S.sessions.filter(s=>ds.includes(s.date));const a=ss(c),b=ss(p);if(!a.length&&!b.length)return '';
+  const mins=x=>Math.round(x.reduce((t,s)=>t+s.dur/60,0)),days=x=>new Set(x.map(s=>s.date)).size,games=x=>x.reduce((t,s)=>t+s.games.length,0);
+  const acc=x=>{const v=[];x.forEach(s=>s.games.forEach(r=>{if(Number.isFinite(r.acc))v.push(r.acc)}));return v.length?Math.round(v.reduce((t,y)=>t+y,0)/v.length*100):null};
+  const cell=(l,cv,pv,u)=>{let d='';if(cv!=null&&pv!=null&&cv!==pv){const up=cv>pv;d=`<span style="color:${up?'var(--ok)':'var(--bad)'};font-weight:700">${up?'▲':'▼'} ${Math.abs(cv-pv)}</span> `}
+    return `<div><small>${l}</small><b>${cv==null?'—':cv}${cv!=null&&u?`<span style="font-size:12px;color:var(--mu)"> ${u}</span>`:''}</b><small>${d}${b.length?'was '+(pv==null?'—':pv):'no data before'}</small></div>`};
+  const bars=c.slice().reverse().map(d=>({d,m:S.sessions.filter(s=>s.date===d).reduce((t,s)=>t+s.dur/60,0)})),mx=Math.max(1,...bars.map(x=>x.m));
+  return `<div class="card l7"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">Last 7 days</h3><span class="mu" style="font-size:12px">vs the 7 days before</span></div>
+    <div class="l7-bars">${bars.map(x=>`<div><i style="height:${x.m?Math.max(10,Math.round(x.m/mx*100)):3}%" class="${x.m?'on':''}"></i><span>${'SMTWTFS'[parseKey(x.d).getDay()]}</span></div>`).join('')}</div>
+    <div class="l7-grid">${cell('Days trained',days(a),days(b))}${cell('Minutes',mins(a),mins(b),'min')}${cell('Games played',games(a),games(b))}${cell('Average accuracy',acc(a),acc(b),'%')}</div></div>`}
+
+function renderHome(){
+  const td=todayKey(),done=S.sessions.some(s=>s.date===td),list=dailyList(),bd=benchDue();
+  const h=new Date().getHours();const greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  app.innerHTML=`
+    <header class="hd"><div><div class="date">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div><h1>${greet}</h1></div><div class="sync ${syncState}" id="sync">${syncHTML()}</div></header>
+    <div class="card hero">${weekRing(weekMinutes())}<div class="hero-s"><div><b>${calcStreak()}</b><span>day streak${calcStreak()&&calcStreak()>=longestStreak()?' · your best':''}</span></div><div><b>${S.sessions.length}</b><span>sessions</span></div><div><b>${achievements().filter(a=>a.got).length}<small style="font-size:14px;color:var(--mu)">/${achievements().length}</small></b><span>achievements</span></div></div></div>
+    ${!S.sessions.length?`<div class="card callout"><b>Coming from the Claude version?</b><div class="mu" style="font-size:14px;margin:4px 0 12px">In Claude, open Edge, then Settings, Backup, and tap Download backup. Then here: Settings, Restore, and pick that file. Your levels and history come over.</div><button class="small-btn" id="toRestore">Restore my progress</button></div>`:''}
+    ${bd==='baseline'?`<div class="card callout"><b>Start with a baseline</b><div class="mu" style="font-size:14px;margin:4px 0 12px">Two quick tasks (about 4 min) that you never train on. Retaking them every 4 weeks shows whether your gains carry beyond the games.</div><button class="small-btn" id="bm">Take baseline</button></div>`:''}
+    <div class="card"><h3>Today · about 8 min</h3>
+      <ul class="glist">${list.map((k,i)=>{const g=GAMES[k];return `<li style="--gc:${g.color}"><span class="dot"></span><div><div class="gl-n">${g.name}${i===3?` <span class="mu" style="font-size:11px;font-weight:500">· ${k===weekFocus()&&k!==rotating()?'this week\'s focus':'rotates daily'}</span>`:''}</div><div class="gl-t">${g.trains}</div></div><div class="gl-l">${g.label()}</div></li>`}).join('')}</ul>
+      <button class="primary" id="go">${done?'Play again':'Start session'}</button>${done?'<div class="done">✓ Done for today</div>':''}
+    </div>
+    <button class="ghost" id="deep">Deep session · 8 games · ~18 min</button>
+    ${focusCard()}${last7Card()}
+    <div class="card">${phase()}</div>
+    ${bd==='due'?`<div class="card callout"><b>Benchmark due</b><div class="mu" style="font-size:14px;margin:4px 0 12px">It's been 4 weeks. About 4 minutes. Best done rested, at your usual time of day.</div><button class="small-btn" id="bm">Take benchmark</button></div>`:''}`;
+  $('#go').onclick=()=>runSession('daily');$('#deep').onclick=()=>runSession('deep');
+  {const f=$('#fc-go');if(f)f.onclick=()=>runSession('single',weekFocus())}
+  const bm=$('#bm');if(bm)bm.onclick=runBenchmark;
+  {const tr=$('#toRestore');if(tr)tr.onclick=()=>{nav('settings');const b=$('#bkbox');if(b){b.hidden=false;b.scrollIntoView({block:'center'})}}}
+  const nb=$('#nb');if(nb)nb.onclick=()=>{S.blockStart=todayKey();commit([]);renderTab('home')};
+}
+
+function renderProgress(){
+  const days={};S.sessions.forEach(s=>days[s.date]=(days[s.date]||0)+s.dur/60);
+  const td=todayKey(),mon=mondayKey(),start=addDays(mon,-77);let cells='';
+  for(let i=0;i<84;i++){const k=addDays(start,i);const m=days[k]||0;const fut=k>td;cells+=`<i class="${fut?'fut':m>=12?'l3':m>=6?'l2':m>0?'l1':''}${k===td?' today':''}" title="${k}"></i>`}
+  const gameCards=Object.values(GAMES).map(g=>{const v=[];let bl=null,bs=-Infinity;S.sessions.forEach(s=>s.games.forEach(r=>{if(r.g===g.id){v.push(r.score);if(r.score>bs){bs=r.score;bl=r.lv1}}}));
+    return `<div class="pg" style="--gc:${g.color}"><span class="dot"></span><div class="t"><div class="gl-n">${g.name}</div><div class="gl-t">Now ${g.label()} · ${v.length} session${v.length===1?'':'s'}${bl?` · best ${bl}`:''}</div></div>${spark(v.slice(-30),g.color)}</div>`}).join('');
+  const B=S.benchmarks;
+  const bench=B.length?`<table class="tbl"><tr><th>Date</th><th>Span</th><th>Interference</th><th>Acc.</th></tr>${B.map(b=>`<tr><td>${fmtShort(b.date)}</td><td>${b.span}</td><td>${b.stroop?.effect??'—'} ms</td><td>${pct(b.stroop?.acc)}</td></tr>`).join('')}</table><div class="note" style="margin-top:8px">Higher span is better. Lower interference is better. Expect noise between single tests, so look at the trend across blocks.</div>`:'<div class="note">No benchmark yet. Take your baseline from the Today tab.</div>';
+  const P=patterns();
+  const pat=P.map(p=>{
+    if(p.nA<4||p.nB<4)return `<div class="pat"><b>${p.name}</b><div class="note">Needs at least 4 check-ins in each group (now ${p.nA} vs ${p.nB}).</div></div>`;
+    const sc=v=>clamp(50+v*40,2,98);const bar=(v,col)=>{const x=sc(v);return `<div class="bar"><i style="left:${Math.min(50,x)}%;width:${Math.abs(x-50)}%;background:${col}"></i><i style="left:50%;width:1px;background:#3a4558"></i></div>`};
+    return `<div class="pat"><b>${p.name}</b><div class="bars"><span>${p.a}</span>${bar(p.mA,'var(--ac)')}<span>${p.mA>=0?'+':''}${p.mA.toFixed(2)}</span></div><div class="bars"><span>${p.b}</span>${bar(p.mB,'var(--warn)')}<span>${p.mB>=0?'+':''}${p.mB.toFixed(2)}</span></div><div class="note">n = ${p.nA} vs ${p.nB}</div></div>`}).join('');
+  app.innerHTML=`<header class="hd"><div><div class="date">Your data</div><h1>Progress</h1></div><div class="sync ${syncState}" id="sync">${syncHTML()}</div></header>
+    <div class="card"><h3>This week vs last</h3><div class="wk"><div><b>${Math.round(weekMinutes())} min</b><span>this week</span></div><div><b>${Math.round(lastWeekMinutes())} min</b><span>last week</span></div></div><div class="note" style="margin-top:8px">${weekMinutes()>=lastWeekMinutes()?'Ahead of last week. Keep it steady.':'Behind last week so far. One deep session closes most of the gap.'}</div></div>
+    <div class="card"><h3>Achievements · ${achievements().filter(a=>a.got).length} of ${achievements().length}</h3>${badgesHTML(achievements())}</div>
+    <div class="card"><h3>Last 12 weeks</h3><div class="heat">${cells}</div><div class="note" style="margin-top:8px">Brighter = more minutes that day.</div></div>
+    <div class="card"><h3>Games · score trend</h3>${gameCards}</div>
+    <div class="card"><h3>Benchmarks · untrained</h3>${bench}</div>
+    <div class="card"><h3>Your patterns</h3><div class="note" style="margin-bottom:6px">Each session's performance is scored in SD units after removing your practice trend, so steady improvement doesn't skew the comparison. This is observational n-of-1 data: an association, not a cause.</div>${pat}</div>
+    <div class="card"><h3>Export</h3><div class="note" style="margin-bottom:12px">One row per game per session, with your check-in data and per-game details as JSON. Ready for R or Python.</div>
+      <div class="row2"><button class="btn2" id="dl">Download CSV</button><button class="btn2" id="cp">Copy CSV</button></div><div class="note" id="exmsg" style="margin-top:8px"></div></div>`;
+  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(toCSV());$('#exmsg').textContent='Copied to clipboard.'}catch(e){$('#exmsg').textContent='Copy was blocked here. Try Download instead.'}};
+  $('#dl').onclick=async()=>{
+    $('#exmsg').textContent=fileDownload(`edge-data-${todayKey()}.csv`,toCSV(),'text/csv')?'Saved to your Downloads.':'Download was blocked. Use Copy instead.'};
+}
+
+function renderScience(){
+  app.innerHTML=`<header class="hd"><div><div class="date">Why it's built this way</div><h1>The science</h1></div></header>
+  <div class="card sci"><h3>What to expect, honestly</h3>
+    <p>You'll get clearly better at these games. Large meta-analyses find that gains <b>beyond</b> trained tasks (to IQ, work performance, everyday memory) are small or absent for most brain-training programs. Edge is built on what has the best evidence, and it measures your transfer instead of promising it.</p></div>
+  <div class="card sci"><h3>Design choices</h3><ul>
+    <li><b>Split Focus</b> is modeled on speed-of-processing training, the one arm of the NIH ACTIVE trial (about 2,800 older adults) linked to roughly 25% lower dementia diagnoses over 20 years. That benefit only showed up with booster sessions. The trial was in adults 65+, so treat it as a signal, not a promise.</li>
+    <li><b>Adaptive difficulty</b> in every game keeps you at about 80% correct. Adaptive, tailored training beats fixed difficulty.</li>
+    <li><b>Twelve skills</b>: speed, working memory, focus, flexibility, reasoning, word memory, spatial reasoning, spatial memory, tracking, rule finding, abstract reasoning and visual search. Three core games every day, the fourth slot rotates, and deep sessions pick the games you've played least lately.</li>
+    <li><b>Swarm Watch</b> is multiple-object tracking (Pylyshyn and Storm, 1988), the task behind NeuroTracker. Practice reliably improves tracking itself; one controlled study (Harris and colleagues, 2020) found a small gain on an n-back test but no carry-over to a real-world monitoring task.</li>
+    <li><b>Rule Hunter</b> follows the Wisconsin Card Sorting Test, a standard clinical measure of set shifting. It counts how often you stick to a rule after it stops working.</li>
+    <li><b>Missing Piece</b> uses the format of Raven's matrices. The answer options are built so that guessing the most common feature never works; only the rules do. Matrix practice makes you better at matrices, not smarter in general.</li>
+    <li><b>Odd One Out</b> is the classic T-among-L search (Treisman's and Wolfe's work on attention). It shows your search cost in ms per item, which falls with practice.</li>
+    <li><b>Turn &amp; Match</b> is a classic mental-rotation task (Shepard and Metzler, 1971). A large review (Uttal and colleagues, 2013) found spatial skills improve with practice and the gains tend to last.</li>
+    <li><b>Glow Trail</b> is based on the Corsi block-tapping test, a standard measure of visuospatial working memory.</li>
+    <li><b>Blocks and boosters</b>: 6 weeks of training, then 2 weeks of maintenance, then a new block.</li>
+    <li><b>Untrained benchmarks</b> every 4 weeks, the honest test of whether anything carries over.</li>
+    <li><b>Dose</b>: trials typically used 30+ min sessions about 3 times a week. Daily 8 min sessions plus a weekend deep session gets you close to that weekly total.</li></ul></div>
+  <div class="card sci"><h3>What makes a brain-training app worth it</h3><ul>
+    <li><b>Adaptive difficulty</b> near your limit, not fixed levels. Every Edge game adjusts trial by trial.</li>
+    <li><b>Clear feedback on performance.</b> In a survey of older adults (Roque and Harrell, 2020) this was the feature people most wanted, followed by control over difficulty and new things to unlock.</li>
+    <li><b>Variety</b> to stay engaged, without diluting the dose. Edge keeps three core games daily and rotates the rest.</li>
+    <li><b>Honest claims.</b> In 2016 Lumosity's maker paid $2 million to settle FTC charges that it claimed, without proof, that its games delay dementia and boost school and work performance. Edge measures transfer with untrained benchmarks instead of promising it.</li></ul></div>
+  <div class="card sci"><h3>The bigger levers</h3>
+    <p>In the U.S. POINTER trial (JAMA, 2025), cognition improved most with a <i>combined</i> program: aerobic exercise about 4 times a week, the MIND diet, brain training 3 times a week, social and intellectual challenge, and health monitoring. Sleep and exercise likely matter more than any game. The check-in lets you test that on yourself.</p></div>
+  <div class="card sci"><h3>Sources</h3><ul>
+    <li><a target="_blank" rel="noopener" href="https://www.eurekalert.org/news-releases/1115744">ACTIVE 20-year follow-up (2026)</a></li>
+    <li><a target="_blank" rel="noopener" href="https://alz.org/us-pointer/study-results">U.S. POINTER results</a></li>
+    <li><a target="_blank" rel="noopener" href="https://journals.sagepub.com/doi/10.3233/JAD-170404">Tailored adaptive CCT trial</a></li>
+    <li><a target="_blank" rel="noopener" href="https://pure.fujita-hu.ac.jp/en/publications/video-game-training-does-not-enhance-cognitive-ability-a-comprehe/">Sala et al., video game training meta-analysis</a></li>
+    <li><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7028766/">Harris et al., 3D multiple-object tracking training and transfer (2020)</a></li>
+    <li><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7742787/">Roque and Harrell, what older adults want from cognitive training (2020)</a></li></ul></div>`;
+}
+
+function renderSettings(){
+  const tog=(k,l,d)=>`<div class="set"><div><div style="font-weight:600">${l}</div><div class="note">${d}</div></div><button class="tog ${S.settings[k]?'on':''}" data-tog="${k}" aria-label="${l}"></button></div>`;
+  app.innerHTML=`<header class="hd"><div><div class="date">Edge</div><h1>Settings</h1></div><div class="sync ${syncState}" id="sync">${syncHTML()}</div></header>
+    <div class="card">${tog('sound','Sounds','Short tones for correct and wrong answers')}${tog('haptics','Haptics','Vibration on Android. iPhone doesn\'t allow it in web apps.')}</div>
+    <div class="card">
+      <div class="set"><div><div style="font-weight:600">Training block</div><div class="note">Started ${fmtShort(S.blockStart)} (day ${daysBetween(S.blockStart,todayKey())+1})</div></div><button class="small-btn" id="rb">Restart</button></div>
+      <div class="set"><div><div style="font-weight:600">Benchmark</div><div class="note">${S.benchmarks.length?`Last on ${fmtShort(S.benchmarks[S.benchmarks.length-1].date)}`:'Not taken yet'}</div></div><button class="small-btn" id="tb">Take now</button></div>
+      <div class="set"><div><div style="font-weight:600">Sync</div><div class="note">Saved on this device, in two places. ${PERSISTED===true?'This phone has agreed to keep the app\'s data.':'Install the app to your home screen so the phone keeps its data.'} Download a backup now and then. Version ${APP_VERSION}.</div></div></div>
+    </div>
+    <div class="card"><div style="font-weight:600">Backup</div><div class="note" style="margin:4px 0 10px">Levels, sessions and benchmarks in one file. Restoring merges with what's already here; nothing is deleted.</div>
+      <div class="row2"><button class="btn2" id="bkx">Download backup</button><button class="btn2" id="bki">Restore…</button></div>
+      <div id="bkbox" hidden style="margin-top:10px"><input type="file" id="bkf" accept=".json,application/json,text/plain" style="margin-bottom:8px;color:var(--mu);max-width:100%"><textarea id="bkt" placeholder="…or paste backup text" aria-label="Backup text" style="width:100%;min-height:80px;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit"></textarea><button class="btn2" id="bkg" style="width:100%;margin-top:8px">Restore now</button></div>
+      <div class="note" id="bkm" role="status" style="margin-top:8px"></div></div>
+    <div class="card"><div class="set"><div><div style="font-weight:600;color:var(--bad)">Reset all data</div><div class="note">Clears levels, sessions and benchmarks.</div></div><button class="small-btn" id="rs">Reset</button></div></div>
+    <div class="note" style="text-align:center;margin-top:16px">Tip: on Android, open this page in Chrome, tap ⋮, then "Add to Home screen". On iPhone, use Safari: Share, then "Add to Home Screen".</div>`;
+  app.onclick=e=>{const t=e.target.closest('[data-tog]');if(t){const k=t.dataset.tog;S.settings[k]=!S.settings[k];t.classList.toggle('on',S.settings[k]);commit([])}};
+  $('#rb').onclick=()=>overlay('Restart training block?','Starts a new 6-week block today. Levels and history are kept.','Cancel','Restart',()=>{S.blockStart=todayKey();commit([]);renderTab('settings')},false);
+  $('#tb').onclick=runBenchmark;
+  $('#bkx').onclick=()=>exportJSON($('#bkm'));
+  $('#bki').onclick=()=>{$('#bkbox').hidden=!$('#bkbox').hidden};
+  $('#bkf').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('#bkt').value=rd.result;$('#bkm').textContent='File loaded. Tap Restore now.'};rd.readAsText(f)};
+  $('#bkg').onclick=()=>importJSON($('#bkt').value.trim(),$('#bkm'));
+  $('#rs').onclick=()=>overlay('Reset everything?','This deletes all levels, sessions and benchmarks, here and in sync. It can\'t be undone.','Cancel','Delete all',async()=>{
+    const months=[...new Set(S.sessions.map(s=>s.date.slice(0,7)))];S=DEFAULT();S.updatedAt=Date.now();saveLocal();
+    if(DB){try{for(const m of months)await DB.doc('data/users/'+UID+'/m-'+m).delete()}catch(e){}pushNow([],true)}
+    renderTab('settings')});
+}
+
+/* ---------- pause when the app goes to the background ---------- */
+document.addEventListener('visibilitychange',()=>{
+  const r=CUR_RUN;if(!document.hidden||!r||r.aborted||r.paused||!document.querySelector('.game')||document.querySelector('.overlay'))return;
+  r.pause();overlay('Paused','You left the app, so the game paused. Pick up where you left off.','End session','Resume',()=>r.resume(),false,()=>r.abort());
+});
+function bestScore(g){let b=null;S.sessions.forEach(s=>s.games.forEach(r=>{if(r.g===g&&Number.isFinite(r.score)&&(b===null||r.score>b))b=r.score}));return b}
+/* ---------- JSON backup ---------- */
+async function exportJSON(m){
+  const data=JSON.stringify({app:'edge',v:1,exported:new Date().toISOString(),state:S});
+  if(fileDownload(`edge-backup-${todayKey()}.json`,data,'application/json')){m.textContent='Saved to your Downloads.';return}
+  try{await navigator.clipboard.writeText(data);m.textContent='Download isn\'t available here, so the backup was copied. Paste it into a note to keep it.'}catch(e){m.textContent='Couldn\'t export here.'}
+}
+function importJSON(text,m){
+  let o;try{o=JSON.parse(text)}catch(e){m.textContent='That doesn\'t look like a backup file.';return}
+  const st=o&&o.state?o.state:o;if(!st||!Array.isArray(st.sessions)||!st.levels){m.textContent='That isn\'t an Edge backup.';return}
+  const wasEmpty=!S.sessions.length;
+  const ids=new Set(S.sessions.map(s=>s.id));const add=st.sessions.filter(s=>s&&s.id&&s.date&&!ids.has(s.id));S.sessions.push(...add);S.sessions.sort((a,b)=>a.ts-b.ts);
+  const bids=new Set(S.benchmarks.map(b=>b.id));(st.benchmarks||[]).forEach(b=>{if(b&&b.id&&!bids.has(b.id))S.benchmarks.push(b)});S.benchmarks.sort((a,b)=>a.ts-b.ts);
+  if(wasEmpty||(st.updatedAt||0)>(S.updatedAt||0)){const n=normalize(st);S.levels=n.levels;S.blockStart=n.blockStart}
+  commit([...new Set(add.map(s=>s.date.slice(0,7)))]);
+  m.textContent=`Restored ${add.length} session${add.length===1?'':'s'}. Everything you already had was kept.`;
+}
+
+/* ---------- boot ---------- */
+nav('home');
+initStore();
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>

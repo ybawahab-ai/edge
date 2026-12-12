@@ -1,0 +1,30 @@
+/* === v4: Swarm Watch, Rule Hunter, Missing Piece, Odd One Out === */
+:root{--track:#F0ABFC;--hunt:#FF8A5B;--matrix:#2DD4BF;--search:#E9D5A1}
+.mot{border-radius:22px;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.05),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);touch-action:none;overflow:hidden}
+.mot canvas{display:block;touch-action:none}
+.hunt{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.h-refs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.h-ref{aspect-ratio:3/4;border-radius:14px;background:var(--card2);border:1.5px solid var(--line);display:grid;place-items:center;padding:6px;transition:transform .06s}
+.h-ref:active{transform:scale(.95)}
+.h-ref svg,.h-cur svg{width:100%;height:100%}
+.h-ref.ok{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 35%,transparent)}
+.h-ref.no{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 35%,transparent)}
+.h-arrow{font-size:12px;color:var(--mu);font-weight:600}
+.h-cur{width:min(40vw,150px,24vh);aspect-ratio:3/4;border-radius:18px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--hunt) 55%,transparent);box-shadow:0 0 30px -10px var(--hunt);padding:10px;display:grid;place-items:center}
+.h-cur.pop{animation:pkpop .3s ease-out both}
+.h-dots{display:flex;align-items:center;gap:6px;min-height:18px;font-size:12px;color:var(--mu)}
+.h-dots i{width:10px;height:10px;border-radius:50%;background:var(--hunt);box-shadow:0 0 8px var(--hunt)}
+.h-dots span{margin-left:4px}
+.mx{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px}
+.mx-c{border-radius:12px;background:var(--card2);border:1px solid rgba(255,255,255,.06);display:grid;place-items:center;padding:4px}
+.mx-c svg,.mx-o svg{width:100%;height:100%}
+.mx-q{border:1.5px dashed var(--matrix);color:var(--matrix);font:700 30px "Space Grotesk"}
+.mx-q.ok{border-style:solid;border-color:var(--ok)}.mx-q.no{border-style:solid;border-color:var(--bad)}
+.mx-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mx-o{aspect-ratio:1;min-height:0;padding:6px}
+.srch{display:grid;gap:5px}
+.s-it{border-radius:10px;background:var(--card2);border:1px solid rgba(255,255,255,.05);color:#cfd6e2;display:grid;place-items:center;min-width:0;min-height:0}
+.s-it span{display:block;width:100%;height:100%}.s-it svg{width:100%;height:100%;display:block}
+.s-it:active{background:#232c3a}
+.s-it.hit{color:#0b0e13;background:var(--ok);box-shadow:0 0 18px var(--ok)}
+.s-it.miss{background:color-mix(in srgb,var(--bad) 40%,var(--card2))}
