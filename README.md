@@ -1,6 +1,6 @@
 # Edge — daily brain training
 
-A 5 to 10 minute daily brain-training session with 12 adaptive games: Split Focus, Dual N-Back, Arrow Storm, Rule Switch, Number Logic, Word Pairs, Turn & Match, Glow Trail, Swarm Watch, Rule Hunter, Missing Piece and Odd One Out. Plus untrained benchmarks every 4 weeks, a daily check-in, and progress charts.
+A 5 to 10 minute daily brain-training session with 16 adaptive games: Split Focus, Dual N-Back, Arrow Storm, Rule Switch, Number Logic, Word Pairs, Turn & Match, Glow Trail, Swarm Watch, Rule Hunter, Missing Piece, Odd One Out, Hold It, Peg Planner, Word Forge and Dot Flash. Plus untrained benchmarks every 4 weeks, a daily check-in, and progress charts.
 
 This is the web version of the Edge app that also lives as a Claude artifact. It works offline once opened, and can be installed to the home screen (Chrome menu, then Install app).
 

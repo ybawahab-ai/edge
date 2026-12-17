@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0B0E13">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Edge — daily brain training</title>
-<meta name="claude:search" content="A daily 5 to 10 minute brain-training app with twelve adaptive mini games for speed, working memory, focus, flexibility, reasoning, tracking and visual search. Dark neon cards, a skill radar, streaks, benchmarks and progress charts. Similar to Lumosity or Elevate style cognitive training.">
+<meta name="claude:search" content="A daily 5 to 10 minute brain-training app with sixteen adaptive mini games for speed, working memory, focus, flexibility, reasoning, tracking, visual search, impulse control, planning, word fluency and number sense. Dark neon cards, a skill radar, streaks, benchmarks and progress charts. Similar to Lumosity or Elevate style cognitive training.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -339,6 +339,32 @@ h1{font-size:31px;background:linear-gradient(95deg,#fff 15%,var(--ac) 62%,var(--
 .s-it:active{background:#232c3a}
 .s-it.hit{color:#0b0e13;background:var(--ok);box-shadow:0 0 18px var(--ok)}
 .s-it.miss{background:color-mix(in srgb,var(--bad) 40%,var(--card2))}
+:root{--stop:#FB7185;--tower:#A78BFA;--anagram:#FDBA74;--dots:#38BDF8}
+.st-wrap{display:grid;place-items:center;width:100%;height:100%}
+.st-c{width:min(52vw,200px,30vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 64px "Space Grotesk",system-ui;color:var(--mu);background:var(--card);border:2px solid var(--line);transition:background .05s}
+.st-c.on{color:var(--tx);border-color:color-mix(in srgb,var(--stop) 60%,transparent);box-shadow:0 0 34px -10px var(--stop)}
+.st-c.red{background:#B91C1C;border-color:#FF6B6B;color:#fff;box-shadow:0 0 40px -6px #FF3B3B}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid3{align-items:start}.grid3 .big{min-height:0;height:58px;font-size:16px}
+.tw{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:400px}
+.tw-g{width:62%;max-width:230px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 6px 0;text-align:center}
+.tw-g span{font-size:11px;color:var(--mu);font-weight:600}
+.tw-g svg,.tw-b svg{width:100%;display:block}
+.tw-b{width:100%;position:relative}
+.tw-hits{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.tw-hits button{background:transparent;border:0;border-radius:14px}
+.tw-hits button:active{background:color-mix(in srgb,var(--tower) 12%,transparent)}
+.tw-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mu);margin-top:6px;padding:0 4px}
+.wf{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
+.wf-ans{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.wf-ans i{width:min(10vw,40px);height:min(12vw,48px);border-bottom:3px solid var(--line);display:grid;place-items:center;font:700 26px "Space Grotesk",system-ui;font-style:normal;color:var(--tx)}
+.wf-ans i.ok{color:var(--ok);border-color:var(--ok)}.wf-ans i.no{color:var(--bad);border-color:var(--bad)}.wf-ans i.show{color:var(--anagram);border-color:var(--anagram)}
+.wf-tiles{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;max-width:360px}
+.wf-t{width:min(10.5vw,48px);aspect-ratio:1;border-radius:12px;background:var(--card2);border:1.5px solid color-mix(in srgb,var(--anagram) 45%,var(--line));font:700 24px "Space Grotesk",system-ui;color:var(--tx);transition:transform .06s,opacity .15s}
+.wf-t:active{transform:scale(.92)}.wf-t.used{opacity:.22;pointer-events:none}
+.dt{border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.dt svg{width:100%;height:100%;display:block}
+.dt-mask{font:700 64px "Space Grotesk",system-ui;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -363,7 +389,7 @@ const pct=x=>Number.isFinite(x)?Math.round(x*100)+'%':'—';
 
 /* ---------- state ---------- */
 const LKEY='edge.v1';
-const DEF_LEVELS=()=>({split:{ms:350,stage:1},nback:{n:1},flanker:{d:1100},switch:{d:1800},series:{tier:1,streak:0},pairs:{k:4},rotate:{d:3400,cells:4},trail:{span:3},track:{k:3,sp:.24},hunt:{lv:1},matrix:{tier:1,streak:0},search:{lv:1}});
+const DEF_LEVELS=()=>({split:{ms:350,stage:1},nback:{n:1},flanker:{d:1100},switch:{d:1800},series:{tier:1,streak:0},pairs:{k:4},rotate:{d:3400,cells:4},trail:{span:3},track:{k:3,sp:.24},hunt:{lv:1},matrix:{tier:1,streak:0},search:{lv:1},stop:{ssd:250,ssrt:0},tower:{mv:2,streak:0},anagram:{len:4},dots:{r:1.6,ms:900}});
 const DEFAULT=()=>({v:1,updatedAt:0,createdAt:Date.now(),blockStart:todayKey(),levels:DEF_LEVELS(),settings:{sound:true,haptics:true},sessions:[],benchmarks:[]});
 function normalize(x){
   const d=DEFAULT(),o=Object.assign(d,x||{});
@@ -506,7 +532,7 @@ const GAMES={
     how:['Tiles light up one after another.','When it\'s your turn, tap the same tiles in the same order.','Get it right and the trail grows by one. Miss twice and it shrinks.'],
     label:()=>`${S.levels.trail.span}-tile trail`,run:gameTrail},
 };
-const ROT=['switch','series','pairs','rotate','trail','track','hunt','matrix','search'];
+const ROT=['switch','series','pairs','rotate','trail','track','hunt','matrix','search','stop','tower','anagram','dots'];
 const dayIndex=()=>Math.floor(parseKey(todayKey())/864e5);
 const rotating=()=>ROT[((dayIndex()%ROT.length)+ROT.length)%ROT.length];
 const dailyList=()=>{const f=weekFocus();return ['split','nback','flanker',f&&ROT.includes(f)&&dayIndex()%2===0?f:rotating()]};
@@ -1069,6 +1095,204 @@ Object.assign(GAMES,{
     label:()=>{const l=S.levels.search.lv,s=3+Math.floor((l-1)/2);return `${s}×${s} grid${l%2===0?' · turned':''}`},run:gameSearch},
 });
 
+
+/* ===== v5 games (Dec 17 2026): Hold It, Peg Planner, Word Forge, Dot Flash ===== */
+
+/* Hold It — stop-signal task (response inhibition) */
+async function gameStop(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.stop;
+  stage.innerHTML='<div class="st-wrap"><div class="st-c" id="stc"></div></div>';
+  controls.innerHTML='<div class="q" id="sq"></div><div class="grid2"><button class="big" data-k="L">←<small>left</small></button><button class="big" data-k="R">→<small>right</small></button></div>';
+  const c=$('#stc'),sq=$('#sq');const t0=run.now(),DUR=85000;const go=[],st=[];let ssd=L.ssd;
+  const order=shuffle([...Array(200)].map((_,i)=>i%4===0));let ti=0;
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    c.className='st-c';c.textContent='+';await run.wait(450+rand(400));
+    const dir=Math.random()<.5?'L':'R',isStop=order[ti++%order.length];
+    c.textContent=dir==='L'?'←':'→';c.className='st-c on';
+    let fired=false,tm=null;
+    if(isStop)tm=setTimeout(()=>{fired=true;c.className='st-c on red';beep(1200,.09,'square',.04)},ssd);
+    const r=await waitTap(controls,1200,run,{ArrowLeft:'L',ArrowRight:'R'}).finally(()=>clearTimeout(tm));
+    if(isStop){
+      const stopped=r.k===null;st.push({ok:stopped,ssd});
+      if(stopped){sq.textContent='Held it';sq.className='q okc';beep(760,.05,'sine',.03);ssd=Math.min(900,ssd+50)}
+      else{sq.textContent=fired?'Too late to stop':'It turned red';sq.className='q noc';badFx();ssd=Math.max(50,ssd-50)}
+    }else{
+      const ok=r.k===dir;go.push({ok,rt:r.k!==null?r.rt:null,miss:r.k===null});
+      if(ok){sq.textContent=Math.round(r.rt)+' ms';sq.className='q okc'}
+      else{sq.textContent=r.k===null?'Go faster':'Wrong way';sq.className='q noc';if(r.k!==null)badFx()}
+      const rec=go.slice(-6).filter(x=>x.rt).map(x=>x.rt);if(go.length%6===0&&mean(rec)>700)ctx.toast('Don\'t wait for red. Go fast, stop if you can.');
+    }
+    c.className='st-c';c.textContent='';await run.wait(isStop?650:250);sq.textContent='';sq.className='q';
+  }
+  const rts=go.filter(x=>x.ok&&x.rt).map(x=>x.rt).sort((a,b)=>a-b);
+  const pStop=st.length?st.filter(x=>x.ok).length/st.length:0;const meanSSD=mean(st.map(x=>x.ssd));
+  let ssrt=null;
+  if(rts.length>=10&&st.length>=6&&pStop>=.15&&pStop<=.85){const pr=clamp(1-pStop,0,1);const nth=rts[clamp(Math.ceil(pr*rts.length)-1,0,rts.length-1)];ssrt=Math.round(nth-meanSSD);if(ssrt<60||ssrt>700)ssrt=null}
+  L.ssd=ssd;if(ssrt&&ssrt>80&&ssrt<700)L.ssrt=Math.round(L.ssrt?L.ssrt*.6+ssrt*.4:ssrt);
+  const goAcc=go.filter(x=>x.ok).length/Math.max(1,go.length);
+  return {acc:(go.filter(x=>x.ok).length+st.filter(x=>x.ok).length)/Math.max(1,go.length+st.length),rt:r0(mean(rts)),score:ssrt?Math.max(1,Math.round(600-ssrt)):1,
+    kv:[ssrt?ssrt+' ms':'—','stop speed'],extra:{ssrt,ssd:Math.round(meanSSD),pStop:+pStop.toFixed(2),goAcc:+goAcc.toFixed(2),trials:go.length+st.length},
+    insight:`You stopped on ${Math.round(pStop*100)}% of red trials (the game aims for about half). ${ssrt?`Your estimated <b>stop-signal reaction time is ${ssrt} ms</b>, how long your brain needs to cancel a move already on its way. Lower is better; most adults land between 180 and 280 ms.`:pStop<.15?'You almost never stopped, so the game can\'t estimate your stop speed yet. Next round the red comes sooner.':pStop>.85?'You stopped almost every time, which usually means waiting for red. Go fast on every arrow.':'Play a full round to get your stop speed.'} Tip: respond fast on every arrow and let the red stop you, rather than waiting to see.`};
+}
+
+/* Peg Planner — Tower of London style planning */
+const TOW_CAP=[3,2,1],TOW_COL=['#FF6B6B','#4ADE80','#60A5FA'];
+const towKey=s=>s.map(p=>p.join('')).join('|');
+function towMoves(s){const out=[];for(let a=0;a<3;a++)if(s[a].length)for(let b=0;b<3;b++)if(b!==a&&s[b].length<TOW_CAP[b]){const t=s.map(p=>p.slice());t[b].push(t[a].pop());out.push(t)}return out}
+function towDist(a,b){const goal=towKey(b);const seen=new Set([towKey(a)]);let fr=[a],d=0;
+  while(fr.length){if(fr.some(s=>towKey(s)===goal))return d;const nx=[];fr.forEach(s=>towMoves(s).forEach(t=>{const k=towKey(t);if(!seen.has(k)){seen.add(k);nx.push(t)}}));fr=nx;d++}return 99}
+let _towAll=null;
+function towStates(){if(_towAll)return _towAll;const all=[];const seen=new Set();const st=[[0,1,2],[],[]];const q=[st];seen.add(towKey(st));
+  while(q.length){const s=q.shift();all.push(s);towMoves(s).forEach(t=>{const k=towKey(t);if(!seen.has(k)){seen.add(k);q.push(t)}})}return _towAll=all}
+function towProblem(mv){const all=towStates();for(let g=0;g<400;g++){const a=all[rand(all.length)],b=all[rand(all.length)];if(towDist(a,b)===mv)return {start:a,goal:b}}
+  const a=all[0];for(const b of all)if(towDist(a,b)===mv)return {start:a,goal:b};return {start:all[0],goal:all[1]}}
+function towSVG(s,small,lift){
+  const W=300,H=small?150:200,base=H-14,pegX=[55,150,245],r=small?17:24;
+  const pegH=c=>c*r*2+(small?8:12);
+  let o=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect x="10" y="${base}" width="280" height="8" rx="4" fill="#3A4256"/>`;
+  pegX.forEach((x,i)=>{o+=`<rect x="${x-4}" y="${base-pegH(TOW_CAP[i])}" width="8" height="${pegH(TOW_CAP[i])}" rx="4" fill="#4A5368"/>`;
+    s[i].forEach((b,j)=>{const up=lift&&lift[0]===i&&j===s[i].length-1;const y=up?base-pegH(TOW_CAP[i])-r-6:base-r-j*r*2;
+      o+=`<circle cx="${x}" cy="${y}" r="${r-2}" fill="${TOW_COL[b]}"${up?' stroke="#fff" stroke-width="3"':''}/>`})});
+  return o+'</svg>'}
+async function gameTower(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.tower;
+  const t0=run.now(),DUR=150000;let pts=0,n=0,perfect=0,solved=0,ws=0;const plans=[];
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    const P=towProblem(L.mv);let cur=P.start.map(p=>p.slice()),sel=null,moves=0,first=null;const pt0=run.now();
+    stage.innerHTML=`<div class="tw"><div class="tw-g"><span>Make it look like this</span>${towSVG(P.goal,true)}</div><div class="tw-b" id="twb"></div></div>`;
+    controls.innerHTML=`<div class="q" id="tq">Solve in ${L.mv} move${L.mv>1?'s':''} · plan first</div><div class="grid3"><button class="big" data-k="0">Peg 1</button><button class="big" data-k="1">Peg 2</button><button class="big" data-k="2">Peg 3</button></div><div class="tw-row"><span id="tmv">Moves 0 / ${L.mv}</span><button class="link" data-k="reset">Start over</button></div>`;
+    const tq=$('#tq'),tmv=$('#tmv'),twb=$('#twb');
+    const draw=()=>{twb.innerHTML=towSVG(cur,false,sel!==null?[sel]:null)+'<div class="tw-hits"><button data-k="0" aria-label="Peg 1"></button><button data-k="1" aria-label="Peg 2"></button><button data-k="2" aria-label="Peg 3"></button></div>'};draw();
+    const root=$('.game')||stage.parentElement;
+    let result='timeout';
+    while(true){
+      const left=60000-(run.now()-pt0);if(left<=0)break;
+      const r=await waitTap(root,left,run,{'1':'0','2':'1','3':'2'});
+      if(r.k===null)break;
+      if(r.k==='reset'){cur=P.start.map(p=>p.slice());sel=null;moves=0;tmv.textContent=`Moves 0 / ${L.mv}`;draw();continue}
+      const k=+r.k;
+      if(sel===null){if(!cur[k].length){beep(220,.05,'triangle',.03);continue}sel=k;beep(600,.03,'sine',.02);draw();continue}
+      if(k===sel){sel=null;draw();continue}
+      if(cur[k].length>=TOW_CAP[k]){badFx();tq.textContent='That peg is full';tq.className='q noc';continue}
+      if(first===null){first=run.now()-pt0;}
+      cur[k].push(cur[sel].pop());sel=null;moves++;vib(5);beep(520,.03,'sine',.02);tq.className='q';tq.textContent=`Solve in ${L.mv} move${L.mv>1?'s':''}`;
+      tmv.textContent=`Moves ${moves} / ${L.mv}`;draw();
+      if(towKey(cur)===towKey(P.goal)){result=moves===L.mv?'perfect':'solved';break}
+      if(moves>=L.mv*2+2){result='over';break}
+    }
+    n++;if(first!==null)plans.push(first);
+    const mv0=L.mv;
+    if(result==='perfect'){perfect++;solved++;pts+=mv0*2;goodFx();tq.textContent=`Perfect: ${mv0} moves`;tq.className='q okc';ws=0;
+      if(++L.streak>=2){L.streak=0;if(L.mv<8){L.mv++;ctx.toast(`Now ${L.mv}-move problems`)}}}
+    else if(result==='solved'){solved++;pts+=mv0;goodFx(true);tq.textContent=`Solved in ${moves}. It can be done in ${mv0}.`;tq.className='q';L.streak=0}
+    else{badFx();L.streak=0;tq.textContent=result==='over'?'Too many moves. Plan the first step before you touch.':'Time\'s up';tq.className='q noc';if(++ws>=2&&L.mv>2){L.mv--;ws=0;ctx.toast(`Back to ${L.mv}-move problems`)}}
+    ctx.setLevel();await run.wait(result==='perfect'?1000:2000);
+  }
+  const plan=plans.length?Math.round(mean(plans)/100)/10:null;
+  return {acc:perfect/Math.max(1,n),score:pts,kv:[`${perfect}/${n}`,'perfect solves'],extra:{n,perfect,solved,mv:L.mv,plan},
+    insight:`${perfect} of ${n} solved in the fewest moves${plan!=null?`; you thought for about <b>${plan} s</b> before your first move`:''}. Tip: work backward from the goal. Ask which ball must go in first on the fullest peg, and clear the way for it.`};
+}
+
+/* Word Forge — anagrams (verbal fluency, English vocabulary) */
+const WF={
+ 4:'BEAR BIRD BOAT CAKE CALM CITY COAT COLD DARK DOOR DUST EASY FARM FISH FLAG FOOD GIFT GOLD HAND HEAT HILL HOPE IRON JUMP KIND LAKE LAMB LEAF LOUD MILK MOON NEST NOSE PARK PINK RAIN ROAD ROCK ROOF SAND SHIP SNOW SOAP SOFT TALL TREE WARM WIND WOLF YARD',
+ 5:'APPLE BEACH BLOOD BRAIN BREAD CHAIR CHALK CLOCK CLOUD DANCE DREAM EARTH FAITH FIELD FLAME FRUIT GHOST GRAPE GRASS HAPPY HEART HORSE HOTEL JUICE KNIFE LAUGH LEMON LIGHT MONEY MOUSE MUSIC NIGHT OCEAN PAPER PIANO PLANT QUEEN RIVER ROBOT ROUND SHEEP SMILE SNAKE SPOON STORM SUGAR TIGER TOWEL WATER WHALE WORLD',
+ 6:'ANCHOR BASKET BOTTLE BRIDGE BUTTER CAMERA CANDLE CASTLE CIRCLE COFFEE DOCTOR DRAGON FAMILY FLOWER FOREST FRIEND GARDEN GUITAR HAMMER HEALTH ISLAND JACKET JUNGLE KITTEN LADDER LIZARD MARKET MIRROR MONKEY NEEDLE ORANGE PEPPER PILLOW PLANET POCKET RABBIT ROCKET SCHOOL SHADOW SPIDER SPRING SUMMER TICKET TOMATO TURTLE VALLEY WINDOW WINTER YELLOW',
+ 7:'BALANCE BLANKET CABBAGE CAPTAIN CHICKEN CONCERT COUNTRY CRYSTAL DIAMOND DOLPHIN EVENING FREEDOM GLACIER HARVEST HOLIDAY JOURNEY KITCHEN LANTERN LIBRARY MACHINE MORNING MUSTARD NETWORK OCTOPUS PATIENT PICTURE PRESENT RAINBOW SCIENCE SHOWERS STATION TEACHER THUNDER TRUMPET VILLAGE VOLCANO WEATHER WHISPER',
+ 8:'AIRPLANE BIRTHDAY BLUEBIRD CHAMPION CHILDREN COMPUTER DAUGHTER DINOSAUR ELEPHANT FESTIVAL FOOTBALL HOSPITAL KANGAROO LANGUAGE MOUNTAIN MUSHROOM NOTEBOOK PAINTING PINEAPPLE QUESTION SANDWICH SHOULDER SQUIRREL STRENGTH SUNLIGHT TOGETHER TREASURE UMBRELLA UNIVERSE VACATION'
+};
+const WF_L={};Object.keys(WF).forEach(k=>WF_L[k]=WF[k].split(' ').filter(w=>w.length===+k));
+const wfSort=w=>w.split('').sort().join('');
+const WF_SET=new Set(Object.values(WF_L).flat());
+async function gameAnagram(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.anagram;
+  const t0=run.now(),DUR=120000;let n=0,ok=0,pts=0,up=0,down=0;const times=[];const seen=new Set();
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    const pool=WF_L[L.len].filter(w=>!seen.has(w));const word=(pool.length?pool:WF_L[L.len])[rand((pool.length?pool:WF_L[L.len]).length)];seen.add(word);
+    let letters;do{letters=shuffle(word.split(''))}while(letters.join('')===word);
+    const used=[];const pt0=run.now();let hinted=false;
+    stage.innerHTML=`<div class="wf"><div class="wf-ans" id="wfa">${letters.map(()=>'<i></i>').join('')}</div><div class="wf-tiles">${letters.map((c,i)=>`<button class="wf-t" data-k="${i}">${c}</button>`).join('')}</div></div>`;
+    controls.innerHTML=`<div class="q" id="wq">Unscramble the word</div><div class="grid2"><button class="big" data-k="back">⌫<small>undo letter</small></button><button class="big" data-k="skip">⤼<small>show me</small></button></div>`;
+    const wq=$('#wq'),ans=$('#wfa'),tiles=[...stage.querySelectorAll('.wf-t')];
+    const paint=()=>{[...ans.children].forEach((e,i)=>{e.textContent=used[i]!==undefined?letters[used[i]]:'';e.className=''});tiles.forEach((t,i)=>t.classList.toggle('used',used.includes(i)))};
+    let res='skip';
+    while(true){
+      const left=40000-(run.now()-pt0);if(left<=0){res='time';break}
+      if(!hinted&&run.now()-pt0>15000){hinted=true;wq.innerHTML=`Hint: it starts with <b>${word[0]}</b>`}
+      const r=await waitTap($('.game')||stage.parentElement,Math.max(50,Math.min(left,hinted?left:15000-(run.now()-pt0)+50)),run,{Backspace:'back'});
+      if(r.k===null)continue;
+      if(r.k==='skip'){res='skip';break}
+      if(r.k==='back'){used.pop();paint();continue}
+      const i=+r.k;if(used.includes(i))continue;used.push(i);beep(560+used.length*40,.03,'sine',.02);paint();
+      if(used.length===letters.length){const w=used.map(j=>letters[j]).join('');
+        if(w===word||(WF_SET.has(w)&&wfSort(w)===wfSort(word))){res='ok';break}
+        [...ans.children].forEach(e=>e.className='no');badFx();wq.textContent='Not a word I know. Try another order.';await run.wait(700);used.length=0;paint()}
+    }
+    n++;const tt=run.now()-pt0;
+    [...ans.children].forEach((e,i)=>{e.textContent=word[i];e.className=res==='ok'?'ok':'show'});tiles.forEach(t=>t.classList.add('used'));
+    if(res==='ok'){ok++;times.push(tt);pts+=L.len-3;goodFx();wq.textContent=`${(tt/1000).toFixed(1)} s`;wq.className='q okc';down=0;
+      if(tt<20000&&++up>=2){up=0;if(L.len<8){L.len++;ctx.toast(`Now ${L.len}-letter words`)}}}
+    else{badFx();up=0;wq.textContent=res==='time'?'Time\'s up':'Here it is';wq.className='q noc';if(++down>=2&&L.len>4){L.len--;down=0;ctx.toast(`Back to ${L.len}-letter words`)}}
+    ctx.setLevel();await run.wait(res==='ok'?900:1800);
+  }
+  return {acc:ok/Math.max(1,n),rt:times.length?r0(mean(times)):null,score:pts,kv:[`${ok}/${n}`,'words found'],extra:{n,ok,len:L.len},
+    insight:`${ok} of ${n} words unscrambled${times.length?`, in <b>${(mean(times)/1000).toFixed(1)} s</b> on average`:''}. Tip: look for common pairs first (TH, SH, CH, ER, ING, -LE) and put them together, then fit the rest around them.`};
+}
+
+/* Dot Flash — approximate number sense */
+async function gameDots(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.dots;
+  const t0=run.now(),DUR=80000;const log=[];let up=0;let finest=L.r;
+  const YC='#FACC15',BC='#60A5FA';
+  controls.innerHTML=`<div class="q" id="dq">Which color has more dots?</div><div class="grid2"><button class="big" data-k="Y" style="color:${YC}">●<small>yellow</small></button><button class="big" data-k="B" style="color:${BC}">●<small>blue</small></button></div>`;
+  const dq=$('#dq');
+  while(run.now()-t0<DUR){
+    ctx.setProgress((run.now()-t0)/DUR);
+    const W=Math.max(220,Math.min(stage.clientWidth-8,stage.clientHeight-8,360));
+    const small=8+rand(9),big=Math.max(small+1,Math.round(small*L.r));const yMore=Math.random()<.5;
+    const ny=yMore?big:small,nb=yMore?small:big;
+    const cong=Math.random()<.5;
+    const rad=(cnt,isMore)=>{const base=W*.028;if(cong)return base;return isMore?base*Math.sqrt(small/big)*.95:base};
+    const ry=rad(ny,yMore),rb=rad(nb,!yMore);
+    const pts=[];const place=(cnt,r,col)=>{let g=0;for(let i=0;i<cnt&&g<4000;g++){const x=r+4+Math.random()*(W-2*r-8),y=r+4+Math.random()*(W-2*r-8);
+      if(pts.every(p=>Math.hypot(p.x-x,p.y-y)>p.r+r+3)){pts.push({x,y,r:r*(.85+Math.random()*.3),c:col});i++}}};
+    place(ny,ry,YC);place(nb,rb,BC);shuffle(pts);
+    stage.innerHTML=`<div class="dt" style="width:${W}px;height:${W}px"><svg viewBox="0 0 ${W} ${W}">${pts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.c}"/>`).join('')}</svg></div>`;
+    controls.querySelectorAll('.big').forEach(b=>b.classList.remove('ok','no'));
+    let r=null;const tap=waitTap(controls,0,run,{ArrowLeft:'Y',ArrowRight:'B','1':'Y','2':'B'}).then(x=>r=x);
+    await Promise.race([run.wait(L.ms),tap]);
+    if(!r){stage.firstElementChild.innerHTML='<div class="dt-mask">?</div>';await tap}
+    const want=yMore?'Y':'B',good=r.k===want;log.push({ok:good,ratio:L.r,cong});
+    controls.querySelector(`[data-k="${want}"]`).classList.add('ok');if(!good)controls.querySelector(`[data-k="${r.k}"]`).classList.add('no');
+    if(good){beep(760,.05,'sine',.03);vib(6);dq.textContent=`${ny} yellow · ${nb} blue`;dq.className='q okc';
+      if(++up>=2){up=0;finest=Math.min(finest,L.r);if(L.r>1.06){L.r=Math.max(1.05,+(1+(L.r-1)*.85).toFixed(3))}else if(L.ms>250){L.ms=Math.max(250,L.ms-100);ctx.toast('Shorter flash')}}}
+    else{badFx();up=0;dq.textContent=`${ny} yellow · ${nb} blue`;dq.className='q noc';L.r=Math.min(2,+(1+(L.r-1)/.85).toFixed(3))}
+    ctx.setLevel();await run.wait(good?600:1300);dq.textContent='Which color has more dots?';dq.className='q';
+  }
+  const ci=log.filter(x=>!x.cong),cc=log.filter(x=>x.cong);const ac=a=>a.length?a.filter(x=>x.ok).length/a.length:null;
+  const ratio=Math.min(finest,L.r);
+  return {acc:ac(log)||0,score:Math.round(100*Math.log(2)/Math.log(ratio))||1,kv:[`${Math.round((ratio-1)*100)}%`,'smallest difference'],extra:{trials:log.length,r:L.r,finest:ratio,ms:L.ms,accCong:ac(cc),accIncong:ac(ci)},
+    insight:`You could tell the groups apart when one had about <b>${Math.round((ratio-1)*100)}% more dots</b>. That's your number-sense acuity (adults are often around 12 to 20%). ${ac(ci)!=null&&ac(cc)!=null&&ac(cc)-ac(ci)>.15?'You did worse when the bigger group used smaller dots, so size is fooling you a little. Count by "how many", not "how much ink".':'Dot size didn\'t fool you much.'}`};
+}
+
+Object.assign(GAMES,{
+  stop:{id:'stop',name:'Hold It',icon:'✋',color:'var(--stop)',trains:'Impulse control · stopping',
+    how:['An arrow appears. Tap the matching side as fast as you can.','Sometimes the arrow turns RED a moment later, with a beep. Then don\'t tap.','Don\'t slow down to wait for red. The game moves the red later when you stop well and earlier when you don\'t.','It measures how fast you can cancel a move that is already on its way.'],
+    label:()=>`Red at ${S.levels.stop.ssd} ms${S.levels.stop.ssrt?` · stop ${S.levels.stop.ssrt} ms`:''}`,run:gameStop},
+  tower:{id:'tower',name:'Peg Planner',icon:'⫴',color:'var(--tower)',trains:'Planning · thinking ahead',
+    how:['Three pegs hold three balls. The pegs fit 3, 2 and 1 ball.','Make your pegs match the small picture at the top.','Tap a peg to lift its top ball, then tap another peg to drop it.','Do it in the fewest moves. Plan the whole route before your first move.'],
+    label:()=>`${S.levels.tower.mv}-move problems`,run:gameTower},
+  anagram:{id:'anagram',name:'Word Forge',icon:'✎',color:'var(--anagram)',trains:'Verbal fluency · vocabulary',
+    how:['Scrambled letters appear. Tap them in order to spell an English word.','Undo a letter with ⌫. Stuck? “Show me” reveals it.','A hint shows the first letter after 15 seconds.','Two quick words in a row and the words get longer.'],
+    label:()=>`${S.levels.anagram.len}-letter words`,run:gameAnagram},
+  dots:{id:'dots',name:'Dot Flash',icon:'⁘',color:'var(--dots)',trains:'Number sense · quick estimation',
+    how:['Yellow and blue dots flash for under a second.','Don\'t count. Just say which color has more.','The two groups get closer in number as you improve.','Sometimes the bigger group has smaller dots, to trick your eye.'],
+    label:()=>{const L=S.levels.dots;return `${Math.round((L.r-1)*100)}% apart · ${(L.ms/1000).toFixed(1)} s`},run:gameDots},
+});
+
 /* ---------- benchmark tasks (never trained) ---------- */
 const BENCH={
   span:{id:'span',name:'Backward Digit Span',icon:'⟲',color:'var(--bench)',trains:'Benchmark · working memory',
@@ -1319,11 +1543,11 @@ function toCSV(){
 }
 
 /* ---------- brain profile ---------- */
-const DOMAIN={split:'Speed',nback:'Working memory',flanker:'Focus',switch:'Flexibility',series:'Reasoning',pairs:'Word memory',rotate:'Spatial reasoning',trail:'Spatial memory',track:'Tracking',hunt:'Rule finding',matrix:'Abstract reasoning',search:'Visual search'};
+const DOMAIN={split:'Speed',nback:'Working memory',flanker:'Focus',switch:'Flexibility',series:'Reasoning',pairs:'Word memory',rotate:'Spatial reasoning',trail:'Spatial memory',track:'Tracking',hunt:'Rule finding',matrix:'Abstract reasoning',search:'Visual search',stop:'Impulse control',tower:'Planning',anagram:'Word fluency',dots:'Number sense'};
 function levelPct(id,raw){const L=S.levels[id];const lg=(a,b,x)=>100*Math.log(a/x)/Math.log(a/b);let v;
   switch(id){case 'split':v=((L.stage-1)*100+lg(500,33,L.ms))/3;break;case 'nback':v=(L.n-1)/4*100;break;case 'flanker':v=lg(1500,300,L.d);break;
     case 'switch':v=lg(2500,450,L.d);break;case 'series':v=(L.tier-1)/4*100;break;case 'pairs':v=(L.k-3)/9*100;break;
-    case 'rotate':v=((L.cells-4)*100+lg(5000,1100,L.d))/3.6;break;case 'trail':v=(L.span-2)/7*100;break;case 'track':v=((L.k-2)*100+100*Math.log(L.sp/.14)/Math.log(.55/.14))/4;break;case 'hunt':v=(L.lv-1)/5*100;break;case 'matrix':v=(L.tier-1)/4*100;break;case 'search':v=(L.lv-1)/9*100;break;default:v=0}
+    case 'rotate':v=((L.cells-4)*100+lg(5000,1100,L.d))/3.6;break;case 'trail':v=(L.span-2)/7*100;break;case 'track':v=((L.k-2)*100+100*Math.log(L.sp/.14)/Math.log(.55/.14))/4;break;case 'hunt':v=(L.lv-1)/5*100;break;case 'matrix':v=(L.tier-1)/4*100;break;case 'search':v=(L.lv-1)/9*100;break;case 'stop':v=L.ssrt?lg(400,160,L.ssrt):0;break;case 'tower':v=(L.mv-2)/6*100;break;case 'anagram':v=(L.len-4)/4*100;break;case 'dots':v=((L.r>1.06?lg(1.6,1.06,L.r)*.8:80)+(900-L.ms)/650*20);break;default:v=0}
   return raw?v:clamp(Math.round(v),0,100)}
 const played=id=>S.sessions.some(s=>s.games.some(r=>r.g===id));
 function radar(){
@@ -1372,6 +1596,10 @@ function achievements(){
     ['hnt','⚑','Rule breaker','Rule Hunter level 5',S.levels.hunt.lv>=5],
     ['mtx','▣','Missing link','Missing Piece tier 5',S.levels.matrix.tier>=5],
     ['srh','⌕','Sharp scanner','Odd One Out 7×7 grid',S.levels.search.lv>=9],
+    ['stp','✋','Brakes on','Hold It stop speed under 220 ms',S.levels.stop.ssrt>0&&S.levels.stop.ssrt<220],
+    ['twr','⫴','Five steps ahead','Peg Planner 5-move problems',S.levels.tower.mv>=5],
+    ['ana','✎','Wordsmith','Word Forge 7-letter words',S.levels.anagram.len>=7],
+    ['dts','⁘','Sharp eye for numbers','Dot Flash at 10% apart',S.levels.dots.r<=1.1],
   ].map(([id,icon,name,desc,got])=>({id,icon,name,desc,got:!!got}));
 }
 function badgesHTML(list){return `<div class="badges">${list.map(a=>`<div class="badge${a.got?' got':''}" title="${esc(a.desc)}"><span class="bi">${a.icon}</span><b>${a.name}</b><small>${a.desc}</small></div>`).join('')}</div>`}
@@ -1506,10 +1734,14 @@ function renderScience(){
   <div class="card sci"><h3>Design choices</h3><ul>
     <li><b>Split Focus</b> is modeled on speed-of-processing training, the one arm of the NIH ACTIVE trial (about 2,800 older adults) linked to roughly 25% lower dementia diagnoses over 20 years. That benefit only showed up with booster sessions. The trial was in adults 65+, so treat it as a signal, not a promise.</li>
     <li><b>Adaptive difficulty</b> in every game keeps you at about 80% correct. Adaptive, tailored training beats fixed difficulty.</li>
-    <li><b>Twelve skills</b>: speed, working memory, focus, flexibility, reasoning, word memory, spatial reasoning, spatial memory, tracking, rule finding, abstract reasoning and visual search. Three core games every day, the fourth slot rotates, and deep sessions pick the games you've played least lately.</li>
+    <li><b>Sixteen skills</b>: speed, working memory, focus, flexibility, reasoning, word memory, spatial reasoning, spatial memory, tracking, rule finding, abstract reasoning, visual search, impulse control, planning, word fluency and number sense. Three core games every day, the fourth slot rotates, and deep sessions pick the games you've played least lately.</li>
     <li><b>Swarm Watch</b> is multiple-object tracking (Pylyshyn and Storm, 1988), the task behind NeuroTracker. Practice reliably improves tracking itself; one controlled study (Harris and colleagues, 2020) found a small gain on an n-back test but no carry-over to a real-world monitoring task.</li>
     <li><b>Rule Hunter</b> follows the Wisconsin Card Sorting Test, a standard clinical measure of set shifting. It counts how often you stick to a rule after it stops working.</li>
     <li><b>Missing Piece</b> uses the format of Raven's matrices. The answer options are built so that guessing the most common feature never works; only the rules do. Matrix practice makes you better at matrices, not smarter in general.</li>
+    <li><b>Hold It</b> is the stop-signal task (Logan and Cowan, 1984; consensus guide by Verbruggen and colleagues, 2019). The red signal comes later each time you stop and earlier each time you don't, so you stop about half the time. That lets the game estimate your stop-signal reaction time (SSRT), a standard measure of response inhibition.</li>
+    <li><b>Peg Planner</b> follows the Tower of London (Shallice, 1982), a classic test of planning. Thinking before the first move is part of the skill: people who plan the whole route make fewer extra moves.</li>
+    <li><b>Word Forge</b> trains fast word retrieval with anagrams, and doubles as English spelling and vocabulary practice. Gains are mostly specific to word puzzles.</li>
+    <li><b>Dot Flash</b> taps the approximate number system, the "number sense" you use to tell which line is shorter at a glance. In a small trial (Park and Brannon, 2013), adults who practiced adding and subtracting dot arrays got better at ordinary arithmetic, though later studies found mixed results.</li>
     <li><b>Odd One Out</b> is the classic T-among-L search (Treisman's and Wolfe's work on attention). It shows your search cost in ms per item, which falls with practice.</li>
     <li><b>Turn &amp; Match</b> is a classic mental-rotation task (Shepard and Metzler, 1971). A large review (Uttal and colleagues, 2013) found spatial skills improve with practice and the gains tend to last.</li>
     <li><b>Glow Trail</b> is based on the Corsi block-tapping test, a standard measure of visuospatial working memory.</li>
@@ -1529,7 +1761,10 @@ function renderScience(){
     <li><a target="_blank" rel="noopener" href="https://journals.sagepub.com/doi/10.3233/JAD-170404">Tailored adaptive CCT trial</a></li>
     <li><a target="_blank" rel="noopener" href="https://pure.fujita-hu.ac.jp/en/publications/video-game-training-does-not-enhance-cognitive-ability-a-comprehe/">Sala et al., video game training meta-analysis</a></li>
     <li><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7028766/">Harris et al., 3D multiple-object tracking training and transfer (2020)</a></li>
-    <li><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7742787/">Roque and Harrell, what older adults want from cognitive training (2020)</a></li></ul></div>`;
+    <li><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7742787/">Roque and Harrell, what older adults want from cognitive training (2020)</a></li>
+    <li><a target="_blank" rel="noopener" href="https://elifesciences.org/articles/46323">Verbruggen et al., consensus guide to the stop-signal task (eLife 2019)</a></li>
+    <li><a target="_blank" rel="noopener" href="https://doi.org/10.1098/rstb.1982.0082">Shallice, specific impairments of planning (1982)</a></li>
+    <li><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/23921769/">Park and Brannon, training the approximate number system (2013)</a></li></ul></div>`;
 }
 
 function renderSettings(){
