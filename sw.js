@@ -1,7 +1,7 @@
 /* Edge service worker: the app works offline.
    The page is fetched fresh when online (so updates arrive); the saved copy is used offline.
    Fonts and icons come from the cache first. */
-const VERSION = "20261222-1443";
+const VERSION = "20261222-2157";
 const CACHE = "edge-" + VERSION;
 const SHELL = ["./", "index.html", "manifest.webmanifest", "fonts/fonts.css", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7W0Q5n-wU.woff2","fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2","fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7W0Q5n-wU.woff2","fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2","fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7W0Q5n-wU.woff2","fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7W0Q5n-wU.woff2","fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7W0Q5n-wU.woff2","fonts/V8mDoQDjQSkFtoMM3T6r8E7mPb54C_k3HqUtEw.woff2","fonts/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2","fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2"];
 self.addEventListener("install", e => {

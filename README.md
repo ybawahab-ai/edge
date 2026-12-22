@@ -16,3 +16,10 @@ This is the web version of the Edge app that also lives as a Claude artifact. It
 - Edit `tools/artifact.html`, update the Claude artifact with it, then run `tools/build.sh`, so both versions stay in step.
 - A session is saved after every game (`plan` = its game list); an unfinished one from today can be continued. `lvAt[game]` = when that level last changed; the sync merge takes each level from the device that played it last. `resetAt` makes a reset stick on other devices.
 - Streak: up to 2 rest days per Monday-to-Sunday week.
+
+## Round 6 (Dec 22, 2026, evening)
+- Daily session = Split Focus + Dual N-Back + one attention game (`FOC`) + one from `ROT`. `slot()` picks them by day and by the week's focus.
+- `PRACTICE` + `runPractice()`: a guided, unscored practice, offered first when a game is new or the last try was under 45%. It runs the real game with `ctx.practice` set; levels are put back afterwards. Game loops use `ctx.more(t0, DUR)`.
+- `freshPick(key, pool, n)` avoids words, names and patterns used lately (localStorage `edge.seen`, this device only).
+- New level fields with defaults: `switch.st` (1-3), `pairs.f` (faces). Longer ranges: split stage 4, rotate cells 8-9 (3D), series and matrix tier 7, hunt level 8, search level 12.
+- Number grids and line grids are only used when exactly one answer fits every rule the game knows.

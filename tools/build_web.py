@@ -41,9 +41,9 @@ rep("""  try{const dl=window.claude&&await claude.use('downloads');if(dl){await 
 rep("""${DB?'Your data is saved to your Claude account, so it follows you across phone and laptop.':'Saved on this device only. Sync turns on when the app is opened from Claude while you\\'re signed in.'}""",
 """Saved on this device, in two places. ${PERSISTED===true?'This phone has agreed to keep the app\\'s data.':'Install the app to your home screen so the phone keeps its data.'} Download a backup now and then. Version ${APP_VERSION}.""")
 # migration hint on home when empty
-rep("""    ${bd==='baseline'?`<div class="card callout"><b>Start with a baseline</b>""",
+rep("""    <div class="card today"><h3>""",
 """    ${!S.sessions.length?`<div class="card callout"><b>Coming from the Claude version?</b><div class="mu" style="font-size:14px;margin:4px 0 12px">In Claude, open Edge, then Settings, Backup, and tap Download backup. Then here: Settings, Restore, and pick that file. Your levels and history come over.</div><button class="small-btn" id="toRestore">Restore my progress</button></div>`:''}
-    ${bd==='baseline'?`<div class="card callout"><b>Start with a baseline</b>""")
+    <div class="card today"><h3>""")
 rep("""  const bm=$('#bm');if(bm)bm.onclick=runBenchmark;""",
 """  const bm=$('#bm');if(bm)bm.onclick=runBenchmark;
   {const tr=$('#toRestore');if(tr)tr.onclick=()=>{nav('settings');const b=$('#bkbox');if(b){b.hidden=false;b.scrollIntoView({block:'center'})}}}""")

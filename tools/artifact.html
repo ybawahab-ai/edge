@@ -34,7 +34,7 @@ h3{font-size:15px;margin:0 0 10px;color:var(--mu);font-weight:600;text-transform
 .sync.synced i{background:var(--ok)}.sync.syncing i{background:var(--warn)}.sync.offline i{background:var(--bad)}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
 .stats3>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.stats3 b{display:block;font:700 24px "Space Grotesk"}
+.stats3 b{display:block;font:700 24px "Space Grotesk",Inter,sans-serif}
 .stats3 span{font-size:11px;color:var(--mu)}
 .pbar{height:6px;background:var(--card2);border-radius:9px;overflow:hidden;margin:10px 0 8px}
 .pbar i{display:block;height:100%;background:var(--ac);border-radius:9px}
@@ -67,11 +67,11 @@ h3{font-size:15px;margin:0 0 10px;color:var(--mu);font-weight:600;text-transform
 .i-lv{font-size:14px;color:var(--mu);margin-bottom:auto}
 .i-lv b{color:var(--tx)}
 .intro .primary{margin-top:24px;background:var(--gc)}
-.res-big{display:flex;align-items:center;gap:12px;margin:22px 0 6px;font:600 22px "Space Grotesk"}
+.res-big{display:flex;align-items:center;gap:12px;margin:22px 0 6px;font:600 22px "Space Grotesk",Inter,sans-serif}
 .res-big .ar{font-size:18px}.up{color:var(--ok)}.down{color:var(--warn)}.same{color:var(--mu)}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
 .kv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-.kv b{display:block;font:600 20px "Space Grotesk"}.kv span{font-size:12px;color:var(--mu)}
+.kv b{display:block;font:600 20px "Space Grotesk",Inter,sans-serif}.kv span{font-size:12px;color:var(--mu)}
 .insight{background:var(--card2);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;color:#d5dbe6}
 /* game screen */
 .game{position:fixed;inset:0;display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 14px);user-select:none;-webkit-user-select:none;overflow:hidden;touch-action:manipulation}
@@ -101,7 +101,7 @@ h3{font-size:15px;margin:0 0 10px;color:var(--mu);font-weight:600;text-transform
 .overlay .row2{margin-top:14px}
 .btn2{padding:14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:600}
 .btn2.danger{background:color-mix(in srgb,var(--bad) 22%,var(--card2));border-color:var(--bad)}
-.count{font:700 84px "Space Grotesk";color:var(--gc)}
+.count{font:700 84px "Space Grotesk",Inter,sans-serif;color:var(--gc)}
 /* split focus */
 .arena{position:relative;border-radius:50%;background:radial-gradient(circle,#161c26 0,#11161e 70%);border:1px solid var(--line)}
 .slot{position:absolute;transform:translate(-50%,-50%);width:17%;height:17%;border-radius:50%;display:grid;place-items:center;line-height:1}
@@ -117,36 +117,36 @@ h3{font-size:15px;margin:0 0 10px;color:var(--mu);font-weight:600;text-transform
 .nbwrap{display:flex;flex-direction:column;align-items:center;gap:14px}
 .nbn{font-size:13px;color:var(--mu);font-weight:600}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;width:min(78vw,330px,46vh);aspect-ratio:1}
-.cell{background:var(--card2);border-radius:16px;display:grid;place-items:center;font:700 34px "Space Grotesk";color:#0b0e13;transition:background .08s}
+.cell{background:var(--card2);border-radius:16px;display:grid;place-items:center;font:700 34px "Space Grotesk",Inter,sans-serif;color:#0b0e13;transition:background .08s}
 .cell.on{background:var(--nback)}
 /* flanker */
-.flank{display:flex;gap:6px;font:600 52px "Space Grotesk";color:#dfe5ee}
+.flank{display:flex;gap:6px;font:600 52px "Space Grotesk",Inter,sans-serif;color:#dfe5ee}
 .flank .mid.red{color:var(--bad)}
 .arr{font-size:38px;min-height:96px}
 /* switch */
 .sw{display:flex;flex-direction:column;align-items:center;gap:16px}
 .sw-rule{font-size:14px;font-weight:700;letter-spacing:.12em}
-.sw-card{width:150px;height:150px;border-radius:28px;display:grid;place-items:center;font:700 72px "Space Grotesk";color:#0b0e13}
+.sw-card{width:150px;height:150px;border-radius:28px;display:grid;place-items:center;font:700 72px "Space Grotesk",Inter,sans-serif;color:#0b0e13}
 .sw-card.par{background:var(--ac)}.sw-card.mag{background:var(--switch)}
 .swb{min-height:96px}
 .swb .l1{color:var(--ac);font-size:17px}.swb .l2{color:var(--switch);font-size:17px}
 /* series */
 .series{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:100%}
-.series span{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:600 24px "Space Grotesk";min-width:54px;text-align:center}
+.series span{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:600 24px "Space Grotesk",Inter,sans-serif;min-width:54px;text-align:center}
 .series .qm{border-color:var(--series);color:var(--series)}
-.opt{font:600 24px "Space Grotesk"}
+.opt{font:600 24px "Space Grotesk",Inter,sans-serif}
 /* pairs */
-.pair{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 34px "Space Grotesk"}
+.pair{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 34px "Space Grotesk",Inter,sans-serif}
 .pair .amp{color:var(--dim);font-size:22px}.pair .qm{color:var(--pairs)}
 .pair .pc{font:500 12px Inter;color:var(--mu);margin-top:12px}
 .wopt{font-size:16px;font-weight:700;letter-spacing:.03em}
 /* bench */
-.digit{font:700 110px "Space Grotesk"}
+.digit{font:700 110px "Space Grotesk",Inter,sans-serif}
 .kp-q{position:absolute;top:10px;left:0;right:0;text-align:center;color:var(--mu);font-size:14px;font-weight:600}
-.kp-d{font:600 38px "Space Grotesk";letter-spacing:.08em;min-height:48px}
+.kp-d{font:600 38px "Space Grotesk",Inter,sans-serif;letter-spacing:.08em;min-height:48px}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kp .big{min-height:58px;font-size:24px}
-.stroopw{font:800 54px "Space Grotesk";letter-spacing:.04em}
+.stroopw{font:800 54px "Space Grotesk",Inter,sans-serif;letter-spacing:.04em}
 .sw4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .swatch{min-height:76px;border-radius:16px;border:2px solid transparent}
 /* checkin */
@@ -157,7 +157,7 @@ h3{font-size:15px;margin:0 0 10px;color:var(--mu);font-weight:600;text-transform
 .seg button.on{background:color-mix(in srgb,var(--ac) 20%,var(--card));border-color:var(--ac);color:var(--ac)}
 .step{display:flex;align-items:center;gap:12px}
 .step button{width:52px;height:52px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:22px}
-.step b{font:700 30px "Space Grotesk";min-width:90px;text-align:center}
+.step b{font:700 30px "Space Grotesk",Inter,sans-serif;min-width:90px;text-align:center}
 /* progress */
 .heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px}
 .heat i{aspect-ratio:1;border-radius:4px;background:var(--card2)}
@@ -236,10 +236,10 @@ h1{font-size:31px;background:linear-gradient(95deg,#fff 15%,var(--ac) 62%,var(--
 .rot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;width:100%;max-width:420px}
 .rot-p{aspect-ratio:1;border-radius:22px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);display:grid;place-items:center}
 .rot-svg{width:92%;height:92%;filter:drop-shadow(0 0 10px rgba(255,209,102,.35))}
-.rot-vs{font:700 24px "Space Grotesk";color:var(--mu);min-width:22px;text-align:center}
+.rot-vs{font:700 24px "Space Grotesk",Inter,sans-serif;color:var(--mu);min-width:22px;text-align:center}
 .rotb{min-height:86px;font-size:19px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:min(82vw,340px,46vh);aspect-ratio:1}
-.tile{border-radius:14px;background:var(--card2);border:1px solid rgba(255,255,255,.06);display:grid;place-items:center;font:700 20px "Space Grotesk";color:#0b0e13;transition:background .12s,box-shadow .12s,transform .08s}
+.tile{border-radius:14px;background:var(--card2);border:1px solid rgba(255,255,255,.06);display:grid;place-items:center;font:700 20px "Space Grotesk",Inter,sans-serif;color:#0b0e13;transition:background .12s,box-shadow .12s,transform .08s}
 .tile.on{background:var(--trail);box-shadow:0 0 26px var(--trail);transform:scale(1.04)}
 .tile.tap{cursor:pointer}.tile.tap:active{transform:scale(.95)}
 .tile.hit{background:color-mix(in srgb,var(--trail) 70%,var(--card2))}
@@ -252,7 +252,7 @@ h1{font-size:31px;background:linear-gradient(95deg,#fff 15%,var(--ac) 62%,var(--
 .tabs button{font-size:10.5px}
 .radar{width:100%;max-width:400px;display:block;margin:0 auto 6px;overflow:visible}
 .rd-ring{fill:none;stroke:rgba(255,255,255,.08)}.rd-ax{stroke:rgba(255,255,255,.06)}
-.rd-l{fill:#cfd6e2;font:600 10.5px Inter}.rd-l.off{fill:var(--dim)}.rd-v{font:700 12px "Space Grotesk"}
+.rd-l{fill:#cfd6e2;font:600 10.5px Inter}.rd-l.off{fill:var(--dim)}.rd-v{font:700 12px "Space Grotesk",Inter,sans-serif}
 .rd-shape{animation:grow .9s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes grow{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 .gcards{display:flex;flex-direction:column;gap:8px}
@@ -260,7 +260,7 @@ h1{font-size:31px;background:linear-gradient(95deg,#fff 15%,var(--ac) 62%,var(--
 .gcard:active{transform:scale(.985)}
 .gc-ic{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:21px;color:var(--gc);background:color-mix(in srgb,var(--gc) 16%,transparent);box-shadow:0 0 22px -8px var(--gc)}
 .gc-t{flex:1;min-width:0;display:flex;flex-direction:column}.gc-t small{color:var(--mu);font-size:12px;margin-top:2px}
-.gc-r{text-align:right;display:flex;flex-direction:column}.gc-r b{font:700 22px "Space Grotesk";color:var(--gc)}.gc-r small{font-size:11px;color:var(--mu)}
+.gc-r{text-align:right;display:flex;flex-direction:column}.gc-r b{font:700 22px "Space Grotesk",Inter,sans-serif;color:var(--gc)}.gc-r small{font-size:11px;color:var(--mu)}
 .gc-r em{font-style:normal;font-size:11px;font-weight:700;color:var(--gc);border:1px solid var(--gc);border-radius:99px;padding:3px 8px}
 .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .badge{border-radius:14px;padding:10px 6px;text-align:center;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.1);display:flex;flex-direction:column;gap:2px;opacity:.5}
@@ -271,11 +271,11 @@ h1{font-size:31px;background:linear-gradient(95deg,#fff 15%,var(--ac) 62%,var(--
 .ring{width:132px;height:132px}.ring-bg{fill:none;stroke:rgba(255,255,255,.07);stroke-width:11}
 .ring-fg{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:60px 60px;animation:ringin 1.1s cubic-bezier(.3,1,.4,1) both;filter:drop-shadow(0 0 6px rgba(124,242,198,.55))}
 @keyframes ringin{from{stroke-dashoffset:var(--c)}}
-.ring-n{font:700 30px "Space Grotesk";fill:#fff}.ring-s{font:500 10px Inter;fill:var(--mu)}
+.ring-n{font:700 30px "Space Grotesk",Inter,sans-serif;fill:#fff}.ring-s{font:500 10px Inter;fill:var(--mu)}
 .hero-s{display:flex;flex-direction:column;gap:10px}
-.hero-s div{display:flex;align-items:baseline;gap:8px}.hero-s b{font:700 26px "Space Grotesk"}.hero-s span{font-size:12px;color:var(--mu)}
+.hero-s div{display:flex;align-items:baseline;gap:8px}.hero-s b{font:700 26px "Space Grotesk",Inter,sans-serif}.hero-s span{font-size:12px;color:var(--mu)}
 .wk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.wk div{border-radius:14px;padding:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}.wk b{font:700 22px "Space Grotesk";display:block}.wk span{font-size:12px;color:var(--mu)}
+.wk div{border-radius:14px;padding:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}.wk b{font:700 22px "Space Grotesk",Inter,sans-serif;display:block}.wk span{font-size:12px;color:var(--mu)}
 .newb{margin-top:14px;border-radius:16px;padding:12px 14px;background:linear-gradient(90deg,rgba(255,209,102,.16),rgba(255,209,102,.04));border:1px solid rgba(255,209,102,.4)}
 .newb b{color:#FFD166}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
@@ -329,7 +329,7 @@ h1{font-size:31px;background:linear-gradient(95deg,#fff 15%,var(--ac) 62%,var(--
 .mx{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px}
 .mx-c{border-radius:12px;background:var(--card2);border:1px solid rgba(255,255,255,.06);display:grid;place-items:center;padding:4px}
 .mx-c svg,.mx-o svg{width:100%;height:100%}
-.mx-q{border:1.5px dashed var(--matrix);color:var(--matrix);font:700 30px "Space Grotesk"}
+.mx-q{border:1.5px dashed var(--matrix);color:var(--matrix);font:700 30px "Space Grotesk",Inter,sans-serif}
 .mx-q.ok{border-style:solid;border-color:var(--ok)}.mx-q.no{border-style:solid;border-color:var(--bad)}
 .mx-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .mx-o{aspect-ratio:1;min-height:0;padding:6px}
@@ -366,6 +366,42 @@ h1{font-size:31px;background:linear-gradient(95deg,#fff 15%,var(--ac) 62%,var(--
 .dt-mask{font:700 64px "Space Grotesk",system-ui;color:var(--dim)}
 .why{position:absolute;left:12px;right:12px;bottom:4px;text-align:center;font-size:15px;color:var(--mu)}.why b{color:var(--tx);font-weight:600}
 .set{gap:12px}.tog,.set .small-btn{flex:none}
+/* === v6: storm formations, faces, number grids, practice, compact home === */
+.storm{position:relative;width:min(88vw,340px,48vh);aspect-ratio:1}
+.storm span{position:absolute;transform:translate(-50%,-50%);width:14%;aspect-ratio:1;display:grid;place-items:center;color:#dfe5ee}
+.storm .fx{color:var(--dim);font-size:34px;font-weight:300}.storm .red{color:var(--bad);filter:drop-shadow(0 0 8px rgba(255,107,107,.6))}
+.aw{width:100%;height:100%;display:block}.arr .aw{width:44px;height:44px}
+.arena.two .slot{width:13%;height:13%}.arena.two .slot.cen{width:20%;height:20%}
+.sw-card.siz{background:var(--series)}.swb .l3{color:var(--series);font-size:17px}.sw-rule{min-height:20px;white-space:pre}
+.series{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;max-width:440px}
+.series span{min-width:0;padding:15px 0;font-size:20px}
+.ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(76vw,290px)}
+.ngrid span{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:15px 0;text-align:center;font:600 24px "Space Grotesk",Inter,sans-serif}
+.ngrid span:nth-child(3n){border-color:color-mix(in srgb,var(--series) 45%,var(--line))}.ngrid .qm{border-color:var(--series);color:var(--series)}
+.face{width:min(46vw,190px,26vh);height:auto;display:block;border-radius:26px}
+.pair .qm{font-size:28px}
+.grid4{transition:transform .8s cubic-bezier(.4,.1,.2,1)}.grid4.turned{transform:rotate(90deg)}
+.twist{color:var(--trail)}
+.s-it .sh{display:block;width:100%;height:100%;border-radius:9px}
+.coach{font-size:14px;line-height:1.45;color:var(--tx);background:color-mix(in srgb,var(--gc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--gc) 45%,transparent);border-radius:14px;padding:10px 13px;margin:4px 0;min-height:62px;display:flex;align-items:center}
+.i-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 4px}
+.i-stats div{border:1px solid var(--line);border-radius:14px;padding:10px;background:rgba(255,255,255,.035)}
+.i-stats b{display:block;font:600 16px "Space Grotesk",Inter,sans-serif;line-height:1.2}.i-stats span{font-size:11px;color:var(--mu)}
+.i-how{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.03)}
+.i-how summary{font-weight:600;font-size:15px;cursor:pointer}.i-how ol{margin:10px 0 2px}
+.i-one{font-size:16px;line-height:1.5;color:#d5dbe6;margin:16px 0 0}
+.trend{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;background:rgba(255,255,255,.03);font-size:12px;color:var(--mu)}
+.res-t{font:700 24px "Space Grotesk",Inter,sans-serif;margin-top:22px}
+.i-badge+h2{margin-top:14px}
+.gh{font-size:12px;font-weight:700;color:var(--mu);margin:16px 2px 8px;display:flex;justify-content:space-between}.gh:first-child{margin-top:4px}
+.gcard small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero{grid-template-columns:104px 1fr;padding:12px 16px}.ring{width:104px;height:104px}.hero-s{gap:5px}.hero-s b{font-size:22px;min-width:22px}
+.today .glist li{padding:9px 0}.today .gl-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.today .glist li>div:nth-child(2){min-width:0;flex:1}
+.today .gl-l{white-space:nowrap;font-size:11.5px;margin-left:0}.today h3{margin-bottom:2px}.today .glist{margin-bottom:10px}
+.today .tag{font-size:11px;font-weight:500;color:var(--mu)}
+.i-lv{margin-top:14px}
+.game:has(.hunt) .controls{min-height:56px}.game:has(.coach) .grid3{width:min(74vw,330px,40vh)}
+.s-it.hit{outline:3px solid var(--ok);outline-offset:1px}.s-it.miss{outline:3px solid var(--bad);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -390,7 +426,7 @@ const pct=x=>Number.isFinite(x)?Math.round(x*100)+'%':'—';
 
 /* ---------- state ---------- */
 const LKEY='edge.v1';
-const DEF_LEVELS=()=>({split:{ms:350,stage:1},nback:{n:1},flanker:{d:1100},switch:{d:1800},series:{tier:1,streak:0},pairs:{k:4},rotate:{d:3400,cells:4},trail:{span:3},track:{k:3,sp:.24},hunt:{lv:1},matrix:{tier:1,streak:0},search:{lv:1},stop:{ssd:250,ssrt:0},tower:{mv:2,streak:0},anagram:{len:4},dots:{r:1.6,ms:900}});
+const DEF_LEVELS=()=>({split:{ms:350,stage:1},nback:{n:1},flanker:{d:1100},switch:{d:1800,st:1},series:{tier:1,streak:0},pairs:{k:4,f:3},rotate:{d:3400,cells:4},trail:{span:3},track:{k:3,sp:.24},hunt:{lv:1},matrix:{tier:1,streak:0},search:{lv:1},stop:{ssd:250,ssrt:0},tower:{mv:2,streak:0},anagram:{len:4},dots:{r:1.6,ms:900}});
 const DEFAULT=()=>({v:1,updatedAt:0,createdAt:Date.now(),blockStart:todayKey(),levels:DEF_LEVELS(),settings:{sound:true,haptics:true},sessions:[],benchmarks:[],lvAt:{},resetAt:0});
 function normalize(x){
   /* synced copies are read-only objects: always work on our own copy */
@@ -514,6 +550,7 @@ class Run{
 }
 let CUR_RUN=null;
 function waitTap(el,timeout,run,keymap){
+  timeout*=run.slow||1;
   return new Promise((res,rej)=>{
     const t0=run.now();let done=false,to=null;
     const fin=k=>{if(done)return;done=true;el.removeEventListener('pointerdown',ph);window.removeEventListener('keydown',kh);if(to)clearTimeout(to);run.off(ab);
@@ -539,85 +576,41 @@ const frames=n=>new Promise(res=>{let c=0;const f=()=>{if(++c>=n)res();else requ
 /* ---------- games ---------- */
 const GAMES={
   split:{id:'split',name:'Split Focus',icon:'◎',color:'var(--split)',trains:'Processing speed · divided attention',
-    how:['Keep your eyes on the center circle.','A shape appears in the center and a ★ appears around the edge, both for a split second.','Tap which shape was in the center, then tap where the ★ was.','The flash gets shorter as you improve. Later stages add look-alike shapes and distractors.'],
+    how:['Keep your eyes on the center circle.','A shape appears in the center and a ★ appears around the edge, both for a split second.','Tap which shape was in the center, then tap where the ★ was.','The flash gets shorter as you improve. Later stages add look-alike shapes, distractors and a second ring.'],
     label:()=>{const L=S.levels.split;return `Stage ${L.stage} · ${Math.round(L.ms)} ms`},run:gameSplit},
   nback:{id:'nback',name:'Dual N-Back',icon:'▦',color:'var(--nback)',trains:'Working memory',
-    how:['Every 2.5 s a square lights up with a letter on it.','Tap POSITION if the square is in the same spot as N steps back.','Tap LETTER if the letter is the same as N steps back.','Sometimes both match, sometimes neither. On a laptop, use the A and L keys.'],
+    how:['Every 2.5 s a square lights up with a letter on it.','Compare each one with the one N steps back. In 1-back, that is the one just before.','Tap POSITION if the square is the same. Tap LETTER if the letter is the same.','Sometimes both match, sometimes neither. On a laptop, use the A and L keys.'],
     label:()=>`${S.levels.nback.n}-back`,run:gameNback},
   flanker:{id:'flanker',name:'Arrow Storm',icon:'⇄',color:'var(--flanker)',trains:'Focus · filtering out distraction',
-    how:['Tap the direction of the MIDDLE arrow.','Ignore the arrows around it. They often point the other way.','If the middle arrow is RED, don\'t tap. Just wait.','Your time window shrinks as you get faster.'],
+    how:['Tap the direction of the MIDDLE arrow.','Ignore the arrows around it. They often point the other way.','If the middle arrow is RED, don\'t tap. Just wait.','The arrows keep changing formation, and your time window shrinks as you get faster.'],
     label:()=>`${Math.round(S.levels.flanker.d)} ms window`,run:gameFlanker},
   switch:{id:'switch',name:'Rule Switch',icon:'⇆',color:'var(--switch)',trains:'Cognitive flexibility',
-    how:['A number appears on a colored card.','TEAL card: is the number ODD or EVEN?','AMBER card: is the number LOW (1–4) or HIGH (6–9)?','The rule changes without warning, so read the color every time.'],
-    label:()=>`${Math.round(S.levels.switch.d)} ms window`,run:gameSwitch},
+    how:['A number appears on a colored card.','TEAL card: is the number ODD or EVEN?','AMBER card: is the number LOW (1–4) or HIGH (6–9)?','The rule changes without warning, so read the color every time.','Later the written reminder goes away, and then a third rule joins in.'],
+    label:()=>`Stage ${S.levels.switch.st} · ${Math.round(S.levels.switch.d)} ms`,run:gameSwitch},
   series:{id:'series',name:'Number Logic',icon:'∑',color:'var(--series)',trains:'Reasoning · pattern finding',
-    how:['Find the rule behind the sequence of numbers.','Pick the number that comes next.','Solve two in a row to unlock harder patterns.'],
-    label:()=>`Tier ${S.levels.series.tier} of 5`,run:gameSeries},
-  pairs:{id:'pairs',name:'Word Pairs',icon:'⌘',color:'var(--pairs)',trains:'Associative memory',
-    how:['Memorize the pairs of words as they appear.','Then you\'ll see the first word of a pair. Pick its partner.','Get 85% or more and you get an extra pair next round.'],
-    label:()=>`${S.levels.pairs.k} pairs`,run:gamePairs},
+    how:['Find the rule behind the numbers.','Pick the missing one. It can be at the end, in the middle, or in a 3×3 grid where every row follows the same rule.','You always see the rule afterwards.','Solve two in a row to unlock harder patterns.'],
+    label:()=>`Tier ${S.levels.series.tier} of 7`,run:gameSeries},
+  pairs:{id:'pairs',name:'Word Pairs',icon:'⌘',color:'var(--pairs)',trains:'Associative memory · names and faces',
+    how:['Memorize the pairs as they appear. One round is words, the next is faces with names.','Then you see one half. Pick the other half.','Get 85% or more and you get an extra pair next round.','At the end, a late check brings back a few from the start.'],
+    label:()=>`${S.levels.pairs.k} pairs · ${S.levels.pairs.f} faces`,run:gamePairs},
   rotate:{id:'rotate',name:'Turn & Match',icon:'⟳',color:'var(--rotate)',trains:'Spatial reasoning · mental rotation',
-    how:['Two shapes made of blocks appear, each turned to a different angle.','Tap SAME if the right one is the left one, just turned.','Tap MIRROR if it\'s flipped over, like your left hand vs your right.','Shapes get more blocks and stranger angles as you improve.'],
-    label:()=>`${S.levels.rotate.cells} blocks · ${(S.levels.rotate.d/1000).toFixed(1)} s`,run:gameRotate},
+    how:['Two shapes made of blocks appear, each turned to a different angle.','Tap SAME if the right one is the left one, just turned.','Tap MIRROR if it\'s flipped over, like your left hand vs your right.','Shapes get more blocks and stranger angles as you improve, and then turn into solid 3D blocks.'],
+    label:()=>`${S.levels.rotate.cells>=8?(S.levels.rotate.cells===8?'3D':'3D all ways'):S.levels.rotate.cells+' blocks'} · ${(rotLimit(S.levels.rotate)/1000).toFixed(1)} s`,run:gameRotate},
   trail:{id:'trail',name:'Glow Trail',icon:'✧',color:'var(--trail)',trains:'Spatial memory · sequence',
-    how:['Tiles light up one after another.','When it\'s your turn, tap the same tiles in the same order.','Get it right and the trail grows by one. Miss twice and it shrinks.'],
+    how:['Tiles light up one after another.','When it\'s your turn, tap the same tiles in the same order.','Get it right and the trail grows by one. Miss twice and it shrinks.','From 4 tiles on, every third trail has a twist: repeat it backward, or find it after the board turns.'],
     label:()=>`${S.levels.trail.span}-tile trail`,run:gameTrail},
 };
-const ROT=['switch','series','pairs','rotate','trail','track','hunt','matrix','search','stop','tower','anagram','dots'];
+const FOC=['flanker','search','stop','track'],ROT=['switch','series','pairs','rotate','trail','hunt','matrix','tower','anagram','dots'];
 const dayIndex=()=>Math.floor(parseKey(todayKey())/864e5);
-const rotating=()=>ROT[((dayIndex()%ROT.length)+ROT.length)%ROT.length];
-const dailyList=()=>{const f=weekFocus();return ['split','nback','flanker',f&&ROT.includes(f)&&dayIndex()%2===0?f:rotating()]};
+const cyc=(a,i)=>a[((i%a.length)+a.length)%a.length];
+/* two fixed games (speed, working memory), one attention game and one from the rest. The week's focus game takes its slot every other day,
+   and the others move on one step per remaining day, so none of them is skipped */
+const slot=a=>{const d=dayIndex(),f=weekFocus();return f&&a.includes(f)?(d%2===0?f:cyc(a,(d-1)/2)):cyc(a,d)};
+const dailyList=()=>['split','nback',slot(FOC),slot(ROT)];
 const lastPlayed=id=>{for(let i=S.sessions.length-1;i>=0;i--)if(S.sessions[i].games.some(r=>r.g===id))return i;return -1};
-const deepList=()=>{const core=['split','nback','flanker'];const rest=ROT.filter(k=>!dailyList().includes(k));
+const deepList=()=>{const day=dailyList();const rest=[...ROT,...FOC].filter(k=>!day.includes(k));
   const pick=rest.map((k,i)=>({k,i,l:lastPlayed(k)})).sort((a,b)=>a.l-b.l||a.i-b.i).slice(0,4).map(x=>x.k);
-  return [...core,dailyList()[3],...pick]};
-
-/* Split Focus — speed of processing / useful field of view style */
-const SH1=['●','◆'],SH2=['◐','◑'];
-async function gameSplit(ctx){
-  const {stage,controls,run}=ctx;const L=S.levels.split;
-  const fm=await frameMs();const MIN=Math.max(2*fm,30);
-  const W=Math.max(220,Math.min(stage.clientWidth-8,stage.clientHeight-8,380));
-  const pos=i=>{const a=i*Math.PI/4-Math.PI/2;return `left:${50+40*Math.cos(a)}%;top:${50+40*Math.sin(a)}%`};
-  stage.innerHTML=`<div class="arena" style="width:${W}px;height:${W}px;font-size:${Math.round(W*.085)}px"><div class="slot cen"></div>${[0,1,2,3,4,5,6,7].map(i=>`<div class="slot per" style="${pos(i)}"></div>`).join('')}</div>`;
-  const arena=stage.firstElementChild,cen=$('.cen',arena),per=[...arena.querySelectorAll('.per')];
-  const t0=run.now(),DUR=100000;let streak=0,n=0,ok=0;const shown=[];
-  while(run.now()-t0<DUR){
-    ctx.setProgress((run.now()-t0)/DUR);
-    controls.innerHTML='<div class="q mu">Eyes on the center</div>';
-    per.forEach(p=>{p.innerHTML='';p.className='slot per';delete p.dataset.k});
-    cen.innerHTML='<span class="fix">+</span>';
-    await run.wait(650+rand(300));
-    const shapes=L.stage>=2?SH2:SH1,sh=rand(2),tg=rand(8);
-    const dis=L.stage>=3?'<span class="dis3">✦</span>':L.stage>=2?'<span class="dis">■</span>':'';
-    cen.innerHTML=`<span class="shp">${shapes[sh]}</span>`;
-    per.forEach((p,i)=>p.innerHTML=i===tg?'<span class="star">★</span>':dis);
-    const nf=Math.max(2,Math.round(L.ms/fm));
-    await frames(1);const ts=performance.now();await frames(nf);
-    cen.innerHTML='<span class="mask">▩</span>';per.forEach(p=>p.innerHTML='<span class="mask">▩</span>');
-    shown.push(performance.now()-ts);
-    await run.wait(260);
-    cen.innerHTML='';per.forEach(p=>p.innerHTML='');
-    controls.innerHTML=`<div class="q">Which shape was in the center?</div><div class="row2"><button class="big shpbtn" data-k="0">${shapes[0]}</button><button class="big shpbtn" data-k="1">${shapes[1]}</button></div>`;
-    const r1=await waitTap(controls,0,run,{ArrowLeft:'0',ArrowRight:'1','1':'0','2':'1'});
-    controls.innerHTML='<div class="q">Where was the ★?</div><div style="height:76px"></div>';
-    per.forEach((p,i)=>{p.classList.add('tap');p.dataset.k=i});
-    const r2=await waitTap(arena,0,run);
-    per.forEach(p=>{p.classList.remove('tap');delete p.dataset.k});
-    const g1=+r1.k===sh,g2=+r2.k===tg,good=g1&&g2;n++;
-    per[tg].classList.add('reveal');if(!g2)per[+r2.k].classList.add('wrong');
-    cen.innerHTML=`<span class="shp" style="opacity:.55">${shapes[sh]}</span>`;
-    controls.innerHTML=`<div class="q ${good?'okc':'noc'}">${good?'Correct':!g1&&!g2?'Missed both':!g1?'Wrong shape':'Wrong spot'}</div><div style="height:76px"></div>`;
-    if(good){ok++;goodFx();if(++streak>=2){streak=0;L.ms=Math.max(MIN,L.ms*.86)}}
-    else{badFx();streak=0;L.ms=Math.min(500,L.ms*1.2)}
-    if(good&&L.ms<70&&L.stage<3){L.stage++;L.ms=320;ctx.toast(L.stage===2?'Stage 2: look-alike shapes + distractors':'Stage 3: star-like distractors')}
-    ctx.setLevel();
-    await run.wait(700);
-  }
-  const last8=shown.slice(-8).sort((a,b)=>a-b),thr=r0(last8[last8.length>>1]);
-  return {acc:ok/n,score:(L.stage-1)*100+100*Math.log(500/L.ms)/Math.log(500/33),extra:{thr,stage:L.stage,trials:n},
-    insight:`You caught the center shape and the ★ position from flashes of about <b>${thr} ms</b> (stage ${L.stage}). In the ACTIVE trial, this kind of speed training was the one that lasted.`};
-}
+  return [...day,...pick]};
 
 /* Dual N-Back (visual position + letter) */
 const LET='CHKLQRST';
@@ -669,25 +662,97 @@ async function gameNback(ctx){
   }
   const acc=mean(blocks.map(x=>x.acc));
   return {acc,score:mean(blocks.map(x=>x.n+x.acc)),extra:{blocks},
-    insight:`Blocks: ${blocks.map(x=>`${x.n}-back (${x.pe} position errors, ${x.le} letter errors)`).join(' · ')}. You move up a level with fewer than 3 errors on each.`};
+    insight:`Blocks: ${blocks.map(x=>`${x.n}-back (${x.pe} position errors, ${x.le} letter errors)`).join(' · ')}. You move up a level with fewer than 3 errors on each.${acc<.4?' If it feels confusing, do the short practice on the start screen. It walks you through it slowly.':''}`};
 }
 
-/* Arrow Storm — flanker + no-go */
+/* ===== v6 (Dec 22 2026): no quick repeats, more variety in the games, guided practice ===== */
+
+/* pick n items not used lately on this device; the memory of what was used is only a convenience, so it stays out of the synced data */
+const SEEN_KEY='edge.seen';
+function freshPick(key,pool,n){
+  let m={};try{m=JSON.parse(localStorage.getItem(SEEN_KEY)||'{}')||{}}catch(e){}
+  const old=Array.isArray(m[key])?m[key]:[];const keep=Math.floor(pool.length*.6);
+  const recent=new Set(old.slice(-keep));let free=shuffle(pool.filter(x=>!recent.has(x)));
+  if(free.length<n)free=free.concat(shuffle(pool.filter(x=>recent.has(x))));
+  const out=free.slice(0,n);m[key]=old.filter(x=>!out.includes(x)).concat(out).slice(-keep);
+  try{localStorage.setItem(SEEN_KEY,JSON.stringify(m))}catch(e){}
+  return out;
+}
+
+/* Split Focus — speed of processing / useful field of view style */
+const SH1=[['●','◆'],['■','●'],['◆','■']],SH2=[['◐','◑'],['◒','◓']];
+async function gameSplit(ctx){
+  const {stage,controls,run}=ctx;const L=S.levels.split;
+  const fm=await frameMs();const MIN=Math.max(2*fm,30);
+  const W=Math.max(220,Math.min(stage.clientWidth-8,stage.clientHeight-8,380));
+  const pos=(i,r)=>{const a=(i%8)*Math.PI/4-Math.PI/2+(i>=8?Math.PI/8:0);return `left:${50+r*Math.cos(a)}%;top:${50+r*Math.sin(a)}%`};
+  let arena,cen,per,built=0;
+  /* stage 4 adds an inner ring, so the star can be near the center or far from it */
+  const build=()=>{const two=L.stage>=4;built=two?2:1;
+    stage.innerHTML=`<div class="arena${two?' two':''}" style="width:${W}px;height:${W}px;font-size:${Math.round(W*(two?.07:.085))}px"><div class="slot cen"></div>${[...Array(two?16:8).keys()].map(i=>`<div class="slot per" style="${pos(i,i<8?(two?42:40):24)}"></div>`).join('')}</div>`;
+    arena=stage.firstElementChild;cen=$('.cen',arena);per=[...arena.querySelectorAll('.per')]};
+  const s1=SH1[rand(SH1.length)],s2=SH2[rand(SH2.length)];
+  const t0=run.now(),DUR=100000;let streak=0,n=0,ok=0;const shown=[];
+  while(ctx.more(t0,DUR)){
+    ctx.setProgress((run.now()-t0)/DUR);
+    if(built!==(L.stage>=4?2:1))build();
+    controls.innerHTML='<div class="q mu">Eyes on the center</div>';
+    per.forEach(p=>{p.innerHTML='';p.className='slot per';delete p.dataset.k});
+    cen.innerHTML='<span class="fix">+</span>';
+    await run.wait(650+rand(300));
+    const shapes=L.stage>=2?s2:s1,sh=rand(2),tg=rand(per.length);
+    const dis=L.stage>=3?'<span class="dis3">✦</span>':L.stage>=2?'<span class="dis">■</span>':'';
+    cen.innerHTML=`<span class="shp">${shapes[sh]}</span>`;
+    per.forEach((p,i)=>p.innerHTML=i===tg?'<span class="star">★</span>':dis);
+    const nf=Math.max(2,Math.round(L.ms/fm));
+    await frames(1);const ts=performance.now();await frames(nf);
+    cen.innerHTML='<span class="mask">▩</span>';per.forEach(p=>p.innerHTML='<span class="mask">▩</span>');
+    shown.push(performance.now()-ts);
+    await run.wait(260);
+    cen.innerHTML='';per.forEach(p=>p.innerHTML='');
+    controls.innerHTML=`<div class="q">Which shape was in the center?</div><div class="row2"><button class="big shpbtn" data-k="0">${shapes[0]}</button><button class="big shpbtn" data-k="1">${shapes[1]}</button></div>`;
+    const r1=await waitTap(controls,0,run,{ArrowLeft:'0',ArrowRight:'1','1':'0','2':'1'});
+    controls.innerHTML='<div class="q">Where was the ★?</div><div style="height:76px"></div>';
+    per.forEach((p,i)=>{p.classList.add('tap');p.dataset.k=i});
+    const r2=await waitTap(arena,0,run);
+    per.forEach(p=>{p.classList.remove('tap');delete p.dataset.k});
+    const g1=+r1.k===sh,g2=+r2.k===tg,good=g1&&g2;n++;
+    per[tg].classList.add('reveal');if(!g2)per[+r2.k].classList.add('wrong');
+    cen.innerHTML=`<span class="shp" style="opacity:.55">${shapes[sh]}</span>`;
+    controls.innerHTML=`<div class="q ${good?'okc':'noc'}">${good?'Correct':!g1&&!g2?'Missed both':!g1?'Wrong shape':'Wrong spot'}</div><div style="height:76px"></div>`;
+    if(good){ok++;goodFx();if(++streak>=2){streak=0;L.ms=Math.max(MIN,L.ms*.86)}}
+    else{badFx();streak=0;L.ms=Math.min(500,L.ms*1.2)}
+    if(good&&L.ms<70&&L.stage<4){L.stage++;L.ms=320;ctx.toast(['','','Stage 2: look-alike shapes + distractors','Stage 3: star-like distractors','Stage 4: two rings, near and far'][L.stage])}
+    ctx.setLevel();
+    await run.wait(700);
+  }
+  const last8=shown.slice(-8).sort((a,b)=>a-b),thr=r0(last8[last8.length>>1]);
+  return {acc:ok/Math.max(1,n),score:(L.stage-1)*100+100*Math.log(500/L.ms)/Math.log(500/33),extra:{thr,stage:L.stage,trials:n},
+    insight:`You caught the center shape and the ★ position from flashes of about <b>${thr} ms</b> (stage ${L.stage}). In the ACTIVE trial, this kind of speed training was the one that lasted.`};
+}
+
+/* Arrow Storm — flanker + no-go, with the arrows in changing formations */
+const arrowSVG=(right,cls='')=>`<svg class="aw ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${right?'M4 12h14M12.5 6l6 6-6 6':'M20 12H6M11.5 6l-6 6 6 6'}" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const FORMS={row:[[-2,0],[-1,0],[1,0],[2,0]],column:[[0,-2],[0,-1],[0,1],[0,2]],cross:[[-1,0],[1,0],[0,-1],[0,1]],slash:[[-2,2],[-1,1],[1,-1],[2,-2]],
+  corners:[[-1,-1],[1,-1],[-1,1],[1,1]],block:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]]};
 async function gameFlanker(ctx){
   const {stage,controls,run}=ctx;const L=S.levels.flanker;
-  stage.innerHTML='<div class="flank"></div>';const fl=stage.firstElementChild;
-  controls.innerHTML='<div class="q" id="fq"></div><div class="row2"><button class="big arr" data-k="L">←</button><button class="big arr" data-k="R">→</button></div>';
-  const fq=$('#fq');const t0=run.now(),DUR=90000;const log=[];
-  while(run.now()-t0<DUR){
+  stage.innerHTML='<div class="storm"></div>';const fl=stage.firstElementChild;
+  controls.innerHTML='<div class="q" id="fq"></div><div class="row2"><button class="big arr" data-k="L" aria-label="Left">'+arrowSVG(0)+'</button><button class="big arr" data-k="R" aria-label="Right">'+arrowSVG(1)+'</button></div>';
+  const fq=$('#fq');const t0=run.now(),DUR=90000;const log=[];const names=Object.keys(FORMS);let wave='row',i=0,ox=0,oy=0;
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
-    fl.innerHTML='<span class="fix">+</span>';
+    /* a new formation every 7 arrows; from the second wave the group also drifts off center */
+    if(i&&i%7===0&&!ctx.practice){wave=names.filter(k=>k!==wave)[rand(names.length-1)]}
+    if(i>=7){ox=rand(5)-2;oy=rand(5)-2}
+    const at=(x,y)=>`left:${50+ox*4+x*15}%;top:${50+oy*4+y*15}%`;
+    fl.innerHTML=`<span class="fx" style="${at(0,0)}">+</span>`;
     await run.wait(350+rand(400));
-    const nogo=Math.random()<.2,dir=rand(2),cong=Math.random()<.5;
-    const c=dir?'→':'←',o=cong?c:(dir?'←':'→');
-    fl.innerHTML=`<span>${o}</span><span>${o}</span><span class="mid${nogo?' red':''}">${c}</span><span>${o}</span><span>${o}</span>`;
+    const nogo=ctx.practice?i===3:Math.random()<.2,dir=rand(2),cong=Math.random()<.5;i++;
+    fl.innerHTML=FORMS[wave].map(([x,y])=>`<span style="${at(x,y)}">${arrowSVG(cong?dir:1-dir)}</span>`).join('')+`<span class="mid${nogo?' red':''}" style="${at(0,0)}">${arrowSVG(dir)}</span>`;
     const r=await waitTap(controls,L.d,run,{ArrowLeft:'L',ArrowRight:'R'});
     const ok=nogo?r.k===null:r.k===(dir?'R':'L');
-    log.push({nogo,cong,ok,rt:r.k?r.rt:null});
+    log.push({nogo,cong,ok,rt:r.k?r.rt:null,wave});
     if(ok){if(!nogo){L.d=Math.max(300,L.d*.97);beep(760,.04,'sine',.03)}fq.textContent=nogo?'Nice hold':'';fq.className='q okc'}
     else{badFx();L.d=Math.min(1500,L.d*1.12);fq.textContent=nogo?'Red means hold':r.k===null?'Too slow':'Wrong way';fq.className='q noc'}
     ctx.setLevel();
@@ -699,128 +764,237 @@ async function gameFlanker(ctx){
   const cost=rtC!=null&&rtI!=null?rtI-rtC:null;const held=ng.filter(x=>x.ok).length;
   return {acc:log.filter(x=>x.ok).length/Math.max(1,log.length),rt:r0(mean(go.filter(x=>x.ok).map(x=>x.rt))),
     score:100*Math.log(1500/L.d)/Math.log(5),extra:{rtC,rtI,cost,held,nogo:ng.length,trials:log.length},
-    insight:cost!=null?`Distraction cost: <b>${cost} ms</b>. That's how much slower you were when the side arrows disagreed. You held back on ${held}/${ng.length} red arrows.`:`You held back on ${held}/${ng.length} red arrows.`};
+    insight:cost!=null?`Distraction cost: <b>${cost} ms</b>. That's how much slower you were when the other arrows disagreed. You held back on ${held}/${ng.length} red arrows.`:`You held back on ${held}/${ng.length} red arrows.`};
 }
 
-/* Rule Switch — task switching */
+/* Rule Switch — task switching. Stage 2 takes the reminder away, stage 3 adds a third rule (print size) */
+const swScore=L=>100*Math.log(2500/L.d)/Math.log(2500/450);
 async function gameSwitch(ctx){
   const {stage,controls,run}=ctx;const L=S.levels.switch;
   stage.innerHTML='<div class="sw"><div class="sw-rule"></div><div class="sw-card"></div></div>';
   const rl=$('.sw-rule',stage),card=$('.sw-card',stage);
-  controls.innerHTML='<div class="q" id="sq"></div><div class="row2"><button class="big swb" data-k="L"><span class="l1">ODD</span><span class="l2">LOW</span></button><button class="big swb" data-k="R"><span class="l1">EVEN</span><span class="l2">HIGH</span></button></div>';
-  const sq=$('#sq');const t0=run.now(),DUR=90000;const log=[];let prev=null;
-  while(run.now()-t0<DUR){
+  const btns=()=>{controls.innerHTML=`<div class="q" id="sq"></div><div class="row2"><button class="big swb" data-k="L"><span class="l1">ODD</span><span class="l2">LOW</span>${L.st>2?'<span class="l3">SMALL</span>':''}</button><button class="big swb" data-k="R"><span class="l1">EVEN</span><span class="l2">HIGH</span>${L.st>2?'<span class="l3">BIG</span>':''}</button></div>`};btns();
+  const t0=run.now(),DUR=90000;const log=[];let prev=null;
+  const COLR=['var(--ac)','var(--switch)','var(--series)'],TXT=['ODD  ·  EVEN','LOW  ·  HIGH','SMALL  ·  BIG'],WHY=['Teal: odd or even','Amber: low or high','Violet: small or big print'];
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
     card.style.visibility='hidden';rl.textContent='';
     await run.wait(300+rand(250));
-    const rule=prev===null?rand(2):(Math.random()<.5?prev:1-prev);const sw=prev!==null&&rule!==prev;prev=rule;
-    let num;do{num=1+rand(9)}while(num===5);
-    card.className='sw-card '+(rule?'mag':'par');card.textContent=num;card.style.visibility='visible';
-    rl.textContent=rule?'LOW  ·  HIGH':'ODD  ·  EVEN';rl.style.color=rule?'var(--switch)':'var(--ac)';
+    const nR=L.st>2?3:2;if(prev!==null&&prev>=nR)prev=null;
+    const rule=prev===null?rand(nR):(Math.random()<.5?prev:(prev+1+rand(nR-1))%nR);const sw=prev!==null&&rule!==prev;prev=rule;
+    let num;do{num=1+rand(9)}while(num===5);const big=rand(2);
+    card.className='sw-card '+['par','mag','siz'][rule];card.textContent=num;card.style.visibility='visible';card.style.fontSize=L.st>2?(big?'112px':'38px'):'';
+    rl.textContent=L.st===1?TXT[rule]:'';rl.style.color=COLR[rule];
     const r=await waitTap(controls,L.d,run,{ArrowLeft:'L',ArrowRight:'R'});
-    const want=rule?(num<5?'L':'R'):(num%2?'L':'R');const ok=r.k===want;
-    log.push({sw,ok,rt:r.k?r.rt:null});
-    if(ok){L.d=Math.max(450,L.d*.97);beep(760,.04,'sine',.03);sq.textContent=''}
-    else{badFx();L.d=Math.min(2500,L.d*1.12);sq.textContent=r.k===null?'Too slow':'Check the color';sq.className='q noc'}
+    const want=rule===2?(big?'R':'L'):rule?(num<5?'L':'R'):(num%2?'L':'R');const ok=r.k===want;
+    log.push({sw,ok,rt:r.k?r.rt:null});const sq=$('#sq');let up=false;
+    if(ok){L.d=Math.max(450,L.d*.97);beep(760,.04,'sine',.03);sq.textContent='';
+      if(L.d<900&&L.st<3){L.st++;L.d=1700;up=true}}
+    else{badFx();L.d=Math.min(2500,L.d*1.12);sq.textContent=r.k===null?'Too slow':WHY[rule];sq.className='q noc';
+      if(L.d>=2500&&L.st>1){L.st--;L.d=1200;prev=null;btns()}}
     ctx.setLevel();
-    await run.wait(ok?120:600);sq.textContent='';
+    await run.wait(ok?120:750);if($('#sq'))$('#sq').textContent='';
+    if(up){card.style.visibility='hidden';rl.textContent='';btns();ctx.toast(L.st===2?'Stage 2: only the color tells you the rule':'Stage 3: violet = small or big print');await run.wait(2100)}
   }
   const rep=r0(mean(log.filter(x=>x.ok&&!x.sw).map(x=>x.rt))),swr=r0(mean(log.filter(x=>x.ok&&x.sw).map(x=>x.rt)));
   const cost=rep!=null&&swr!=null?swr-rep:null;
   return {acc:log.filter(x=>x.ok).length/Math.max(1,log.length),rt:r0(mean(log.filter(x=>x.ok).map(x=>x.rt))),
-    score:100*Math.log(2500/L.d)/Math.log(2500/450),extra:{rep,sw:swr,cost,trials:log.length},
+    score:(L.st-1)*100+swScore(L),extra:{rep,sw:swr,cost,st:L.st,trials:log.length},
     insight:cost!=null?`Switch cost: <b>${cost} ms</b>. That's the extra time you needed when the rule changed. Lower means more flexible.`:'Keep going to measure your switch cost.'};
 }
 
-/* Number Logic — series completion */
+/* Number Logic — series, missing middles and number grids */
 function genSeries(tier){
   const R=(a,b)=>a+rand(b-a+1);const I=[0,1,2,3,4,5];
   const lin=(a,k)=>[I.map(i=>a+k*i),k<0?`subtract ${-k} each time`:`add ${k} each time`];
   const rec=(a,f,why)=>{const s=[a];for(let i=1;i<6;i++)s.push(f(s[i-1],i));return [s,why]};
+  const P=[2,3,5,7,11,13,17,19,23,29,31,37];const ds=n=>String(n).split('').reduce((a,b)=>a+ +b,0);
   const T={
-    1:[()=>lin(R(1,20),R(2,9)),()=>lin(R(60,99),-R(2,9)),()=>lin(R(0,9),R(10,15))],
+    1:[()=>lin(R(1,20),R(2,9)),()=>lin(R(60,99),-R(2,9)),()=>lin(R(0,9),R(10,15)),()=>lin(R(2,9)*10,-R(2,3)),()=>lin(R(100,180),R(5,12))],
     2:[()=>rec(R(1,4),x=>x*2,'double each time'),()=>rec(R(1,3),x=>x*3,'multiply by 3 each time'),
        ()=>{const p=R(4,9),q=R(1,3);return rec(R(5,20),(x,i)=>i%2?x+p:x-q,`add ${p}, then subtract ${q}, and repeat`)},()=>lin(R(10,40),R(12,25)),
-       ()=>{const k=R(2,6);return rec(k*32,x=>x/2,'halve each time')}],
+       ()=>{const k=R(2,6);return rec(k*32,x=>x/2,'halve each time')},
+       ()=>{const p=R(2,5),q=R(6,9);return rec(R(1,12),(x,i)=>i%2?x+p:x+q,`add ${p}, then add ${q}, and repeat`)},
+       ()=>{const p=R(12,20);return rec(R(1,9),(x,i)=>i%2?x+p:x-10,`add ${p}, then subtract 10, and repeat`)}],
     3:[()=>{let d=R(1,4);const d0=d,dd=R(1,3);return rec(R(1,10),x=>{const y=x+d;d+=dd;return y},`the step starts at ${d0} and grows by ${dd} each time`)},
        ()=>{const a=R(1,9),k=R(2,5),b=R(30,50),m=R(2,5);return [[a,b,a+k,b-m,a+2*k,b-2*m],`two sequences take turns: one adds ${k}, the other subtracts ${m}`]},
        ()=>{const c=R(-1,4);return [[1,2,3,4,5,6].map(i=>i*i+c),`square numbers (1, 4, 9, 16…)${c?`, ${c>0?'plus':'minus'} ${Math.abs(c)}`:''}`]},
-       ()=>{let d=R(12,18);const d0=d,dd=R(1,2);return rec(R(80,99),x=>{const y=x-d;d-=dd;return y},`subtract ${d0}, then ${dd} less each time`)}],
+       ()=>{let d=R(12,18);const d0=d,dd=R(1,2);return rec(R(80,99),x=>{const y=x-d;d-=dd;return y},`subtract ${d0}, then ${dd} less each time`)},
+       ()=>{const a=R(2,4),b=a+R(1,3),c=b+R(1,3);return rec(R(1,15),(x,i)=>x+[a,b,c][(i-1)%3],`add ${a}, then ${b}, then ${c}, and repeat`)},
+       ()=>{const st=R(3,8);return [I.map(i=>(st+i)**2),`square numbers starting at ${st}×${st}`]}],
     4:[()=>{const s=[R(1,5),R(2,7)];while(s.length<6)s.push(s[s.length-1]+s[s.length-2]);return [s,'each number is the sum of the two before it']},
        ()=>{const k=R(2,3),c=[-1,1,2,3][rand(4)];return rec(R(2,4),x=>x*k+c,`multiply by ${k}, then ${c<0?'subtract':'add'} ${Math.abs(c)}`)},
        ()=>{const c=R(1,5);return rec(R(1,5),(x,i)=>i%2?x*2:x+c,`double, then add ${c}, and repeat`)},
-       ()=>{const st=R(1,4);return [I.map(i=>{const n=st+i;return n*(n+1)/2}),'triangle numbers: the step grows by 1 each time']}],
+       ()=>{const st=R(1,4);return [I.map(i=>{const n=st+i;return n*(n+1)/2}),'triangle numbers: the step grows by 1 each time']},
+       ()=>{const a=R(2,5),b=R(20,40),m=R(3,6);return [[a,b,a*2,b+m,a*4,b+2*m],`two sequences take turns: one doubles, the other adds ${m}`]},
+       ()=>{const st=R(1,4);return [I.map(i=>(st+i)*(st+i+1)),`each is a number times the next one: ${st}×${st+1}, ${st+1}×${st+2}…`]}],
     5:[()=>{const st=R(1,3);return [I.map(i=>(st+i)**3),'cube numbers: 1, 8, 27, 64…']},
        ()=>{let d=R(1,3);const d0=d;return rec(R(1,9),x=>{const y=x+d;d*=2;return y},`the step starts at ${d0} and doubles each time`)},
-       ()=>{const P=[2,3,5,7,11,13,17,19,23,29,31,37];const o=rand(7);return [P.slice(o,o+6),'prime numbers in order']},
+       ()=>{const o=rand(7);return [P.slice(o,o+6),'prime numbers in order']},
        ()=>{const c=R(1,2);return rec(R(3,6),(x,i)=>i%2?x*3:x-c,`multiply by 3, then subtract ${c}, and repeat`)},
        ()=>{const k=R(2,3);return rec(R(3,6),(x,i)=>x*k-i,`multiply by ${k}, then subtract 1, 2, 3, 4…`)},
-       ()=>{const a=R(1,4),k=R(3,6),b=R(2,4);return [[a,b,a+k,b*2,a+2*k,b*4],`two sequences take turns: one adds ${k}, the other doubles`]}],
+       ()=>{const a=R(1,4),k=R(3,6),b=R(2,4);return [[a,b,a+k,b*2,a+2*k,b*4],`two sequences take turns: one adds ${k}, the other doubles`]},
+       ()=>rec(R(1,12),(x,i)=>x+i*i,'the step is a square number: add 1, 4, 9, 16, 25'),
+       ()=>{const c=R(1,9);return [I.map(i=>2**(i+2)+c),`powers of 2 (4, 8, 16…) plus ${c}`]}],
+    6:[()=>{const s=[R(1,3),R(1,3),R(2,4)];while(s.length<6)s.push(s[s.length-1]+s[s.length-2]+s[s.length-3]);return [s,'each number is the sum of the three before it']},
+       ()=>rec(R(11,48),x=>x+ds(x),'add the number\'s own digits to it: 23 becomes 23+2+3 = 28'),
+       ()=>{const s=[R(1,3),R(2,4)];while(s.length<6)s.push(s[s.length-1]+2*s[s.length-2]);return [s,'the last number plus double the one before it']},
+       ()=>rec(R(1,4),(x,i)=>x*2+i,'double, then add 1, 2, 3, 4…'),
+       ()=>{const o=rand(5),c=R(1,4);return [P.slice(o,o+6).map(x=>x*2+c),`prime numbers, doubled, plus ${c}`]},
+       ()=>{const o=rand(6);return rec(R(1,9),(x,i)=>x+P[o+i-1],`add the primes in order, starting with ${P[o]}`)}],
+    7:[()=>{const c=[-2,-1,1,2,3][rand(5)];return [I.map(i=>(i+1)**3+c),`cube numbers (1, 8, 27…), ${c>0?'plus':'minus'} ${Math.abs(c)}`]},
+       ()=>rec(R(1,3),(x,i)=>x*i+(i%2),'multiply by 1, 2, 3, 4, 5, and add 1 on every other step'),
+       ()=>[I.map(i=>2**(i+2)-(i+2)),'powers of 2 minus their place: 4−2, 8−3, 16−4…'],
+       ()=>{const st=R(2,4),o=rand(5);return [[st*st,P[o],(st+1)**2,P[o+1],(st+2)**2,P[o+2]],'two sequences take turns: squares and primes']},
+       ()=>{const s=[R(1,2),R(2,3)];while(s.length<6)s.push(s[s.length-1]*2+s[s.length-2]);return [s,'double the last number, plus the one before it']},
+       ()=>{const st=R(1,4);return [I.map(i=>(st+i)**2*(i%2?1:2)),'square numbers, with every other one doubled']}],
   };
-  return T[tier][rand(T[tier].length)]();
+  /* not the same kind of pattern twice in a short time */
+  const id=+freshPick('ser'+tier,T[tier].map((_,i)=>String(i)),1)[0];
+  const [s,why]=T[tier][id]();
+  const hole=tier>=3&&Math.random()<.35?2+rand(3):5;
+  return {kind:'row',s,why,hole,ans:s[hole]};
 }
-function seriesOptions(s){
-  const ans=s[5],d=s[4]-s[3],d2=s[3]-s[2];const c=[];
-  const add=v=>{if(Number.isFinite(v)&&v!==ans&&!c.includes(v))c.push(v)};
-  add(s[4]+d);add(s[4]+d2);
-  shuffle([ans+1,ans-1,ans+2,ans-2,ans+d,ans-d,Math.round(ans*1.1),ans+10,ans-10]).forEach(add);
-  const o=c.slice(0,3);o.push(ans);return shuffle(o);
+/* number grids: each row follows the same rule. Every rule that also fits the first two rows must give the same answer, so only one option is right */
+const NG=[
+  [2,(a,b)=>a+b,()=>'first + second = third'],
+  [3,(a,b)=>a-b,()=>'first − second = third'],
+  [3,(a,b,k)=>k*12-a-b,k=>`each row adds up to ${k*12}`],
+  [4,(a,b)=>a*b,()=>'first × second = third'],
+  [4,(a,b)=>2*a+b,()=>'double the first, plus the second'],
+  [5,(a,b,k)=>a*b+k,k=>`first × second, plus ${k}`],
+  [5,(a,b,k)=>a*b-k,k=>`first × second, minus ${k}`],
+  [6,(a,b)=>a*a+b,()=>'first × itself, plus the second'],
+  [6,(a,b,k)=>(a+b)*k,k=>`add the first two, then multiply by ${k}`],
+  [7,(a,b)=>a*a-b*b,()=>'first squared minus second squared'],
+  [7,(a,b,k)=>(a-b)*k,k=>`first − second, then multiply by ${k}`],
+];
+function genGrid(tier){
+  const can=NG.map((r,i)=>i).filter(i=>NG[i][0]===tier||NG[i][0]===tier-1);
+  for(let g=0;g<400;g++){
+    const [,f,why]=NG[can[rand(can.length)]],k=2+rand(3);const hi=tier>=4?9:14;
+    const rows=[0,1,2].map(()=>{const a=2+rand(hi-1),b=1+rand(hi-1);return [a,b,f(a,b,k)]});
+    if(rows.some(r=>r[2]<1||r[2]>999)||new Set(rows.map(r=>r[0]+','+r[1])).size<3)continue;
+    const alt=new Set();NG.forEach(([,h])=>{for(let q=1;q<=9;q++)if(h(rows[0][0],rows[0][1],q)===rows[0][2]&&h(rows[1][0],rows[1][1],q)===rows[1][2])alt.add(h(rows[2][0],rows[2][1],q))});
+    if(alt.size!==1)continue;
+    return {kind:'grid',rows,why:why(k),ans:rows[2][2],s:rows.flat()};
+  }
+  return genSeries(tier);
 }
+function seriesOptions(q){
+  const ans=q.ans,s=q.s;const c=[];const neg=ans<0||s.some(x=>x<0);
+  const add=v=>{if(Number.isInteger(v)&&v!==ans&&!c.includes(v)&&(neg||v>=0))c.push(v)};
+  if(q.kind==='grid'){const [a,b]=q.rows[2];shuffle([a+b,a*b,Math.abs(a-b),ans+a,ans-b]).slice(0,3).forEach(add)}
+  else if(q.hole===5){add(s[4]+(s[4]-s[3]));add(s[4]+(s[3]-s[2]))}
+  else{add(Math.round((s[q.hole-1]+s[q.hole+1])/2));add(s[q.hole-1]+(s[q.hole-1]-s[q.hole-2]))}
+  const near=shuffle([ans+1,ans-1,ans+2,ans-2,Math.round(ans*1.1),ans+10,ans-10,ans+3,ans+4]);
+  const o=[];c.splice(2);near.forEach(add);o.push(...c.slice(0,3),ans);return shuffle(o);
+}
+const TIER_PCT=[0,25,50,70,82,92,100];
 async function gameSeries(ctx){
   const {stage,controls,run}=ctx;const L=S.levels.series;
-  const t0=run.now(),DUR=120000;let pts=0,n=0,ok=0,ws=0;
-  while(run.now()-t0<DUR){
+  const t0=run.now(),DUR=120000;let pts=0,n=0,ok=0,ws=0,lastGrid=true;
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
-    const [s,why]=genSeries(L.tier),opts=seriesOptions(s);
-    stage.innerHTML=`<div class="series">${s.slice(0,5).map(v=>`<span>${v}</span>`).join('')}<span class="qm">?</span></div><div class="why" id="why"></div>`;
+    const grid=!lastGrid&&L.tier>=2&&Math.random()<.4;lastGrid=grid;
+    const q=grid?genGrid(L.tier):genSeries(L.tier),opts=seriesOptions(q);
+    stage.innerHTML=q.kind==='grid'?`<div class="ngrid">${q.s.map((v,i)=>i===8?'<span class="qm">?</span>':`<span>${v}</span>`).join('')}</div><div class="why" id="why">Every row follows the same rule</div>`
+      :`<div class="series">${q.s.map((v,i)=>i===q.hole?'<span class="qm">?</span>':`<span>${v}</span>`).join('')}</div><div class="why" id="why">${q.hole<5?'One in the middle is missing':'What comes next?'}</div>`;
     controls.innerHTML=`<div class="grid2">${opts.map(v=>`<button class="big opt" data-k="${v}">${v}</button>`).join('')}</div>`;
     const km={};opts.forEach((v,i)=>km[String(i+1)]=String(v));
-    const r=await waitTap(controls,30000,run,km);n++;
-    const good=r.k!==null&&+r.k===s[5];
-    controls.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.k===s[5])b.classList.add('ok');else if(b.dataset.k===r.k)b.classList.add('no')});
-    $('.qm',stage).textContent=s[5];if(!good)$('#why').innerHTML=`Rule: <b>${why}</b>`;
-    if(good){ok++;pts+=L.tier;goodFx();ws=0;if(++L.streak>=2){L.streak=0;if(L.tier<5){L.tier++;ctx.toast(`Tier ${L.tier} unlocked`)}}}
+    const r=await waitTap(controls,40000,run,km);n++;
+    const good=r.k!==null&&+r.k===q.ans;
+    controls.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.k===q.ans)b.classList.add('ok');else if(b.dataset.k===r.k)b.classList.add('no')});
+    $('.qm',stage).textContent=q.ans;$('#why').innerHTML=`Rule: <b>${q.why}</b>`;
+    const p0=L.tier;
+    if(good){ok++;pts+=p0;goodFx();ws=0;if(++L.streak>=2){L.streak=0;if(L.tier<7){L.tier++;ctx.toast(`Tier ${L.tier} unlocked`)}}}
     else{badFx();L.streak=0;if(++ws>=2&&L.tier>1){L.tier--;ws=0;ctx.toast(`Back to tier ${L.tier}`)}}
     ctx.setLevel();
-    await run.wait(good?750:3200);
+    await run.wait(good?1000:3600);
   }
-  return {acc:ok/Math.max(1,n),score:pts,extra:{items:n,correct:ok,tier:L.tier},insight:`${ok} of ${n} patterns solved, worth ${pts} points (harder tiers score more).`};
+  return {acc:ok/Math.max(1,n),score:pts,extra:{items:n,correct:ok,tier:L.tier},insight:`${ok} of ${n} patterns solved, worth ${pts} points (harder tiers score more).${ok<n?' Tip: write the steps between the numbers in your head first. If the steps make no sense, look at every second number.':''}`};
 }
 
-/* Word Pairs — associative memory */
-const WORDS='RIVER LAMP CANDLE MIRROR GARDEN PENCIL ANCHOR BUCKET CASTLE DESERT FEATHER GUITAR HAMMER ISLAND JACKET KETTLE LADDER MAGNET NAPKIN ORANGE PARROT PILLOW ROCKET SADDLE TICKET TOWER VIOLIN WALLET WINDOW ZIPPER BASKET BRIDGE CAMERA DONKEY ENGINE FOREST GLOVES HELMET IGLOO JUNGLE KNIFE LEMON MARBLE NEEDLE OCEAN PEPPER QUEEN RABBIT SPOON TABLE UMBRELLA VALLEY WHALE YACHT BOTTLE CARPET DRAGON FOUNTAIN GLACIER HARBOR LANTERN MEADOW OYSTER PIANO SPIDER TRUMPET VOLCANO WAGON BALLOON CACTUS DIAMOND FALCON GRAPE HONEY JEWEL KITE MAPLE NEST PEARL QUILT ROBIN SHELL TIGER TULIP VELVET WHEEL CLOCK BREAD CHAIR FLUTE STONE CLOUD TRAIN SNAIL BEACH TORCH COMPASS COFFEE MUFFIN PUZZLE SOCKET TEAPOT BANJO CHERRY DOLPHIN EAGLE FERRY GOBLET HAMMOCK INK JAR KAYAK LOBSTER MITTEN NUTMEG OLIVE PAPAYA RADIO SCARF TRACTOR VASE'.split(' ');
+/* Word Pairs — associative memory: word pairs, faces with names, and a late check at the end */
+const WORDS='RIVER LAMP CANDLE MIRROR GARDEN PENCIL ANCHOR BUCKET CASTLE DESERT FEATHER GUITAR HAMMER ISLAND JACKET KETTLE LADDER MAGNET NAPKIN ORANGE PARROT PILLOW ROCKET SADDLE TICKET TOWER VIOLIN WALLET WINDOW ZIPPER BASKET BRIDGE CAMERA DONKEY ENGINE FOREST GLOVES HELMET IGLOO JUNGLE KNIFE LEMON MARBLE NEEDLE OCEAN PEPPER QUEEN RABBIT SPOON TABLE UMBRELLA VALLEY WHALE YACHT BOTTLE CARPET DRAGON FOUNTAIN GLACIER HARBOR LANTERN MEADOW OYSTER PIANO SPIDER TRUMPET VOLCANO WAGON BALLOON CACTUS DIAMOND FALCON GRAPE HONEY JEWEL KITE MAPLE NEST PEARL QUILT ROBIN SHELL TIGER TULIP VELVET WHEEL CLOCK BREAD CHAIR FLUTE STONE CLOUD TRAIN SNAIL BEACH TORCH COMPASS COFFEE MUFFIN PUZZLE SOCKET TEAPOT BANJO CHERRY DOLPHIN EAGLE FERRY GOBLET HAMMOCK INK JAR KAYAK LOBSTER MITTEN NUTMEG OLIVE PAPAYA RADIO SCARF TRACTOR VASE AIRPORT ALMOND APRON ARROW AXE BACKPACK BAKERY BAMBOO BANDAGE BARN BATHTUB BEAVER BELL BELT BENCH BICYCLE BINDER BLANKET BLENDER BRICK BROOM BRUSH BUBBLE BUFFALO BUTTON CABBAGE CAKE CALENDAR CANAL CANOE CARROT CEILING CELERY CHAIN CHALK CHEESE CHIMNEY CIRCUS COCONUT COIN COMB COTTAGE COW CRAB CRADLE CRAYON CROWN CURTAIN CUSHION DENTIST DOORBELL DRAWER DRUM DUCK ELBOW ELEPHANT ELEVATOR ENVELOPE ERASER FACTORY FAUCET FENCE FIREMAN FLAG FLOWER FOLDER FORK FOX FREEZER FROG GARLIC GATE GHOST GIRAFFE GLOBE GOAT GOOSE GRAVEL HAIRCUT HANGER HARP HEDGE HELICOPTER HOOK HOSE HOTEL ICEBERG INSECT IRON JACKPOT JELLY JUDGE JUICE KANGAROO KEYBOARD KITTEN LAUNDRY LAWN LEAF LETTER LIBRARY LIGHTHOUSE LIZARD LOCKER MAILBOX MARKET MATTRESS MEDAL MICROPHONE MILK MONKEY MOSQUITO MOUSTACHE MUSEUM MUSHROOM NECKLACE NOTEBOOK NURSE OCTOPUS ONION OVEN OWL PAINT PALACE PANCAKE PARADE PARK PEANUT PENGUIN PHARMACY PICKLE PIGEON PILOT PIRATE PIZZA PLANET PLIERS POCKET POPCORN POSTCARD POTATO PUMPKIN PUPPY RAINBOW RAKE RIBBON ROBOT ROPE RUG SAILOR SALT SANDAL SAUSAGE SCHOOL SCISSORS SHADOW SHARK SHEEP SHOVEL SINK SKATEBOARD SKELETON SLIPPER SNOWMAN SOAP SOFA SPONGE STADIUM STAMP STATUE STOVE STRAWBERRY SUBWAY SUITCASE SWEATER SWING TAILOR TAXI TELESCOPE TENT THERMOS THUMB TOASTER TOILET TOMATO TOWEL TRIANGLE TROPHY TRUCK TUNNEL TURTLE VACUUM VAN VOLLEYBALL WAITER WALNUT WATERFALL WHISTLE WINDMILL WITCH WOLF WRENCH ZEBRA'.split(' ');
+const NAMES={f:'AISHA ALICE AMARA ANITA BIANCA CARMEN CHLOE CLARA DIANA ELENA EMILY ESTHER FATIMA GRACE HANNAH HEATHER INGRID IRENE JANET JASMINE JOYCE JULIA KAREN LAYLA LINDA LUCIA MAGGIE MARIA MEGAN MEI MIRIAM NADIA NAOMI NORA OLIVIA PAULA PRIYA RACHEL ROSA RUTH SANDRA SARAH SOFIA STACY TERESA TINA VALERIE WENDY YASMIN ZOE'.split(' '),
+  m:'ADAM ALAN ANDRE ANTONIO BRIAN CARLOS CHEN DANIEL DAVID DEREK DIEGO DMITRI ERIC ETHAN FELIX FRANK GEORGE GREG HASSAN HENRY HUGO IBRAHIM IVAN JAMAL JASON JOEL KEVIN KWAME LEO LIAM LUKE MARCUS MARTIN MATEO NATHAN OMAR OSCAR PATRICK PETER RAJ RICHARD ROBERT SAMUEL SCOTT SEAN STEVEN THOMAS TYLER VICTOR YUSUF'.split(' ')};
+const FC={skin:['#F6D3B8','#EBB891','#D29A6A','#B37748','#8A5733','#5E3A22'],hair:['#20181A','#4A2C1B','#8A5A2B','#D9B15F','#B4452B','#B9BEC7'],
+  shirt:['#4C7BD9','#D95F7E','#3FA57A','#E0A33E','#8C6BD8','#4DB3C4','#C96B3B','#7D8799'],bg:['#243044','#3A2A3E','#23392F','#3D3423','#2C2A4A','#1F3A40']};
+/* n clearly different faces: no two share a hair style */
+function makeFaces(g,n){
+  const st=shuffle(g==='f'?['long','bun','curly','bob','scarf','pony','fringe','pixie']:['short','side','afro','bald','cap','long2','spiky','buzz']);
+  const sk=shuffle([0,1,2,3,4,5]),hc=shuffle([0,1,2,3,4,5]),sh=shuffle([0,1,2,3,4,5,6,7]),bg=shuffle([0,1,2,3,4,5]);
+  const ex=shuffle(g==='f'?['glasses','earrings','none','freckles','round','none','earrings','glasses']:['beard','glasses','none','mustache','round','beard','none','glasses']);
+  return [...Array(n)].map((_,i)=>({g,hs:st[i%8],skin:FC.skin[sk[i%6]],hair:FC.hair[hc[i%6]],shirt:FC.shirt[sh[i%8]],bg:FC.bg[bg[i%6]],ex:ex[i%8],m:rand(3)}));
+}
+function faceSVG(f){
+  const h=f.hair,s=f.skin,dk='#1b1512';
+  const back={long:`<path d="M24 58Q22 18 60 18T96 58V98H24Z" fill="${h}"/>`,long2:`<path d="M27 56Q26 20 60 20T93 56V84H27Z" fill="${h}"/>`,bob:`<path d="M25 58Q24 18 60 18T95 58V78Q60 88 25 78Z" fill="${h}"/>`,
+    bun:`<circle cx="60" cy="14" r="12" fill="${h}"/>`,curly:[[30,40],[26,56],[28,72],[90,40],[94,56],[92,72],[40,26],[60,20],[80,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="${h}"/>`).join(''),
+    afro:`<circle cx="60" cy="42" r="37" fill="${h}"/>`,pony:`<path d="M86 34Q112 40 100 88Q94 66 84 56Z" fill="${h}"/>`,fringe:`<path d="M26 58Q24 18 60 18T94 58V72H26Z" fill="${h}"/>`,
+    scarf:`<path d="M22 62Q20 14 60 14T98 62Q98 92 82 104H38Q22 92 22 62Z" fill="${f.shirt}"/>`}[f.hs]||'';
+  const cap={long:`<path d="M31 52Q32 26 60 26T89 52Q74 44 66 34Q52 48 31 52Z" fill="${h}"/>`,long2:`<path d="M31 50Q32 25 60 25T89 50Q70 42 60 30Q50 42 31 50Z" fill="${h}"/>`,bob:`<path d="M30 56Q30 25 60 25T90 56Q88 42 78 38H42Q32 42 30 56Z" fill="${h}"/>`,
+    bun:`<path d="M31 50Q32 25 60 25T89 50Q76 36 60 36T31 50Z" fill="${h}"/>`,pony:`<path d="M31 50Q32 25 60 25T89 50Q80 34 56 36Q40 40 31 50Z" fill="${h}"/>`,fringe:`<path d="M30 54Q30 24 60 24T90 54L84 48H36Z" fill="${h}"/>`,
+    pixie:`<path d="M30 54Q28 24 60 22T91 52Q84 40 72 40Q50 44 40 36Q34 44 30 54Z" fill="${h}"/>`,curly:`<path d="M31 48Q36 28 60 28T89 48Q74 38 60 40T31 48Z" fill="${h}"/>`,
+    short:`<path d="M31 50Q30 24 60 24T89 50Q86 38 76 37H44Q34 38 31 50Z" fill="${h}"/>`,side:`<path d="M31 52Q28 22 62 22T89 48Q80 40 50 36Q36 40 31 52Z" fill="${h}"/>`,afro:`<path d="M32 46Q40 32 60 32T88 46Q74 38 60 38T32 46Z" fill="${h}"/>`,
+    bald:'',buzz:`<path d="M32 46Q36 27 60 27T88 46Q76 36 60 36T32 46Z" fill="${h}" opacity=".55"/>`,spiky:`<path d="M31 50L32 30L40 34L44 20L54 30L62 16L70 30L80 20L82 34L89 32L89 50Q80 38 60 38T31 50Z" fill="${h}"/>`,
+    cap:`<path d="M29 44Q30 20 60 20T91 44Z" fill="${f.shirt}"/><rect x="26" y="41" width="50" height="7" rx="3.5" fill="${f.shirt}" stroke="rgba(0,0,0,.25)"/>`,
+    scarf:`<path d="M31 60Q30 28 60 28T89 60Q86 36 60 36T31 60Z" fill="${f.shirt}" stroke="rgba(0,0,0,.18)"/>`}[f.hs]||'';
+  const ex={glasses:`<g fill="none" stroke="#15181f" stroke-width="2.6"><rect x="38" y="53" width="18" height="13" rx="3"/><rect x="64" y="53" width="18" height="13" rx="3"/><path d="M56 58h8"/></g>`,
+    round:`<g fill="none" stroke="#C9A14A" stroke-width="2.4"><circle cx="47" cy="59" r="9"/><circle cx="73" cy="59" r="9"/><path d="M56 58h8"/></g>`,
+    earrings:f.hs==='scarf'?'':`<circle cx="30" cy="72" r="3.4" fill="#FFD166"/><circle cx="90" cy="72" r="3.4" fill="#FFD166"/>`,
+    freckles:`<g fill="#7a4a2a" opacity=".65">${[[41,69],[46,72],[50,68],[70,68],[74,72],[79,69]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3"/>`).join('')}</g>`,
+    beard:`<path d="M33 70Q36 99 60 100T87 70Q82 79 72 76Q60 71 48 76Q38 79 33 70Z" fill="${h}"/>`,mustache:`<path d="M44 78Q52 70 60 74Q68 70 76 78Q68 80 60 77Q52 80 44 78Z" fill="${h}"/>`}[f.ex]||'';
+  const mouth=[`<path d="M50 82Q60 90 70 82" stroke="#8a3b36" stroke-width="3" fill="none" stroke-linecap="round"/>`,`<path d="M49 81Q60 94 71 81Z" fill="#fff" stroke="#8a3b36" stroke-width="2"/>`,`<path d="M52 84H68" stroke="#8a3b36" stroke-width="3" stroke-linecap="round"/>`][f.m];
+  const bh=f.hs==='bald'||f.hs==='scarf'||f.hs==='cap'?'#3a2a20':h;
+  return `<svg class="face" viewBox="0 0 120 120" role="img" aria-label="A drawn face"><rect width="120" height="120" rx="26" fill="${f.bg}"/>${back}<path d="M14 120Q16 98 46 96H74Q104 98 106 120Z" fill="${f.shirt}"/><rect x="50" y="82" width="20" height="20" rx="8" fill="${s}"/><rect x="50" y="90" width="20" height="8" fill="rgba(0,0,0,.12)"/>
+    ${f.hs==='scarf'?'':`<circle cx="31" cy="62" r="6" fill="${s}"/><circle cx="89" cy="62" r="6" fill="${s}"/>`}<path d="M32 54Q32 30 60 30T88 54Q90 94 60 95T32 54Z" fill="${s}"/>${f.ex==='beard'?ex:''}
+    <path d="M41 50q6-4 12 0M67 50q6-4 12 0" stroke="${bh}" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="47" cy="59" r="3.3" fill="${dk}"/><circle cx="73" cy="59" r="3.3" fill="${dk}"/><path d="M60 62l-3 9h5" stroke="rgba(0,0,0,.28)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${mouth}${f.ex!=='beard'?ex:''}${cap}</svg>`;
+}
 async function gamePairs(ctx){
-  const {stage,controls,run}=ctx;const L=S.levels.pairs;const t0=run.now();const rounds=[];
+  const {stage,controls,run}=ctx;const L=S.levels.pairs;const t0=run.now(),MINT=72000;const rounds=[];const hist=[];
+  const cue=(t,p)=>t==='faces'?faceSVG(p[0]):`<div>${p[0]}</div>`;
+  const ask=async(t,p,all,lim=15000)=>{
+    const b=p[1];const opts=shuffle([b,...shuffle(all.filter(q=>q!==p).map(q=>q[1])).slice(0,3)]);
+    stage.innerHTML=`<div class="pair">${cue(t,p)}<div class="amp">↓</div><div class="qm">${t==='faces'?'Who is this?':'?'}</div></div>`;
+    controls.innerHTML=`<div class="grid2">${opts.map(v=>`<button class="big opt wopt" data-k="${v}">${v}</button>`).join('')}</div>`;
+    const r=await waitTap(controls,lim,run,{'1':opts[0],'2':opts[1],'3':opts[2],'4':opts[3]});const good=r.k===b;
+    controls.querySelectorAll('.opt').forEach(x=>{if(x.dataset.k===b)x.classList.add('ok');else if(x.dataset.k===r.k)x.classList.add('no')});
+    good?goodFx(true):badFx();ctx.setProgress(Math.min(.97,(run.now()-t0)/100000));await run.wait(good?450:1300);return good;
+  };
   do{
-    const k=L.k;const w=shuffle([...WORDS]).slice(0,2*k);const pairs=[];for(let i=0;i<k;i++)pairs.push([w[2*i],w[2*i+1]]);
-    controls.innerHTML='<div class="q mu">Memorize</div><div style="height:76px"></div>';
-    ctx.toast(`Round ${rounds.length+1}: memorize ${k} pairs`);await run.wait(1300);
+    const type=rounds.length%2===1?'faces':'words';const k=type==='faces'?L.f:L.k;let pairs;
+    if(type==='faces'){const g=Math.random()<.5?'f':'m',fs=makeFaces(g,k),nm=freshPick('nm'+g,NAMES[g],k);pairs=fs.map((f,i)=>[f,nm[i]])}
+    else{const w=ctx.practice?shuffle([...WORDS]).slice(0,2*k):freshPick('wd',WORDS,2*k);pairs=[...Array(k)].map((_,i)=>[w[2*i],w[2*i+1]])}
+    controls.innerHTML=`<div class="q mu">${type==='faces'?'Meet these people':'Memorize the pairs'}</div><div style="height:76px"></div>`;stage.innerHTML='';
+    ctx.toast(type==='faces'?`${k} faces and their names`:`${k} word pairs`);await run.wait(1300);
     for(let i=0;i<k;i++){
-      stage.innerHTML=`<div class="pair"><div>${pairs[i][0]}</div><div class="amp">↓</div><div>${pairs[i][1]}</div><div class="pc">${i+1} / ${k}</div></div>`;
-      ctx.setProgress(Math.min(.98,(run.now()-t0)/90000));
-      await run.wait(2700);stage.innerHTML='';await run.wait(300);
+      stage.innerHTML=`<div class="pair">${cue(type,pairs[i])}<div class="amp">↓</div><div>${pairs[i][1]}</div><div class="pc">${i+1} / ${k}</div></div>`;
+      ctx.setProgress(Math.min(.97,(run.now()-t0)/100000));
+      await run.wait(type==='faces'?3000:2700);stage.innerHTML='';await run.wait(300);
     }
     stage.innerHTML='<div class="q mu">Recall…</div>';await run.wait(1200);
-    let ok=0;
-    for(const i of shuffle(pairs.map((_,j)=>j))){
-      const [a,b]=pairs[i];const opts=shuffle([b,...shuffle(pairs.filter((_,j)=>j!==i).map(p=>p[1])).slice(0,3)]);
-      stage.innerHTML=`<div class="pair"><div>${a}</div><div class="amp">↓</div><div class="qm">?</div></div>`;
-      controls.innerHTML=`<div class="grid2">${opts.map(v=>`<button class="big opt wopt" data-k="${v}">${v}</button>`).join('')}</div>`;
-      const r=await waitTap(controls,15000,run);const good=r.k===b;
-      controls.querySelectorAll('.opt').forEach(x=>{if(x.dataset.k===b)x.classList.add('ok');else if(x.dataset.k===r.k)x.classList.add('no')});
-      if(good){ok++;goodFx(true)}else badFx();
-      ctx.setProgress(Math.min(.98,(run.now()-t0)/90000));
-      await run.wait(good?450:1100);
-    }
-    const acc=ok/k;rounds.push({k,acc});
-    if(acc>=.85)L.k=Math.min(12,L.k+1);else if(acc<.6)L.k=Math.max(3,L.k-1);
+    let ok=0;for(const p of shuffle([...pairs]))if(await ask(type,p,pairs))ok++;
+    const acc=ok/k;rounds.push({k,acc,t:type});hist.push({type,pairs});
+    const key=type==='faces'?'f':'k',cap=type==='faces'?8:12;
+    if(acc>=.85)L[key]=Math.min(cap,L[key]+1);else if(acc<.6)L[key]=Math.max(3,L[key]-1);
     ctx.setLevel();ctx.toast(`${ok}/${k} recalled`);await run.wait(1200);
-  }while(run.now()-t0<70000);
-  const acc=mean(rounds.map(r=>r.acc));
-  return {acc,score:mean(rounds.map(r=>r.k*r.acc)),extra:{rounds},insight:`Rounds: ${rounds.map(r=>`${Math.round(r.acc*r.k)}/${r.k}`).join(', ')}. Tip: link each pair in a vivid image (a LAMP floating down a RIVER).`};
+  }while(!ctx.practice&&run.now()-t0<MINT);
+  /* a few pairs from the start of the game again: being tested after a gap is what makes memories stick */
+  let late=null;
+  if(!ctx.practice){
+    const q=[];hist.slice(0,2).forEach(h=>shuffle([...h.pairs]).slice(0,2).forEach(p=>q.push([h,p])));
+    stage.innerHTML='<div class="q">Late check: do you still have these?</div>';controls.innerHTML='';await run.wait(1500);
+    let ok=0;for(const [h,p] of shuffle(q))if(await ask(h.type,p,h.pairs))ok++;late=[ok,q.length];
+  }
+  const wr=rounds.filter(r=>r.t==='words'),fr=rounds.filter(r=>r.t==='faces');const acc=mean(rounds.map(r=>r.acc));
+  const show=a=>a.map(r=>`${Math.round(r.acc*r.k)}/${r.k}`).join(', ');
+  return {acc,score:mean(wr.map(r=>r.k*r.acc)),kv:late?[`${late[0]}/${late[1]}`,'late check']:null,extra:{rounds,late},
+    insight:`Words: ${show(wr)}.${fr.length?` Faces: ${show(fr)}.`:''}${late?` Late check: <b>${late[0]} of ${late[1]}</b> still there after a minute or so.`:''} Tip: ${Math.random()<.5?'link each word pair in one strange picture (a LAMP floating down a RIVER).':'for names, pick one feature of the face and tie the name to it, then say the name to yourself twice.'}`};
 }
 
-/* Turn & Match — mental rotation (same shape, or its mirror image?) */
+/* Turn & Match — mental rotation (same shape, or its mirror image?). 8 and 9 = solid 3D blocks */
 const rotPt=([x,y])=>[y,-x],mirPt=([x,y])=>[-x,y];
 const canon=cs=>{const mx=Math.min(...cs.map(c=>c[0])),my=Math.min(...cs.map(c=>c[1]));return cs.map(([x,y])=>(x-mx)+','+(y-my)).sort().join(' ')};
 function polyo(k){
@@ -836,66 +1010,116 @@ function polySVG(cs,angle,color){
   const cx=mean(cs.map(c=>c[0]))+.5,cy=mean(cs.map(c=>c[1]))+.5;
   return `<svg viewBox="-4.2 -4.2 8.4 8.4" class="rot-svg" aria-hidden="true"><g transform="rotate(${angle})">${cs.map(([x,y])=>`<rect x="${(x-cx+.04).toFixed(2)}" y="${(y-cy+.04).toFixed(2)}" width=".92" height=".92" rx=".16" fill="${color}"/>`).join('')}</g></svg>`;
 }
+/* 3D: arms at right angles, like the figures in Shepard and Metzler (1971) */
+const mMul=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j])),mAp=(A,v)=>A.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]);
+const mAx=(ax,deg)=>{const t=deg*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return ax===0?[[1,0,0],[0,c,-s],[0,s,c]]:ax===1?[[c,0,s],[0,1,0],[-s,0,c]]:[[c,-s,0],[s,c,0],[0,0,1]]};
+const canon3=cs=>{const m=[0,1,2].map(i=>Math.min(...cs.map(c=>c[i])));return cs.map(c=>c.map((v,i)=>v-m[i]).join(',')).sort().join(' ')};
+let _R24=null;
+function rots24(){if(_R24)return _R24;const seen=new Map();const go=[[[1,0,0],[0,1,0],[0,0,1]]];while(go.length){const M=go.pop(),k=JSON.stringify(M.map(r=>r.map(v=>Math.round(v)+0)));if(seen.has(k))continue;const R=JSON.parse(k);seen.set(k,R);[0,1,2].forEach(a=>go.push(mMul(mAx(a,90),R)))}return _R24=[...seen.values()]}
+const mir3=c=>[-c[0],c[1],c[2]];
+function polycube(){
+  for(let g=0;g<200;g++){
+    const ax=shuffle([0,1,2]),sg=()=>Math.random()<.5?1:-1;const arms=[[ax[0],sg(),2+rand(2)],[ax[1],sg(),1+rand(2)],[ax[2],sg(),1+rand(2)]];
+    if(Math.random()<.5)arms.push([ax[0],sg(),1]);
+    let p=[0,0,0];const cs=[p.slice()];arms.forEach(([a,s,n])=>{for(let i=0;i<n;i++){p=p.slice();p[a]+=s;cs.push(p)}});
+    if(new Set(cs.map(String)).size<cs.length)continue;
+    const all=new Set(rots24().map(R=>canon3(cs.map(c=>mAp(R,c).map(Math.round)))));
+    if(!all.has(canon3(cs.map(mir3))))return cs;
+  }
+  return [[0,0,0],[1,0,0],[2,0,0],[2,1,0],[2,1,1]];
+}
+function cubeSVG(cs,M){
+  const m=[0,1,2].map(i=>mean(cs.map(c=>c[i])));const pt=(v)=>mAp(M,[v[0]-m[0],v[1]-m[1],v[2]-m[2]]);
+  const F=[];for(let a=0;a<3;a++)for(const s of [-1,1]){const n=[0,0,0];n[a]=s;const q=mAp(M,n);if(q[2]>.02)F.push({a,s,sh:Math.max(.32,.5+.34*-q[1]+.22*q[2]+.12*q[0])})}
+  let ext=0;const cube=cs.map(c=>({c,z:pt(c)[2]})).sort((a,b)=>a.z-b.z);
+  const polys=cube.map(({c})=>F.map(f=>{const [u,w]=[0,1,2].filter(i=>i!==f.a);const v=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([p,q])=>{const x=c.slice();x[f.a]+=f.s*.5;x[u]+=p*.5;x[w]+=q*.5;const r=pt(x);ext=Math.max(ext,Math.abs(r[0]),Math.abs(r[1]));return r[0].toFixed(2)+','+r[1].toFixed(2)});
+    const k=clamp(f.sh,.3,1);return `<polygon points="${v.join(' ')}" fill="rgb(${Math.round(255*k)},${Math.round(209*k)},${Math.round(102*k)})"/>`}).join('')).join('');
+  const e=(Math.max(ext,2.4)+.25).toFixed(2);
+  return `<svg viewBox="${-e} ${-e} ${2*e} ${2*e}" class="rot-svg" aria-hidden="true"><g stroke="#1a1408" stroke-width=".07" stroke-linejoin="round">${polys}</g></svg>`;
+}
+/* a view where no arm points straight at you and no block sits right behind another */
+function goodView(M,cs){if(![0,1,2].every(a=>{const n=[0,0,0];n[a]=1;return Math.abs(mAp(M,n)[2])<.86}))return false;
+  const p=cs.map(c=>mAp(M,c));return p.every((a,i)=>p.every((b,j)=>j<=i||Math.hypot(a[0]-b[0],a[1]-b[1])>.5))}
+function views3(any,ca,cb){
+  for(let g=0;g<300;g++){
+    const A=mMul(mAx(0,-(18+rand(16))),mAx(1,rand(360)));const t=(40+rand(100))*(Math.random()<.5?1:-1);
+    const B=any?mMul(mAx(rand(2)?2:0,(30+rand(80))*(rand(2)?1:-1)),mMul(A,mAx(1,t))):mMul(A,mAx(1,t));
+    if(goodView(A,ca)&&goodView(B,cb))return [A,B];
+  }
+  const A=mMul(mAx(0,-28),mAx(1,35));return [A,mMul(A,mAx(1,80))];
+}
+const rotLimit=L=>L.d*(L.cells>=8?2:1);
 async function gameRotate(ctx){
   const {stage,controls,run}=ctx;const L=S.levels.rotate;
   stage.innerHTML='<div class="rot"><div class="rot-p" id="rA"></div><div class="rot-vs">?</div><div class="rot-p" id="rB"></div></div>';
   const A=$('#rA',stage),B=$('#rB',stage),vs=$('.rot-vs',stage);
   controls.innerHTML='<div class="q" id="rq"></div><div class="row2"><button class="big rotb" data-k="S">Same<small>just turned</small></button><button class="big rotb" data-k="M">Mirror<small>flipped over</small></button></div>';
   const rq=$('#rq');const t0=run.now(),DUR=80000;const log=[];let streak=0;
-  while(run.now()-t0<DUR){
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
     A.innerHTML='';B.innerHTML='';vs.textContent='';await run.wait(300+rand(200));
-    const cs=polyo(L.cells),mir=Math.random()<.5;
-    const step=L.cells<=4?90:L.cells===5?45:30;const turns=360/step;
-    const a1=rand(turns)*step,a2=a1+(1+rand(turns-1))*step;
-    A.innerHTML=polySVG(cs,a1,'var(--rotate)');B.innerHTML=polySVG(mir?cs.map(mirPt):cs,a2,'var(--rotate)');vs.textContent='?';
-    const r=await waitTap(controls,L.d,run,{ArrowLeft:'S',ArrowRight:'M',s:'S',m:'M'});
+    const mir=Math.random()<.5;
+    if(L.cells>=8){const cs=polycube(),cb=mir?cs.map(mir3):cs,[Va,Vb]=views3(L.cells>=9,cs,cb);A.innerHTML=cubeSVG(cs,Va);B.innerHTML=cubeSVG(cb,Vb)}
+    else{
+      const nc=L.cells===4?4+rand(2):L.cells,cs=polyo(nc);
+      const step=L.cells<=4?90:L.cells===5?45:30;const turns=360/step;
+      const a1=rand(turns)*step,a2=a1+(1+rand(turns-1))*step;
+      A.innerHTML=polySVG(cs,a1,'var(--rotate)');B.innerHTML=polySVG(mir?cs.map(mirPt):cs,a2,'var(--rotate)');
+    }
+    vs.textContent='?';
+    const r=await waitTap(controls,rotLimit(L),run,{ArrowLeft:'S',ArrowRight:'M',s:'S',m:'M'});
     const ok=r.k===(mir?'M':'S');log.push({ok,rt:r.k?r.rt:null,mir});
     vs.textContent=mir?'⇋':'=';
-    if(ok){goodFx(true);rq.textContent='';if(++streak>=2){streak=0;L.d=Math.max(1100,L.d*.9);if(L.d<1800&&L.cells<7){L.cells++;L.d=3400;ctx.toast(`${L.cells} blocks: more angles, more to turn`)}}}
-    else{badFx();streak=0;L.d=Math.min(5000,L.d*1.15);rq.textContent=r.k===null?'Too slow':mir?'It was a mirror image':'Same shape, just turned';rq.className='q noc'}
-    ctx.setLevel();await run.wait(ok?260:1100);rq.textContent='';
+    if(ok){goodFx(true);rq.textContent='';if(++streak>=2){streak=0;L.d=Math.max(1100,L.d*.9);if(L.d<1800&&L.cells<9){L.cells++;L.d=3400;ctx.toast(L.cells===8?'Now in 3D: turn the solid in your mind':L.cells===9?'3D, turned every way':`${L.cells} blocks: more angles, more to turn`)}}}
+    else{badFx();streak=0;L.d=Math.min(5000,L.d*1.15);if(L.d>=5000&&L.cells>=8){L.cells--;L.d=2600}rq.textContent=r.k===null?'Too slow':mir?'It was a mirror image':'Same shape, just turned';rq.className='q noc'}
+    ctx.setLevel();await run.wait(ok?260:1300);rq.textContent='';
   }
   const good=log.filter(x=>x.ok);
   return {acc:good.length/Math.max(1,log.length),rt:r0(mean(good.map(x=>x.rt))),
     score:(L.cells-4)*100+100*Math.log(5000/L.d)/Math.log(5000/1100),extra:{cells:L.cells,d:Math.round(L.d),trials:log.length},
-    insight:`${good.length} of ${log.length} correct at ${L.cells} blocks. Tip: pick one corner of the left shape and find the same corner on the right, then check which side the rest sits on.`};
+    insight:`${good.length} of ${log.length} correct ${L.cells>=8?'with solid 3D shapes':`at ${L.cells} blocks`}. (Guessing alone gets about half.) Tip: pick one corner of the left shape and find the same corner on the right, then check which side the rest sits on.`};
 }
 
-/* Glow Trail — visuospatial span (Corsi-style) */
+/* Glow Trail — visuospatial span (Corsi-style), with a twist every third trail */
 async function gameTrail(ctx){
   const {stage,controls,run}=ctx;const L=S.levels.trail;
   stage.innerHTML=`<div class="nbwrap"><div class="nbn" id="tn"></div><div class="grid4">${'<div class="tile"></div>'.repeat(16)}</div></div>`;
   const tiles=[...stage.querySelectorAll('.tile')],tn=$('#tn',stage),grid=$('.grid4',stage);
-  const t0=run.now(),DUR=85000;const log=[];let fails=0,best=0;
+  const t0=run.now(),DUR=90000;const log=[];let fails=0,best=0,round=0,tw=rand(2);
   const lit=async(i,ms)=>{tiles[i].classList.add('on');await run.wait(ms);tiles[i].classList.remove('on')};
-  while(run.now()-t0<DUR){
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
-    const n=L.span;tn.textContent=`Watch ${n} tiles`;controls.innerHTML='<div class="q mu">Watch the trail</div><div style="height:76px"></div>';
-    await run.wait(700);
+    const twist=!ctx.practice&&++round%3===0&&L.span>=4?(tw++%2?'back':'turn'):null;
+    const n=twist?L.span-1:L.span;tn.innerHTML=twist==='back'?`<b class="twist">Backward round</b> · ${n} tiles`:twist==='turn'?`<b class="twist">The board will turn</b> · ${n} tiles`:`Watch ${n} tiles`;
+    controls.innerHTML=`<div class="q mu">${twist==='back'?'Watch, then repeat it from last to first':twist==='turn'?'Watch, then find the same tiles after the turn':'Watch the trail'}</div><div style="height:76px"></div>`;
+    await run.wait(twist?1700:700);
     const seq=[];for(let i=0;i<n;i++){let t;do{t=rand(16)}while(seq.includes(t)&&seq.length<16);seq.push(t)}
     for(const t of seq){await lit(t,560);await run.wait(220)}
-    tn.textContent='Your turn';controls.innerHTML=`<div class="q">Tap the tiles in the same order</div><div class="trail-dots">${seq.map(()=>'<i></i>').join('')}</div>`;
+    if(twist==='turn'){grid.classList.add('turned');await run.wait(900)}
+    const want=twist==='back'?[...seq].reverse():seq;
+    tn.textContent='Your turn';controls.innerHTML=`<div class="q">${twist==='back'?'Tap them in reverse: last one first':twist==='turn'?'Same tiles, same order, on the turned board':'Tap the tiles in the same order'}</div><div class="trail-dots">${seq.map(()=>'<i></i>').join('')}</div>`;
     tiles.forEach((t,i)=>{t.dataset.k=i;t.classList.add('tap')});
     let ok=true;const dots=[...controls.querySelectorAll('.trail-dots i')];
     for(let j=0;j<n;j++){
       const r=await waitTap(grid,12000,run);
       if(r.k===null){ok=false;break}
-      const i=+r.k;tiles[i].classList.add(i===seq[j]?'hit':'miss');setTimeout(()=>tiles[i].classList.remove('hit','miss'),280);
-      if(i!==seq[j]){ok=false;break}
+      const i=+r.k;tiles[i].classList.add(i===want[j]?'hit':'miss');setTimeout(()=>tiles[i].classList.remove('hit','miss'),280);
+      if(i!==want[j]){ok=false;break}
       dots[j].classList.add('on');beep(520+j*70,.05,'sine',.03);
     }
     tiles.forEach(t=>{t.classList.remove('tap');delete t.dataset.k});
-    log.push({n,ok});
-    if(ok){goodFx();best=Math.max(best,n);fails=0;if(L.span<10){L.span++;}controls.innerHTML='<div class="q okc">Perfect trail</div><div style="height:76px"></div>'}
-    else{badFx();seq.forEach((t,k)=>setTimeout(()=>{tiles[t].classList.add('show');tiles[t].textContent=k+1},k*90));
-      controls.innerHTML='<div class="q noc">Here\'s how it went</div><div style="height:76px"></div>';
-      if(++fails>=2&&L.span>2){L.span--;fails=0}}
-    ctx.setLevel();await run.wait(ok?800:1700);
+    log.push({n,ok,twist});
+    if(ok){goodFx();if(!twist){best=Math.max(best,n);fails=0;if(L.span<10)L.span++}controls.innerHTML=`<div class="q okc">${twist?'You handled the twist':'Perfect trail'}</div><div style="height:76px"></div>`}
+    else{badFx();grid.classList.remove('turned');want.forEach((t,k)=>setTimeout(()=>{tiles[t].classList.add('show');tiles[t].textContent=k+1},(twist==='turn'?500:0)+k*90));
+      controls.innerHTML=`<div class="q noc">${twist==='back'?'The backward order was':'Here\'s how it went'}</div><div style="height:76px"></div>`;
+      if(!twist&&++fails>=2&&L.span>2){L.span--;fails=0}}
+    ctx.setLevel();await run.wait(ok?800:twist?2300:1700);
+    grid.classList.remove('turned');if(ok&&twist==='turn')await run.wait(500);
     tiles.forEach(t=>{t.classList.remove('show');t.textContent=''});
   }
-  return {acc:log.filter(x=>x.ok).length/Math.max(1,log.length),score:best||Math.max(2,L.span-1),extra:{best,trials:log.length,span:L.span},
-    insight:best?`Longest trail you repeated: <b>${best} tiles</b>. Most adults land around 5 or 6. Tip: trace the trail as a shape, like a zigzag or a letter, rather than single tiles.`:'Tip: trace the trail as a shape, like a zigzag or a letter, rather than remembering single tiles.'};
+  const tws=log.filter(x=>x.twist);
+  return {acc:log.filter(x=>x.ok).length/Math.max(1,log.length),score:best||Math.max(2,L.span-1),extra:{best,trials:log.length,span:L.span,twists:tws.length,twistsOk:tws.filter(x=>x.ok).length},
+    insight:(best?`Longest trail you repeated: <b>${best} tiles</b>. Most adults land around 5 or 6.`:'')+(tws.length?` Twist rounds: ${tws.filter(x=>x.ok).length} of ${tws.length}. Those don't change your level.`:'')+' Tip: trace the trail as a shape, like a zigzag or a letter, rather than single tiles.'};
 }
 
 
@@ -945,7 +1169,7 @@ async function gameTrack(ctx){
       beep(620,.03,'sine',.02);vib(6);draw('pick',sel);const q=$('#tq');if(q)q.textContent=`Tap the ${k} you tracked · ${sel.length}/${k}`;
       if(sel.length>=k)fin()};
     cv.addEventListener('pointerdown',ph);run.on(ab)});
-  while(run.now()-t0<DUR){
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
     const k=L.k,n=k*2+2;dots=place(n);const tg=new Set(shuffle([...Array(n).keys()]).slice(0,k));
     controls.innerHTML=`<div class="q" style="color:var(--gc)">Remember the ${k} glowing dots</div><div style="height:76px"></div>`;
@@ -969,51 +1193,61 @@ async function gameTrack(ctx){
     insight:`You kept hold of <b>${hit} of ${tot}</b> target dots across ${log.length} rounds. Tip: soften your gaze on the middle of the box and watch the targets as one stretching shape, not dot by dot.`};
 }
 
-/* Rule Hunter — set shifting, in the style of the Wisconsin card sort */
+/* Rule Hunter — set shifting, in the style of the Wisconsin card sort. New cards every game; levels 7 and 8 add a fourth feature, the fill */
 const HC=['#FF6B6B','#4DA3FF','#3DDC84','#FFD43B'];
-function huntShape(s,x,y,R,c){
-  if(s===0)return `<circle cx="${x}" cy="${y}" r="${R}" fill="${c}"/>`;
-  if(s===1)return `<polygon points="${x},${y-R} ${x+R*.95},${y+R*.75} ${x-R*.95},${y+R*.75}" fill="${c}"/>`;
-  if(s===2){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?R*.45:R*1.05;p+=`${(x+q*Math.cos(a)).toFixed(1)},${(y+q*Math.sin(a)).toFixed(1)} `}return `<polygon points="${p}" fill="${c}"/>`}
-  const w=R*.42;return `<path d="M${x-w} ${y-R}h${2*w}v${R-w}h${R-w}v${2*w}h${-(R-w)}v${R-w}h${-2*w}v${-(R-w)}h${-(R-w)}v${-2*w}h${R-w}z" fill="${c}"/>`;
+function huntShape(s,x,y,R,c,fi){
+  const st=fi===1||fi===2?`fill="none" stroke="${c}" stroke-width="3.4" stroke-linejoin="round"`:fi===3?`fill="url(#hs${c.slice(1)})" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"`:`fill="${c}"`;
+  const poly=(n,r1,r2,a0=-Math.PI/2)=>{let p='';for(let i=0;i<n;i++){const a=a0+i*2*Math.PI/n,q=i%2?r2:r1;p+=`${(x+q*Math.cos(a)).toFixed(1)},${(y+q*Math.sin(a)).toFixed(1)} `}return `<polygon points="${p}" ${st}/>`};
+  const w=R*.42;
+  const o=[()=>`<circle cx="${x}" cy="${y}" r="${R}" ${st}/>`,()=>`<polygon points="${x},${y-R} ${x+R*.95},${y+R*.75} ${x-R*.95},${y+R*.75}" ${st}/>`,()=>poly(10,R*1.08,R*.48),
+    ()=>`<path d="M${x-w} ${y-R}h${2*w}v${R-w}h${R-w}v${2*w}h${-(R-w)}v${R-w}h${-2*w}v${-(R-w)}h${-(R-w)}v${-2*w}h${R-w}z" ${st}/>`,
+    ()=>`<rect x="${x-R*.84}" y="${y-R*.84}" width="${R*1.68}" height="${R*1.68}" rx="2" ${st}/>`,()=>`<polygon points="${x},${y-R*1.1} ${x+R*.78},${y} ${x},${y+R*1.1} ${x-R*.78},${y}" ${st}/>`,
+    ()=>`<path d="M${x} ${y+R*.95}C${x-R*1.7} ${y-R*.1} ${x-R*.85} ${y-R*1.25} ${x} ${y-R*.35}C${x+R*.85} ${y-R*1.25} ${x+R*1.7} ${y-R*.1} ${x} ${y+R*.95}Z" ${st}/>`,
+    ()=>`<path d="M${x+R*.35} ${y-R}A${R} ${R} 0 1 0 ${x+R*.95} ${y+R*.45}A${R*.8} ${R*.8} 0 0 1 ${x+R*.35} ${y-R}Z" ${st}/>`][s]();
+  return o+(fi===2?`<circle cx="${s===7?x-R*.45:x}" cy="${y+(s===7?R*.25:s===1?R*.2:0)}" r="${R*.28}" fill="${c}"/>`:'');
 }
-function huntCard(c,s,n){
+function huntCard(c,s,n,fi=0){
   const P={1:[[50,50]],2:[[50,28],[50,72]],3:[[50,20],[50,50],[50,80]],4:[[29,29],[71,29],[29,71],[71,71]]}[n];
-  const R=n===1?20:n===2?15:n===3?11.5:14;
-  return `<svg viewBox="0 0 100 100" aria-hidden="true">${P.map(([x,y])=>huntShape(s,x,y,R,HC[c])).join('')}</svg>`;
+  const R=n===1?20:n===2?15:n===3?11.5:14,k=HC[c];
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${fi===3?`<defs><pattern id="hs${k.slice(1)}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.6" height="6" fill="${k}"/></pattern></defs>`:''}${P.map(([x,y])=>huntShape(s,x,y,R,k,fi)).join('')}</svg>`;
 }
-const HUNT_LV=[null,{need:6,d:0},{need:5,d:0},{need:4,d:0},{need:4,d:4000},{need:3,d:3200},{need:3,d:2500}];
+const HUNT_LV=[null,{need:6,d:0},{need:5,d:0},{need:4,d:0},{need:4,d:4000},{need:3,d:3200},{need:3,d:2500},{need:4,d:4200,f:1},{need:3,d:3200,f:1}];
+const HUNT_N=['color','shape','number','fill'];
 async function gameHunt(ctx){
   const {stage,controls,run}=ctx;const L=S.levels.hunt;
-  stage.innerHTML=`<div class="hunt"><div class="h-refs">${[0,1,2,3].map(i=>`<button class="h-ref" data-k="${i}">${huntCard(i,i,i+1)}</button>`).join('')}</div>
-    <div class="h-arrow">↑ match it to one of these</div><div class="h-cur"></div><div class="h-dots"></div></div>`;
-  const cur=$('.h-cur',stage),refs=[...stage.querySelectorAll('.h-ref')],hd=$('.h-dots',stage);
-  controls.innerHTML='<div class="q" id="hq"></div><div style="height:76px"></div>';const hq=$('#hq');
+  stage.innerHTML=`<div class="hunt"><div class="h-refs"></div><div class="h-arrow">↑ match it to one of these</div><div class="h-cur"></div><div class="h-dots"></div></div>`;
+  /* a new set of four top cards each game */
+  const rc=shuffle([0,1,2,3]),rs=shuffle([0,1,2,3,4,5,6,7]).slice(0,4),rn=shuffle([1,2,3,4]),rf=shuffle([0,1,2,3]);
+  const box=$('.h-refs',stage),cur=$('.h-cur',stage),hd=$('.h-dots',stage);let refs=[],four=null;
+  const drawRefs=()=>{four=!!HUNT_LV[L.lv].f;box.innerHTML=[0,1,2,3].map(i=>`<button class="h-ref" data-k="${i}">${huntCard(rc[i],rs[i],rn[i],four?rf[i]:0)}</button>`).join('');refs=[...box.querySelectorAll('.h-ref')]};drawRefs();
+  controls.innerHTML='<div class="q" id="hq"></div>';const hq=$('#hq');
   const t0=run.now(),DUR=100000;const log=[];
   let rule=rand(3),prev=null,streak=0,cats=0,pts=0,catErr=0,afterSwitch=false,toFind=0;const finds=[];let persev=0;
   const dots=()=>{hd.innerHTML=`${'<i class="on"></i>'.repeat(cats)}<span>${cats} rule${cats===1?'':'s'} cracked</span>`};dots();
-  while(run.now()-t0<DUR){
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
-    const p=shuffle([0,1,2,3]).slice(0,3);const card={c:p[0],s:p[1],n:p[2]+1};
-    const want=rule===0?card.c:rule===1?card.s:card.n-1;
-    cur.innerHTML=huntCard(card.c,card.s,card.n);cur.classList.remove('pop');void cur.offsetWidth;cur.classList.add('pop');
+    if(four!==!!HUNT_LV[L.lv].f){drawRefs();if(rule===3&&!four){rule=rand(3);prev=null;streak=0;afterSwitch=false}}
+    /* p[k] = which top card this one matches on feature k; no two features ever point to the same card */
+    const p=shuffle([0,1,2,3]);const want=p[rule];
+    cur.innerHTML=huntCard(rc[p[0]],rs[p[1]],rn[p[2]],four?rf[p[3]]:0);cur.classList.remove('pop');void cur.offsetWidth;cur.classList.add('pop');
     const lv=HUNT_LV[L.lv];
     const rr=await waitTap(stage,lv.d||0,run,{'1':'0','2':'1','3':'2','4':'3'});
     const pickI=rr.k===null?-1:+rr.k;const ok=pickI===want;
-    const pv=prev!==null&&afterSwitch&&toFind>0&&pickI>=0&&pickI===(prev===0?card.c:prev===1?card.s:card.n-1);
+    const pv=prev!==null&&afterSwitch&&toFind>0&&pickI>=0&&pickI===p[prev];
     if(pv)persev++;
     log.push({ok,rt:rr.k!==null?rr.rt:null,pv});if(afterSwitch)toFind++;
     if(pickI>=0)refs[pickI].classList.add(ok?'ok':'no');
-    if(ok){beep(760,.05,'sine',.03);vib(6);hq.textContent='Right';hq.className='q okc';streak++;if(afterSwitch){afterSwitch=false;finds.push(toFind)}}
-    else{badFx();hq.textContent=rr.k===null?'Too slow':'Wrong';hq.className='q noc';streak=0;catErr++}
+    if(ok){beep(760,.05,'sine',.03);vib(6);hq.textContent=ctx.practice?`Right: ${HUNT_N[rule]} is the rule here`:'Right';hq.className='q okc';streak++;if(afterSwitch){afterSwitch=false;finds.push(toFind)}}
+    else{badFx();hq.textContent=rr.k===null?'Too slow':ctx.practice&&pickI>=0&&p.indexOf(pickI)<3?`Wrong: that matched by ${HUNT_N[p.indexOf(pickI)]}`:'Wrong';hq.className='q noc';streak=0;catErr++}
+    let extra=0;
     if(streak>=lv.need){
       cats++;pts+=L.lv;dots();
-      if(catErr<=2&&L.lv<6){L.lv++;ctx.toast(`Level ${L.lv}: ${HUNT_LV[L.lv].need} in a row${HUNT_LV[L.lv].d?`, ${HUNT_LV[L.lv].d/1000}s each`:''}`)}
+      if(catErr<=2&&L.lv<8){L.lv++;const h=HUNT_LV[L.lv];ctx.toast(L.lv===7?'Level 7: the fill can be the rule too':`Level ${L.lv}: ${h.need} in a row${h.d?`, ${h.d/1000}s each`:''}`);if(L.lv===7)extra=1500}
       else if(catErr>=6&&L.lv>1){L.lv--}
       ctx.setLevel();
-      prev=rule;rule=(rule+1+rand(2))%3;streak=0;catErr=0;afterSwitch=true;toFind=0;
+      const nR=HUNT_LV[L.lv].f?4:3;prev=rule;rule=rule>=nR?rand(nR):(rule+1+rand(nR-1))%nR;streak=0;catErr=0;afterSwitch=true;toFind=0;
     }
-    await run.wait(ok?420:700);refs.forEach(b=>b.classList.remove('ok','no'));hq.textContent='';hq.className='q';
+    await run.wait((ok?420:700)*(ctx.practice?2.4:1)+extra);refs.forEach(b=>b.classList.remove('ok','no'));hq.textContent='';hq.className='q';
   }
   if(cats===0&&L.lv>1&&log.length>=12&&log.filter(x=>x.ok).length/log.length<.6)L.lv--;
   const avgFind=finds.length?+(mean(finds)).toFixed(1):null;
@@ -1022,7 +1256,7 @@ async function gameHunt(ctx){
     insight:`You cracked <b>${cats} rule${cats===1?'':'s'}</b>.${avgFind!=null?` After a silent switch you needed about <b>${avgFind} cards</b> to find the new rule.`:''}${persev?` ${persev} time${persev===1?'':'s'} you stuck with the old rule after it stopped working; that's the habit this game trains you out of.`:''} Tip: after a "Wrong" that breaks a run, test a different feature on the very next card.`};
 }
 
-/* Missing Piece — matrix reasoning */
+/* Missing Piece — matrix reasoning, three kinds of grid: features, moving pieces, and lines that combine */
 const MX_COL=['#7CF2C6','#FF8FA3','#FFD166'];
 function mxShape(s,x,y,R,c,f){
   const st=f?`fill="none" stroke="${c}" stroke-width="3.2"`:`fill="${c}"`;
@@ -1031,14 +1265,20 @@ function mxShape(s,x,y,R,c,f){
   if(s===2)return `<polygon points="${x},${y-R} ${x+R*.98},${y+R*.78} ${x-R*.98},${y+R*.78}" ${st} stroke-linejoin="round"/>`;
   return `<polygon points="${x},${y-R*1.1} ${x+R*.85},${y} ${x},${y+R*1.1} ${x-R*.85},${y}" ${st}/>`;
 }
+const MX_RING=[[24,24],[50,24],[76,24],[76,50],[76,76],[50,76],[24,76],[24,50]];
+const MX_SEG=['M22 22H78','M22 50H78','M22 78H78','M22 22V78','M50 22V78','M78 22V78','M22 22L78 78','M78 22L22 78'];
 function mxCell(a){
+  if(a.k==='mv'){const [x,y]=MX_RING[a.p],q=a.q==null?null:MX_RING[a.q];
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">${MX_RING.map(([u,v])=>`<circle cx="${u}" cy="${v}" r="2.6" fill="#4A5568"/>`).join('')}${q?`<circle cx="${q[0]}" cy="${q[1]}" r="14" fill="none" stroke="#FFD166" stroke-width="4"/>`:''}<circle cx="${x}" cy="${y}" r="8.5" fill="#7CF2C6"/></svg>`}
+  if(a.k==='ln')return `<svg viewBox="0 0 100 100" aria-hidden="true">${MX_SEG.map((d,i)=>a.m>>i&1?`<path d="${d}" stroke="#7CF2C6" stroke-width="6" stroke-linecap="round" fill="none"/>`:'').join('')}</svg>`;
   const P={1:[[50,50]],2:[[29,50],[71,50]],3:[[50,27],[27,71],[73,71]]}[a.n];
   const R=(a.n===1?[15,21,28]:[10,14,18])[a.sz];
   return `<svg viewBox="0 0 100 100" aria-hidden="true">${P.map(([x,y])=>mxShape(a.sh,x,y,R,MX_COL[a.co],a.fi)).join('')}</svg>`;
 }
+const mxSame=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const MX_ATTR={sh:4,n:3,co:3,fi:2,sz:3};
-function genMatrix(tier){
-  const nv=Math.min(4,tier);const can=shuffle(['sh','n','co','sz','fi']);
+function mxFeatures(tier){
+  const nv=tier>=7?5:Math.min(4,tier);const can=shuffle(['sh','n','co','sz','fi']);
   const varying=can.filter(k=>k!=='fi'||tier>=4).slice(0,nv);
   const rules={};
   for(const k of Object.keys(MX_ATTR)){
@@ -1057,62 +1297,113 @@ function genMatrix(tier){
   const alt=(k,v)=>{const lo=k==='n'?1:0,hi=lo+MX_ATTR[k]-1;let w;do{w=lo+rand(hi-lo+1)}while(w===v);return w};
   const pool=shuffle(Object.keys(MX_ATTR));const x=varying[rand(varying.length)];const y=pool.find(k=>k!==x);
   const xv=alt(x,A[x]),yv=alt(y,A[y]);
-  const D1=Object.assign({},A,{[x]:xv}),D2=Object.assign({},A,{[y]:yv}),D3=Object.assign({},A,{[x]:xv,[y]:yv});
-  return {M,A,opts:shuffle([A,D1,D2,D3]),varying};
+  const ft={sh:'shape',n:'number',co:'color',sz:'size',fi:'filled or empty'};
+  return {M,A,opts:shuffle([A,Object.assign({},A,{[x]:xv}),Object.assign({},A,{[y]:yv}),Object.assign({},A,{[x]:xv,[y]:yv})]),why:'What changed here: '+varying.map(k=>ft[k]).join(', ')+'.'};
+}
+/* a dot (and later a ring) that steps around the edge of the square by the same amount in every row */
+function mxMover(tier){
+  const two=tier>=4,s=tier===1?1+rand(2):[1,2,3,-1,-2,-3][rand(6)];let t;do{t=[1,2,3,-1,-2,-3][rand(6)]}while(t===s);
+  const st=shuffle([0,1,2,3,4,5,6,7]).slice(0,3),qt=shuffle([0,1,2,3,4,5,6,7]).slice(0,3),w=v=>((v%8)+8)%8;
+  const mk=(p,q)=>two?{k:'mv',p:w(p),q:w(q)}:{k:'mv',p:w(p)};
+  const M=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)M.push(mk(st[r]+c*s,qt[r]+c*t));
+  const p=st[2]+2*s,q=qt[2]+2*t;
+  const d1=[1,-1,s][rand(3)],d2=[1,-1][rand(2)];
+  const opts=two?[mk(p,q),mk(p+d1,q),mk(p,q+d2),mk(p+d1,q+d2)]:[mk(p,0),mk(p+1,0),mk(p-1,0),mk(p+(Math.abs(s)>1?-s:4),0)];
+  const say=(n,v)=>`${n} moves ${Math.abs(v)} step${Math.abs(v)>1?'s':''} ${v>0?'clockwise':'counterclockwise'}`;
+  return {M,A:M[8],opts:shuffle(opts),why:'In each row, '+say('the dot',s)+(two?', and '+say('the ring',t):'')+'.'};
+}
+/* the first two squares of each row combine into the third */
+const MX_OPS=[[(a,b)=>a|b,'put the first two together'],[(a,b)=>a^b,'put the first two together, but lines they share disappear'],[(a,b)=>a&b,'keep only the lines that both have'],[(a,b)=>a&~b,'take the second away from the first']];
+function mxLines(tier){
+  const op=tier<=3?0:tier===4?[0,3][rand(2)]:tier===5?1+rand(2):1+rand(3);const [f,why]=MX_OPS[op];
+  const bits=n=>shuffle([0,1,2,3,4,5,6,7]).slice(0,n).reduce((a,i)=>a|1<<i,0);
+  for(let g=0;g<3000;g++){
+    const rows=[0,1,2].map(()=>{const a=bits(2+rand(tier>=6?3:2)),b=bits(1+rand(tier>=5?3:2)+(tier>=5?1:0));return [a,b,f(a,b)]});
+    if(rows.some(r=>!r[2]||r[0]===r[1]||(tier<=3&&(r[0]&r[1]))))continue;
+    /* only one of the four ways of combining may fit the two complete rows, and it must give a different answer from the others */
+    if(tier>3){const fits=MX_OPS.filter(([h])=>h(rows[0][0],rows[0][1])===rows[0][2]&&h(rows[1][0],rows[1][1])===rows[1][2]);if(fits.length!==1)continue}
+    if(new Set(rows.map(r=>r.join())).size<3)continue;
+    const [a,b,A]=rows[2];const cand=shuffle([...MX_OPS.map(([h])=>h(a,b)),a,b]).concat(shuffle([0,1,2,3,4,5,6,7]).map(i=>A^(1<<i)));
+    const o=[A];for(const c of cand){if(c&&!o.includes(c))o.push(c);if(o.length===4)break}if(o.length<4)continue;
+    const mk=m=>({k:'ln',m});return {M:rows.flat().map(mk),A:mk(A),opts:shuffle(o.map(mk)),why:`In each row: ${why}.`};
+  }
+  return mxFeatures(tier);
+}
+let _mxLast='';
+function genMatrix(tier){
+  const kinds=(tier>=3?['ft','ft','mv','ln']:['ft','ft','mv']).filter(k=>k!==_mxLast||k==='ft');
+  const k=kinds[rand(kinds.length)];_mxLast=k;return k==='mv'?mxMover(tier):k==='ln'?mxLines(tier):mxFeatures(tier);
 }
 async function gameMatrix(ctx){
   const {stage,controls,run}=ctx;const L=S.levels.matrix;
   const t0=run.now(),DUR=120000;let pts=0,n=0,ok=0,ws=0;const rts=[];
-  const same=(a,b)=>Object.keys(MX_ATTR).every(k=>a[k]===b[k]);
-  while(run.now()-t0<DUR){
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
     const G=genMatrix(L.tier);
     const side=Math.max(180,Math.min(stage.clientWidth-8,stage.clientHeight-8,330));
     stage.innerHTML=`<div class="mx" style="width:${side}px;height:${side}px">${G.M.map((a,i)=>i===8?'<div class="mx-c mx-q">?</div>':`<div class="mx-c">${mxCell(a)}</div>`).join('')}</div>`;
     controls.innerHTML=`<div class="q mu">Which piece completes the grid?</div><div class="mx-opts">${G.opts.map((a,i)=>`<button class="big mx-o" data-k="${i}">${mxCell(a)}</button>`).join('')}</div>`;
-    const r=await waitTap(controls,45000,run,{'1':'0','2':'1','3':'2','4':'3'});n++;
-    const good=r.k!==null&&same(G.opts[+r.k],G.A);
-    const btns=[...controls.querySelectorAll('.mx-o')];btns.forEach((b,i)=>{if(same(G.opts[i],G.A))b.classList.add('ok');else if(r.k!==null&&+r.k===i)b.classList.add('no')});
+    const r=await waitTap(controls,50000,run,{'1':'0','2':'1','3':'2','4':'3'});n++;
+    const good=r.k!==null&&mxSame(G.opts[+r.k],G.A);
+    const btns=[...controls.querySelectorAll('.mx-o')];btns.forEach((b,i)=>{if(mxSame(G.opts[i],G.A))b.classList.add('ok');else if(r.k!==null&&+r.k===i)b.classList.add('no')});
     const q=$('.mx-q',stage);q.classList.add(good?'ok':'no');q.innerHTML=mxCell(G.A);
-    if(good){ok++;pts+=L.tier;rts.push(r.rt);goodFx();ws=0;if(++L.streak>=2){L.streak=0;if(L.tier<5){L.tier++;ctx.toast(`Tier ${L.tier}: ${Math.min(4,L.tier)} features change`)}}}
+    if(good){ok++;pts+=L.tier;rts.push(r.rt);goodFx();ws=0;if(++L.streak>=2){L.streak=0;if(L.tier<7){L.tier++;ctx.toast(L.tier===3?'Tier 3: some grids now combine lines':`Tier ${L.tier} unlocked`)}}}
     else{badFx();L.streak=0;if(++ws>=2&&L.tier>1){L.tier--;ws=0;ctx.toast(`Back to tier ${L.tier}`)}}
-    const ft={sh:'shape',n:'number',co:'color',sz:'size',fi:'filled or empty'};controls.querySelector('.q').textContent=good?'Correct':(r.k===null?'Time\'s up':'Not quite')+'. What changed here: '+G.varying.map(k=>ft[k]).join(', ')+'.';controls.querySelector('.q').className='q '+(good?'okc':'noc');
-    ctx.setLevel();await run.wait(good?900:3000);
+    const cq=controls.querySelector('.q');cq.textContent=(good?(ctx.practice?'Correct. ':'Correct'):(r.k===null?'Time\'s up. ':'Not quite. '))+(good&&!ctx.practice?'':G.why);cq.className='q '+(good?'okc':'noc');
+    ctx.setLevel();await run.wait(good&&!ctx.practice?900:3600);
   }
   return {acc:ok/Math.max(1,n),score:pts,kv:[String(pts),'points'],extra:{items:n,correct:ok,tier:L.tier,rt:r0(mean(rts))},
-    insight:`${ok} of ${n} grids solved, worth <b>${pts} points</b> (harder tiers score more). Tip: take one feature at a time (number, shape, color, size, fill) and ask what it does along each row.`};
+    insight:`${ok} of ${n} grids solved, worth <b>${pts} points</b> (harder tiers score more). Tip: work out the rule from the top row, check it on the second row, and only then look at the answers.`};
 }
 
-/* Odd One Out — visual search (T among L) */
+/* Odd One Out — visual search: one item in the grid is different, and what differs keeps changing */
 function tlGlyph(isT,rot){
   const p=isT?'M18 22h64M50 22v60':'M28 18v62h52';
   return `<svg viewBox="0 0 100 100" style="transform:rotate(${rot}deg)" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
+const gl=(d,rot=0,flip=false,extra='')=>`<svg viewBox="0 0 100 100" style="transform:rotate(${rot}deg)${flip?' scaleX(-1)':''}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>${extra}</svg>`;
+const face0=sad=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="36" cy="42" r="6" fill="currentColor"/><circle cx="64" cy="42" r="6" fill="currentColor"/><path d="${sad?'M32 70Q50 52 68 70':'M32 60Q50 80 68 60'}" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>`;
+/* each theme: name of the odd item, first level it can appear at, and a maker (level, grid side) that returns draw(isOdd) */
+const nm=(f,name)=>{f.nm=name;return f};
+const ODD=[
+  ['a T among Ls',1,(lv)=>{const R=lv%2===0?[0,90,180,270]:[0,180];return o=>tlGlyph(o,R[rand(R.length)])}],
+  ['a sad face among smiles',1,()=>o=>face0(o)],
+  ['a smile among sad faces',1,()=>o=>face0(!o)],
+  ['a different shade',1,lv=>{const h=rand(360),d=Math.max(5,17-lv)*(rand(2)?1:-1),base=52;return o=>`<i class="sh" style="background:hsl(${h} 55% ${base+(o?d:0)}%)"></i>`}],
+  ['a gap that points another way',1,()=>{const a=rand(4)*90,b=a+[90,180,270][rand(3)];return o=>gl('M72 28A32 32 0 1 0 72 72',o?b:a)}],
+  ['an L among Ts',2,(lv)=>{const R=lv%2===0?[0,90,180,270]:[0,180];return o=>tlGlyph(!o,R[rand(R.length)])}],
+  ['a 2 among 5s',2,()=>{const f=rand(2);return nm(o=>gl('M28 20H72V50H28V80H72',0,!!(o?f:1-f)),f?'a 5 among 2s':'a 2 among 5s')}],
+  ['a Q among Os',3,()=>{const f=rand(2);return nm(o=>{const q=f?o:!o;return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="48" r="30" fill="none" stroke="currentColor" stroke-width="11"/>${q?'<path d="M60 60L80 82" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>':''}</svg>`},f?'a Q among Os':'an O among Qs')}],
+  ['the only one with that color and shape',3,()=>{const c=shuffle(['#FFB454','#60A5FA','#F472B6']).slice(0,2);return o=>{const k=o?[0,0]:rand(2)?[0,1]:[1,0];return `<svg viewBox="0 0 100 100" aria-hidden="true">${k[0]?`<rect x="20" y="20" width="60" height="60" rx="6" fill="${c[k[1]]}"/>`:`<circle cx="50" cy="50" r="33" fill="${c[k[1]]}"/>`}</svg>`}}],
+  ['a clock with a different time',4,()=>{const a=rand(8)*45,b=a+(rand(2)?45:-45);return o=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="7"/><path d="M50 50V22" transform="rotate(${o?b:a} 50 50)" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="50" r="6" fill="currentColor"/></svg>`}],
+  ['an F facing the other way',5,lv=>{const R=lv>=8?[0,90,180,270]:[0],f=rand(2);return o=>gl('M32 84V18H74M32 50H64',R[rand(R.length)],!!(o?f:1-f))}],
+];
+let _oddLast=-1;
 async function gameSearch(ctx){
   const {stage,controls,run}=ctx;const L=S.levels.search;
-  const t0=run.now(),DUR=85000;const log=[];let up=0,best=0;
-  controls.innerHTML='<div class="q" id="oq"></div><div class="note" style="text-align:center;min-height:54px">Find the <b style="color:var(--gc)">T</b> hiding among the Ls and tap it.</div>';const oq=$('#oq');
-  while(run.now()-t0<DUR){
+  const t0=run.now(),DUR=85000;const log=[];let up=0,best=0,first=true;
+  controls.innerHTML='<div class="q" id="oq"></div><div class="note" style="text-align:center;min-height:54px">One of them is <b style="color:var(--gc)">different</b>. Find it and tap it.</div>';const oq=$('#oq');
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
-    const side=3+Math.floor((L.lv-1)/2),all=L.lv%2===0,N=side*side,ti=rand(N);
-    const rots=all?[0,90,180,270]:[0,180];
+    const side=3+Math.floor((L.lv-1)/2),N=side*side,ti=rand(N);
+    const can=ODD.map((_,i)=>i).filter(i=>ODD[i][1]<=L.lv&&i!==_oddLast);const th=first?0:can[rand(can.length)];first=false;_oddLast=th;
+    const draw=ODD[th][2](L.lv),flat=th===3,what=draw.nm||ODD[th][0];
     const W=Math.max(200,Math.min(stage.clientWidth-8,stage.clientHeight-8,360));
-    stage.innerHTML=`<div class="srch" style="width:${W}px;height:${W}px;grid-template-columns:repeat(${side},1fr)">${[...Array(N)].map((_,i)=>{const j=()=>(Math.random()*16-8).toFixed(0);
-      return `<button class="s-it" data-k="${i}" style="padding:${Math.round(W/side*.16)}px"><span style="transform:translate(${j()}%,${j()}%)">${tlGlyph(i===ti,rots[rand(rots.length)])}</span></button>`}).join('')}</div>`;
+    stage.innerHTML=`<div class="srch" style="width:${W}px;height:${W}px;grid-template-columns:repeat(${side},1fr)">${[...Array(N)].map((_,i)=>{const j=()=>flat?0:(Math.random()*16-8).toFixed(0);
+      return `<button class="s-it" data-k="${i}" style="padding:${flat?0:Math.round(W/side*.16)}px"><span style="transform:translate(${j()}%,${j()}%)">${draw(i===ti)}</span></button>`}).join('')}</div>`;
     const grid=stage.firstElementChild;
-    const r=await waitTap(grid,9000,run);
+    const r=await waitTap(grid,10000,run);
     const ok=r.k!==null&&+r.k===ti;
     grid.children[ti].classList.add('hit');if(r.k!==null&&!ok)grid.children[+r.k].classList.add('miss');
-    log.push({ok,rt:ok?r.rt:null,N,lv:L.lv});
+    log.push({ok,rt:ok?r.rt:null,N,lv:L.lv,what});
     if(ok){beep(760,.05,'sine',.03);vib(6);best=Math.max(best,L.lv);oq.textContent=`${(r.rt/1000).toFixed(2)} s`;oq.className='q okc';
-      if(++up>=2){up=0;if(L.lv<10){L.lv++;if(L.lv%2===1)ctx.toast(`Bigger grid: ${3+Math.floor((L.lv-1)/2)}×${3+Math.floor((L.lv-1)/2)}`);else ctx.toast('Now the letters turn every way')}}}
-    else{badFx();up=0;oq.textContent=r.k===null?'Time\'s up. It was here.':'That one was an L';oq.className='q noc';if(L.lv>1)L.lv--}
-    ctx.setLevel();await run.wait(ok?450:1500);oq.textContent='';oq.className='q';
+      if(++up>=2){up=0;if(L.lv<12){L.lv++;if(L.lv%2===1){const z=3+Math.floor((L.lv-1)/2);ctx.toast(`Bigger grid: ${z}×${z}`)}}}}
+    else{badFx();up=0;oq.textContent=(r.k===null?'Time\'s up. ':'')+`It was ${what}`;oq.className='q noc';if(L.lv>1)L.lv--}
+    ctx.setLevel();await run.wait(ok?450:1700);oq.textContent='';oq.className='q';
   }
-  const okr=log.filter(x=>x.ok);let slope=null;
-  if(new Set(okr.map(x=>x.N)).size>=2&&okr.length>=4){const xs=okr.map(x=>x.N),ys=okr.map(x=>x.rt),mx=mean(xs),my=mean(ys);let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2});if(sxx)slope=Math.round(sxy/sxx)}
-  return {acc:okr.length/Math.max(1,log.length),rt:r0(mean(okr.map(x=>x.rt))),score:best||1,extra:{best,lv:L.lv,found:okr.length,trials:log.length,slope},
-    insight:`Found ${okr.length} of ${log.length}.${slope!=null&&slope>0?` Your search cost about <b>${slope} ms per extra letter</b> on the grid; that number drops as scanning gets more efficient.`:''} Tip: sweep row by row like reading, rather than jumping around.`};
+  const okr=log.filter(x=>x.ok);const slow=okr.slice().sort((a,b)=>b.rt-a.rt)[0];
+  return {acc:okr.length/Math.max(1,log.length),rt:r0(mean(okr.map(x=>x.rt))),score:best||1,extra:{best,lv:L.lv,found:okr.length,trials:log.length},
+    insight:`Found ${okr.length} of ${log.length}.${slow&&okr.length>=3?` The hardest to spot was <b>${slow.what}</b>, at ${(slow.rt/1000).toFixed(1)} s.`:''} Tip: some differences jump out if you relax your eyes on the middle of the grid. If nothing does after a second, sweep row by row.`};
 }
 
 Object.assign(GAMES,{
@@ -1120,14 +1411,14 @@ Object.assign(GAMES,{
     how:['Some dots glow for 2 seconds. Remember which ones.','Then all the dots look the same and start moving.','When they stop, tap the ones that glowed.','Get them all and the dots speed up. Faster still, and you track one more.'],
     label:()=>{const L=S.levels.track;return `${L.k} dots · speed ${Math.round(L.sp*100)}`},run:gameTrack},
   hunt:{id:'hunt',name:'Rule Hunter',icon:'⚑',color:'var(--hunt)',trains:'Rule finding · mental flexibility',
-    how:['Four cards sit at the top. A new card appears in the middle.','Tap the top card it goes with. It could match by color, shape or number, and nobody tells you which.','You only hear Right or Wrong. Use that to work out the rule.','After a run of right answers the rule changes without warning. Notice, and hunt for the new one.'],
-    label:()=>{const l=HUNT_LV[S.levels.hunt.lv];return `Level ${S.levels.hunt.lv} of 6${l.d?` · ${(l.d/1000).toFixed(1)} s`:''}`},run:gameHunt},
+    how:['Four cards sit at the top. A new card appears in the middle.','Tap the top card it goes with. It could match by color, shape or number, and nobody tells you which.','You only hear Right or Wrong. Use that to work out the rule.','After a run of right answers the rule changes without warning. Notice, and hunt for the new one.','From level 7 the fill (solid, hollow, dotted, striped) can be the rule too.'],
+    label:()=>{const l=HUNT_LV[S.levels.hunt.lv];return `Level ${S.levels.hunt.lv} of 8${l.d?` · ${(l.d/1000).toFixed(1)} s`:''}`},run:gameHunt},
   matrix:{id:'matrix',name:'Missing Piece',icon:'▣',color:'var(--matrix)',trains:'Abstract reasoning · patterns',
-    how:['A 3×3 grid of pictures has one piece missing.','Each feature (number, shape, color, size, fill) follows its own rule along the rows.','Pick the piece that fits every rule.','Two right in a row unlocks a harder tier with more features changing.'],
-    label:()=>`Tier ${S.levels.matrix.tier} of 5`,run:gameMatrix},
+    how:['A 3×3 grid of pictures has one piece missing.','Every row follows the same rule. Features can change (number, shape, color, size, fill), a dot can step around, or lines can combine.','Pick the piece that fits.','Two right in a row unlocks a harder tier.'],
+    label:()=>`Tier ${S.levels.matrix.tier} of 7`,run:gameMatrix},
   search:{id:'search',name:'Odd One Out',icon:'⌕',color:'var(--search)',trains:'Visual search · scanning',
-    how:['A grid fills with Ls. One of them is a T.','Find the T and tap it, as fast as you can.','Two quick finds in a row and the grid grows or the letters start turning.','A miss makes it a little easier. You have 9 seconds per grid.'],
-    label:()=>{const l=S.levels.search.lv,s=3+Math.floor((l-1)/2);return `${s}×${s} grid${l%2===0?' · turned':''}`},run:gameSearch},
+    how:['A grid fills with items. One of them is different.','The difference keeps changing: a letter, a face, a shade, a clock, a mirrored shape.','Find it and tap it, as fast as you can. You have 10 seconds per grid.','Two finds in a row make it harder. A miss makes it a little easier.'],
+    label:()=>{const l=S.levels.search.lv,s=3+Math.floor((l-1)/2);return `Level ${l} · ${s}×${s} grid`},run:gameSearch},
 });
 
 
@@ -1139,8 +1430,8 @@ async function gameStop(ctx){
   stage.innerHTML='<div class="st-wrap"><div class="st-c" id="stc"></div></div>';
   controls.innerHTML='<div class="q" id="sq"></div><div class="grid2"><button class="big" data-k="L">←<small>left</small></button><button class="big" data-k="R">→<small>right</small></button></div>';
   const c=$('#stc'),sq=$('#sq');const t0=run.now(),DUR=85000;const go=[],st=[];let ssd=L.ssd;
-  const order=shuffle([...Array(200)].map((_,i)=>i%4===0));let ti=0;
-  while(run.now()-t0<DUR){
+  const order=ctx.practice?[false,false,true,false,true,false]:shuffle([...Array(200)].map((_,i)=>i%4===0));let ti=0;
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
     c.className='st-c';c.textContent='+';await run.wait(450+rand(400));
     const dir=Math.random()<.5?'L':'R',isStop=order[ti++%order.length];
@@ -1185,7 +1476,7 @@ function towProblem(mv){const all=towStates();for(let g=0;g<400;g++){const a=all
 function towSVG(s,small,lift){
   const W=300,H=small?150:200,base=H-14,pegX=[55,150,245],r=small?17:24;
   const pegH=c=>c*r*2+(small?8:12);
-  let o=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect x="10" y="${base}" width="280" height="8" rx="4" fill="#3A4256"/>`;
+  let o=`<svg viewBox="0 ${small?0:-28} ${W} ${H+(small?0:28)}" aria-hidden="true"><rect x="10" y="${base}" width="280" height="8" rx="4" fill="#3A4256"/>`;
   pegX.forEach((x,i)=>{o+=`<rect x="${x-4}" y="${base-pegH(TOW_CAP[i])}" width="8" height="${pegH(TOW_CAP[i])}" rx="4" fill="#4A5368"/>`;
     s[i].forEach((b,j)=>{const up=lift&&lift[0]===i&&j===s[i].length-1;const y=up?base-pegH(TOW_CAP[i])-r-6:base-r-j*r*2;
       o+=`<circle cx="${x}" cy="${y}" r="${r-2}" fill="${TOW_COL[b]}"${up?' stroke="#fff" stroke-width="3"':''}/>`})});
@@ -1193,10 +1484,10 @@ function towSVG(s,small,lift){
 async function gameTower(ctx){
   const {stage,controls,run}=ctx;const L=S.levels.tower;
   const t0=run.now(),DUR=150000;let pts=0,n=0,perfect=0,solved=0,ws=0;const plans=[];
-  while(run.now()-t0<DUR){
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
     const P=towProblem(L.mv);let cur=P.start.map(p=>p.slice()),sel=null,moves=0,first=null,again=0;const pt0=run.now();
-    stage.innerHTML=`<div class="tw"><div class="tw-g"><span>Make it look like this</span>${towSVG(P.goal,true)}</div><div class="tw-b" id="twb"></div></div>`;
+    stage.innerHTML=`<div class="tw" style="max-width:${Math.min(400,Math.max(170,Math.floor((stage.clientHeight-30)/1.08)))}px"><div class="tw-g"><span>Make it look like this</span>${towSVG(P.goal,true)}</div><div class="tw-b" id="twb"></div></div>`;
     controls.innerHTML=`<div class="q" id="tq">Solve in ${L.mv} move${L.mv>1?'s':''} · plan first</div><div class="tw-btns"><button class="big" data-k="0">Peg 1</button><button class="big" data-k="1">Peg 2</button><button class="big" data-k="2">Peg 3</button></div><div class="tw-row"><span id="tmv">Moves 0 / ${L.mv}</span><button class="link" data-k="reset">Start over</button></div>`;
     const tq=$('#tq'),tmv=$('#tmv'),twb=$('#twb');
     const draw=()=>{twb.innerHTML=towSVG(cur,false,sel!==null?[sel]:null)+'<div class="tw-hits"><button data-k="0" aria-label="Peg 1"></button><button data-k="1" aria-label="Peg 2"></button><button data-k="2" aria-label="Peg 3"></button></div>'};draw();
@@ -1245,10 +1536,10 @@ const wfSort=w=>w.split('').sort().join('');
 const WF_SET=new Set(Object.values(WF_L).flat());
 async function gameAnagram(ctx){
   const {stage,controls,run}=ctx;const L=S.levels.anagram;
-  const t0=run.now(),DUR=120000;let n=0,ok=0,pts=0,up=0,down=0;const times=[];const seen=new Set();
-  while(run.now()-t0<DUR){
+  const t0=run.now(),DUR=120000;let n=0,ok=0,pts=0,up=0,down=0;const times=[];
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
-    const pool=WF_L[L.len].filter(w=>!seen.has(w));const word=(pool.length?pool:WF_L[L.len])[rand((pool.length?pool:WF_L[L.len]).length)];seen.add(word);
+    const word=freshPick('wf'+L.len,WF_L[L.len],1)[0];
     let letters;do{letters=shuffle(word.split(''))}while(letters.join('')===word);
     const used=[];const pt0=run.now();let hinted=false;
     stage.innerHTML=`<div class="wf"><div class="wf-ans" id="wfa">${letters.map(()=>'<i></i>').join('')}</div><div class="wf-tiles n${letters.length}" style="${letters.length>6?'max-width:min(70vw,250px)':''}">${letters.map((c,i)=>`<button class="wf-t" data-k="${i}">${c}</button>`).join('')}</div></div>`;
@@ -1286,7 +1577,7 @@ async function gameDots(ctx){
   const YC='#FACC15',BC='#60A5FA';
   controls.innerHTML=`<div class="q" id="dq">Which color has more dots?</div><div class="grid2"><button class="big" data-k="Y" style="color:${YC}">●<small>yellow</small></button><button class="big" data-k="B" style="color:${BC}">●<small>blue</small></button></div>`;
   const dq=$('#dq');
-  while(run.now()-t0<DUR){
+  while(ctx.more(t0,DUR)){
     ctx.setProgress((run.now()-t0)/DUR);
     const W=Math.max(220,Math.min(stage.clientWidth-8,stage.clientHeight-8,360));
     const small=L.r<1.12?18+rand(7):L.r<1.25?12+rand(7):8+rand(9),big=Math.max(small+1,Math.round(small*L.r)),real=big/small;const yMore=Math.random()<.5;
@@ -1381,20 +1672,81 @@ async function benchStroop(ctx){
   return {con,inc,effect:con!=null&&inc!=null?inc-con:null,acc:log.filter(x=>x.ok).length/N};
 }
 
+/* ---------- guided practice: a few slow, unscored tries at the easiest level ---------- */
+const PRACTICE={
+  split:[3,'Look at the middle circle. After the flash, tap the shape you saw there, then the place where the ★ was.'],
+  nback:[0,''],
+  flanker:[5,'Only the MIDDLE arrow counts. If it is red, don\'t tap.'],
+  switch:[5,'Read the word above the card. Teal asks odd or even. Amber asks low or high.'],
+  series:[2,'Work out what happens from one number to the next, then pick the missing one. No rush.'],
+  pairs:[1,'Remember which word goes with which. Try to picture the two things together.'],
+  rotate:[4,'Turn the left shape in your mind. If it can land on the right one, tap Same. If it would need flipping, tap Mirror.'],
+  trail:[2,'Watch the tiles light up, then tap them in the same order.'],
+  track:[1,'Remember the glowing dots, follow them while they move, then tap them.'],
+  hunt:[8,'Guess first: match the card by color. If it says Wrong, try shape, then number.'],
+  matrix:[2,'Look along the top row: what changes? The same thing happens in every row.'],
+  search:[3,'One item is different from all the others. Tap it.'],
+  stop:[6,'Tap the side the arrow points to, fast. If it turns red, stop yourself.'],
+  tower:[1,'Tap a peg to lift its top ball, then tap the peg where it should go. Copy the small picture.'],
+  anagram:[1,'Tap the letters in order to spell a word.'],
+  dots:[3,'Don\'t count. Just feel which color has more.'],
+};
+async function practiceNback(ctx){
+  const {stage,controls,run}=ctx;
+  stage.innerHTML=`<div class="nbwrap"><div class="nbn">Practice · 1-back</div><div class="grid3">${'<div class="cell"></div>'.repeat(9)}</div></div>`;
+  const cells=[...stage.querySelectorAll('.cell')];
+  controls.innerHTML='<div class="q" id="pq"></div><div class="row2"><button class="big" data-k="pos">Position<small>same square</small></button><button class="big" data-k="let">Letter<small>same letter</small></button></div>';
+  const pq=$('#pq'),b={pos:$('[data-k=pos]',controls),let:$('[data-k=let]',controls)};
+  const P=[4,4,2,6,6,1,8,8],Q='CHHTTKKR'.split('');
+  for(let i=0;i<P.length;i++){
+    const want=i?[P[i]===P[i-1]&&'pos',Q[i]===Q[i-1]&&'let'].filter(Boolean):[];const guided=i<5;
+    const c=cells[P[i]];c.textContent=Q[i];c.classList.add('on');ctx.setProgress((i+1)/P.length);
+    if(i===0){ctx.coach('Remember this one: which square it is in, and its letter.');pq.textContent='';await run.wait(3000);c.classList.remove('on');c.textContent='';await run.wait(500);continue}
+    const what=want.length===2?'Both are the same as last time: tap both.':want[0]==='pos'?'Same square as last time, but a new letter: tap Position.':want[0]==='let'?'New square, but the same letter as last time: tap Letter.':'New square and new letter: tap nothing and wait.';
+    ctx.coach(guided?what:'Your turn. Compare it with the one just before.');
+    if(guided)want.forEach(k=>b[k].classList.add('miss'));
+    const got=new Set();const need=guided?want.length:9;const until=run.now()+(guided&&want.length?30000:3600);
+    while(run.now()<until&&!(guided&&want.length&&got.size>=need)){
+      const r=await waitTap(controls,Math.max(60,(until-run.now())/(run.slow||1)),run,{a:'pos',l:'let'});if(r.k===null)break;if(got.has(r.k))continue;
+      const ok=want.includes(r.k);if(ok){got.add(r.k);goodFx(true)}else badFx();
+      b[r.k].classList.remove('miss');b[r.k].classList.add(ok?'ok':'no');if(!ok)setTimeout(()=>b[r.k].classList.remove('no'),500);
+    }
+    const all=want.every(k=>got.has(k));
+    pq.textContent=want.length?(all?'Yes':`Missed: the ${want.filter(k=>!got.has(k)).map(k=>k==='pos'?'square':'letter').join(' and ')} matched`):'Right, nothing matched';pq.className='q '+(all?'okc':'noc');
+    await run.wait(1100);Object.values(b).forEach(x=>x.classList.remove('ok','no','miss'));c.classList.remove('on');c.textContent='';pq.textContent='';await run.wait(450);
+  }
+}
+/* returns true when the practice was finished. Levels, scores and history are left exactly as they were */
+async function runPractice(g){
+  const run=new Run();run.slow=2.2;const keep=S.levels[g.id];
+  const [n,text]=PRACTICE[g.id];const ctx=gameScreen(g,0,1,run,{left:n,n});
+  try{
+    S.levels[g.id]=DEF_LEVELS()[g.id];if(g.id==='pairs')S.levels.pairs.k=3;ctx.setLevel();ctx.coach(text);
+    await run.wait(700);
+    if(g.id==='nback')await practiceNback(ctx);else await g.run(ctx);
+    return true;
+  }catch(e){if(!(e&&e.message==='abort'))console.error(e);return false}
+  finally{S.levels[g.id]=keep;run.abort()}
+}
+
 /* ---------- screens: game shell ---------- */
-function gameScreen(g,idx,total,run){
+function gameScreen(g,idx,total,run,practice=null){
   hideTabs();CUR_RUN=run;
   app.innerHTML=`<div class="game" style="--gc:${g.color}">
-    <div class="gtop"><button class="x" id="quit" aria-label="End">✕</button><div class="gt"><div class="gname">${g.name}</div><div class="glv" id="glv">${g.label?g.label():g.trains}</div></div><div class="gidx">${total>1?`${idx+1}/${total}`:''}</div></div>
+    <div class="gtop"><button class="x" id="quit" aria-label="End">✕</button><div class="gt"><div class="gname">${g.name}</div><div class="glv" id="glv">${g.label?g.label():g.trains}</div></div><div class="gidx">${practice?'Practice':total>1?`${idx+1}/${total}`:''}</div></div>
     <div class="gbar"><div id="gprog"></div></div>
+    ${practice?'<div class="coach" id="coach" role="status"></div>':''}
     <div class="stage" id="stage"></div><div class="toast" id="toast"></div>
     <div class="controls" id="controls"></div></div>`;
   let tt;
-  $('#quit').onclick=()=>{if(document.querySelector('.overlay'))return;run.pause();overlay('Paused','End this session? Finished games are saved. This game won\'t count.','Keep going','End',()=>run.abort(),true,()=>run.resume())};
-  return {run,stage:$('#stage'),controls:$('#controls'),
-    setProgress:f=>{const e=$('#gprog');if(e)e.style.width=clamp(f,0,1)*100+'%'},
+  $('#quit').onclick=()=>{if(practice)return run.abort();if(document.querySelector('.overlay'))return;run.pause();overlay('Paused','End this session? Finished games are saved. This game won\'t count.','Keep going','End',()=>run.abort(),true,()=>run.resume())};
+  return {run,practice,stage:$('#stage'),controls:$('#controls'),
+    /* keep playing? By time in a real game, by number of tries in practice */
+    more:(t0,dur)=>practice?practice.left-->0:run.now()-t0<dur,
+    coach:m=>{const e=$('#coach');if(e)e.textContent=m},
+    setProgress:f=>{if(practice&&practice.n)f=(practice.n-practice.left-1)/practice.n;const e=$('#gprog');if(e)e.style.width=clamp(f,0,1)*100+'%'},
     setLevel:()=>{const e=$('#glv');if(e&&g.label)e.textContent=g.label()},
-    toast:m=>{const e=$('#toast');if(!e)return;e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1900)}};
+    toast:m=>{const e=$('#toast');if(!e||practice)return;e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1900)}};
 }
 function overlay(title,body,no,yes,onYes,danger=true,onNo=null){
   const o=document.createElement('div');o.className='overlay';
@@ -1406,29 +1758,38 @@ async function countdown(ctx){
   for(const n of [3,2,1]){ctx.stage.innerHTML=`<div class="count">${n}</div>`;beep(520,.05,'sine',.03);await ctx.run.wait(650)}
   ctx.stage.innerHTML='';
 }
-function intro(g,i,total,lvl=true){
-  hideTabs();
+function intro(g,i,total,lvl=true,ready=false){
+  hideTabs();document.querySelectorAll('.confetti').forEach(x=>x.remove());
+  const past=[];if(lvl)S.sessions.forEach(s=>s.games.forEach(r=>{if(r.g===g.id)past.push(r)}));const last=past[past.length-1],n=past.length;
+  /* new to this game, or the last try went badly: offer the guided practice first */
+  const first=lvl&&!ready&&PRACTICE[g.id]&&(!n||(last.acc!=null&&last.acc<.45));
+  const how=`<ol>${g.how.map(x=>`<li>${x}</li>`).join('')}</ol>`;
   return new Promise(res=>{
     app.innerHTML=`<div class="intro" style="--gc:${g.color}">
       <div class="i-top"><span>${total>1?`Game ${i+1} of ${total}`:''}</span><button class="link" id="iq">${total>1?'End session':'Cancel'}</button></div>
-      <div class="i-badge">${g.icon}</div><h2>${g.name}</h2><div class="i-tr">${g.trains}</div>
-      <ol>${g.how.map(x=>`<li>${x}</li>`).join('')}</ol>
-      ${lvl&&g.label?`<div class="i-lv">Your level: <b>${g.label()}</b></div>`:'<div class="i-lv"></div>'}
-      <button class="primary" id="ig">Start</button></div>`;
+      <div class="i-badge">${g.icon}</div><h2>${ready?'You\'re ready':g.name}</h2><div class="i-tr">${ready?g.name+' · now it counts':g.trains}</div>
+      ${n>=2||ready?`<p class="i-one">${g.how[n>=2&&!ready?1:0]}</p>`:''}
+      ${n?`<div class="i-stats"><div><b>${g.label()}</b><span>your level</span></div><div><b>${last.acc!=null?pct(last.acc):'—'}</b><span>last accuracy</span></div><div><b>${n}</b><span>time${n===1?'':'s'} played</span></div></div>`:''}
+      ${n>=2||ready?`<details class="i-how"><summary>How to play</summary>${how}</details>`:how}
+      ${!n&&lvl&&g.label?`<div class="i-lv">You start at: <b>${g.label()}</b></div>`:'<div class="i-lv"></div>'}
+      ${first?`<button class="primary" id="ip">Show me how first</button><button class="ghost" id="ig">Skip and start</button>`
+        :`<button class="primary" id="ig">Start</button>${lvl&&PRACTICE[g.id]?`<button class="link" id="ip" style="width:100%;margin-top:6px">${ready?'Practice again':'Short practice first'}</button>`:''}`}</div>`;
     window.scrollTo(0,0);
-    $('#ig').onclick=()=>{beep(1,.001);res(true)};$('#iq').onclick=()=>res(false);
+    $('#ig').onclick=()=>{beep(1,.001);res(true)};$('#iq').onclick=()=>res(false);if($('#ip'))$('#ip').onclick=()=>{beep(1,.001);res('practice')};
   });
 }
+function trend(g){const v=[];S.sessions.forEach(s=>s.games.forEach(r=>{if(r.g===g.id&&Number.isFinite(r.score))v.push(r.score)}));
+  return v.length<3?'':`<div class="trend"><span>Your last ${Math.min(12,v.length)} scores</span>${spark(v.slice(-12),g.color,150,34)}</div>`}
 function resultCard(g,res,lv0,nextName){
   return new Promise(r=>{
     const lv1=g.label();const d=levelPct(g.id,true)-res._p0;const cls=lv1===lv0||Math.abs(d)<1e-9?'same':d>0?'up':'down';
     app.innerHTML=`<div class="intro" style="--gc:${g.color}">
       <div class="i-top"><span>${g.name}</span><span></span></div>
-      <div class="res-big"><span class="mu" style="font-size:16px">${lv0}</span><span class="ar ${cls}">${cls==='same'?'→':cls==='up'?'↗':'↘'}</span><span class="${cls}">${lv1}</span></div>
-      <div class="mu" style="font-size:13px">${cls==='same'?'Level held':cls==='up'?'Level up. The game adapts to keep you at about 80% correct.':'Eased off a bit. That\'s the adaptive engine keeping it challenging but doable.'}</div>
+      <div class="res-t">${cls==='up'?'Level up':cls==='same'?'Holding steady':'Eased off a little'}</div><div class="res-big" style="margin-top:6px"><span class="mu" style="font-size:16px">${lv0}</span><span class="ar ${cls}">${cls==='same'?'→':cls==='up'?'↗':'↘'}</span><span class="${cls}">${lv1}</span></div>
+      <div class="mu" style="font-size:13px">${cls==='same'?'Same level as when you started.':cls==='up'?'The game gets harder as you improve, so it stays a real workout.':'It got easier so it stays hard but doable.'}</div>
       ${res._pb!=null&&res.score>res._pb+1e-9?'<div class="pb">🏆 New personal best</div>':res._pb==null?'<div class="mu" style="font-size:13px;margin-top:6px">First score for this game. Beat it next time.</div>':''}
       <div class="kv"><div><b data-count="${Number.isFinite(res.acc)?Math.round(res.acc*100):0}" data-suf="%">${pct(res.acc)}</b><span>accuracy</span></div><div><b>${res.kv?res.kv[0]:g.id==='trail'?(res.extra.best||'—')+' tiles':res.rt?res.rt+' ms':g.id==='split'?res.extra.thr+' ms':g.id==='series'?res.score:g.id==='nback'?S.levels.nback.n+'-back':pct(res.acc)}</b><span>${res.kv?res.kv[1]:g.id==='trail'?'longest trail':res.rt?'avg response':g.id==='split'?'flash threshold':g.id==='series'?'points':g.id==='nback'?'next level':'recall'}</span></div></div>
-      <div class="insight">${res.insight}</div>
+      ${trend(g)}<div class="insight">${res.insight}</div>
       <div style="margin-top:auto"></div>
       <button class="primary" id="nx">${nextName?'Next: '+nextName:'Finish'}</button></div>`;
     $('#nx').onclick=()=>r();countUp(app);
@@ -1472,7 +1833,8 @@ async function runSession0(kind,only,cont){
   let sess=cont||null;const first=cont?cont.games.length:0,dur0=cont?cont.dur:0;const start=Date.now();let n=0;
   for(let i=first;i<list.length;i++){
     const g=GAMES[list[i]];
-    if(!await timed(intro(g,i,list.length),45000))break;
+    let a,ready=false;while((a=await timed(intro(g,i,list.length,true,ready),45000))==='practice')ready=await timed(runPractice(g),60000);
+    if(!a)break;
     const snap=JSON.stringify(S.levels[g.id]);const lv0=g.label();const p0=levelPct(g.id,true);
     const run=new Run();const ctx=gameScreen(g,i,list.length,run);const r0t=run.now();
     try{
@@ -1556,7 +1918,7 @@ function benchDue(){if(!S.benchmarks.length)return 'baseline';const l=S.benchmar
 const fmtShort=k=>parseKey(k).toLocaleDateString(undefined,{month:'short',day:'numeric'});
 function phase(){
   const d=daysBetween(S.blockStart,todayKey());
-  if(d<42)return `<div class="ph-t">Training block · week ${Math.floor(d/7)+1} of 6</div><div class="pbar"><i style="width:${Math.min(100,(d+1)/42*100)}%"></i></div><div class="ph-s">Aim for 5 or more sessions a week. Add a deep session on the weekend for a bigger dose.</div>`;
+  if(d<42)return `<div class="ph-t">Training block · week ${Math.floor(d/7)+1} of 6</div><div class="pbar"><i style="width:${Math.min(100,(d+1)/42*100)}%"></i></div><div class="ph-s">Aim for 5 or more sessions a week; 2 rest days won't break your streak. Add a deep session on the weekend for a bigger dose.</div>`;
   if(d<56)return `<div class="ph-t">Maintenance · week ${Math.floor((d-42)/7)+1} of 2</div><div class="pbar"><i style="width:${(d-41)/14*100}%;background:var(--warn)"></i></div><div class="ph-s">Lighter phase: 3 sessions a week keeps your gains. A new block comes next, like the ACTIVE "boosters".</div>`;
   return `<div class="ph-t">Block complete</div><div class="ph-s" style="margin:6px 0 12px">Take a benchmark, then start a fresh 6-week block.</div><button class="small-btn" id="nb">Start new block</button>`;
 }
@@ -1592,26 +1954,29 @@ function toCSV(){
 /* ---------- brain profile ---------- */
 const DOMAIN={split:'Speed',nback:'Working memory',flanker:'Focus',switch:'Flexibility',series:'Reasoning',pairs:'Word memory',rotate:'Spatial reasoning',trail:'Spatial memory',track:'Tracking',hunt:'Rule finding',matrix:'Abstract reasoning',search:'Visual search',stop:'Impulse control',tower:'Planning',anagram:'Word fluency',dots:'Number sense'};
 function levelPct(id,raw){const L=S.levels[id];const lg=(a,b,x)=>100*Math.log(a/x)/Math.log(a/b);let v;
-  switch(id){case 'split':v=((L.stage-1)*100+lg(500,33,L.ms))/3;break;case 'nback':v=(L.n-1)/4*100;break;case 'flanker':v=lg(1500,300,L.d);break;
-    case 'switch':v=lg(2500,450,L.d);break;case 'series':v=(L.tier-1)/4*100;break;case 'pairs':v=(L.k-3)/9*100;break;
-    case 'rotate':v=((L.cells-4)*100+lg(5000,1100,L.d))/3.6;break;case 'trail':v=(L.span-2)/7*100;break;case 'track':v=((L.k-2)*100+100*Math.log(L.sp/.14)/Math.log(.55/.14))/4;break;case 'hunt':v=(L.lv-1)/5*100;break;case 'matrix':v=(L.tier-1)/4*100;break;case 'search':v=(L.lv-1)/9*100;break;case 'stop':v=L.ssrt?lg(400,160,L.ssrt):0;break;case 'tower':v=(L.mv-2)/6*100;break;case 'anagram':v=(L.len-4)/4*100;break;case 'dots':v=((L.r>1.06?lg(1.6,1.06,L.r)*.8:80)+(900-L.ms)/650*20);break;default:v=0}
+  switch(id){case 'split':v=[0,30,60,82][L.stage-1]+lg(500,33,L.ms)*[.3,.3,.22,.18][L.stage-1];break;case 'nback':v=(L.n-1)/4*100;break;case 'flanker':v=lg(1500,300,L.d);break;
+    case 'switch':v=L.st===1?lg(2500,450,L.d):L.st===2?60+lg(2500,900,L.d)*.18:78+lg(2500,450,L.d)*.22;break;case 'series':v=TIER_PCT[L.tier-1];break;case 'pairs':v=(L.k-3)/9*100;break;
+    case 'rotate':v=[0,20,40,60,76,88][L.cells-4]+lg(5000,1100,L.d)*[.2,.2,.2,.16,.12,.12][L.cells-4];break;case 'trail':v=(L.span-2)/7*100;break;case 'track':v=((L.k-2)*100+100*Math.log(L.sp/.14)/Math.log(.55/.14))/4;break;case 'hunt':v=[0,18,36,54,68,80,90,100][L.lv-1];break;case 'matrix':v=TIER_PCT[L.tier-1];break;case 'search':v=(L.lv-1)/11*100;break;case 'stop':v=L.ssrt?lg(400,160,L.ssrt):0;break;case 'tower':v=(L.mv-2)/6*100;break;case 'anagram':v=(L.len-4)/4*100;break;case 'dots':v=((L.r>1.06?lg(1.6,1.06,L.r)*.8:80)+(900-L.ms)/650*20);break;default:v=0}
   return raw?v:clamp(Math.round(v),0,100)}
 const played=id=>S.sessions.some(s=>s.games.some(r=>r.g===id));
+const GROUPS=[['Speed & focus',['split','flanker','search','track','stop'],'#7CF2C6'],['Memory',['nback','pairs'],'#8AB4FF'],['Flexibility & planning',['switch','hunt','tower'],'#FFB454'],
+  ['Reasoning',['series','matrix'],'#C5A3FF'],['Space',['rotate','trail'],'#FFD166'],['Words & numbers',['anagram','dots'],'#38BDF8']];
+const groupPct=ids=>{const p=ids.filter(played);return p.length?Math.round(mean(p.map(id=>levelPct(id)))):null};
 function radar(){
-  const ids=Object.keys(GAMES),n=ids.length,W=360,H=330,cx=180,cy=165,R=98;
+  const n=GROUPS.length,W=360,H=270,cx=180,cy=136,R=88;
   const pt=(i,f)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+R*f*Math.cos(a),cy+R*f*Math.sin(a)]};
-  const ring=f=>ids.map((_,i)=>pt(i,f).map(v=>v.toFixed(1)).join(',')).join(' ');
-  const vals=ids.map(id=>played(id)?Math.max(.06,levelPct(id)/100):0);
+  const ring=f=>GROUPS.map((_,i)=>pt(i,f).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const gv=GROUPS.map(g=>groupPct(g[1])),vals=gv.map(v=>v==null?0:Math.max(.06,v/100));
   const poly=vals.map((v,i)=>pt(i,v).map(x=>x.toFixed(1)).join(',')).join(' ');
-  const lab=ids.map((id,i)=>{const [x,y0]=pt(i,1.17);const anc=Math.abs(x-cx)<8?'middle':x>cx?'start':'end';const p=played(id);
-    const words=DOMAIN[id].split(' '),lines=words.length>1?words:[DOMAIN[id]];const top=y0-(lines.length-1)*6+(y0<cy-20?-8:y0>cy+20?6:0);
-    return `<text text-anchor="${anc}" class="rd-l${p?'':' off'}">${lines.map((w,k)=>`<tspan x="${x.toFixed(1)}" y="${(top+k*12+3).toFixed(1)}">${w}</tspan>`).join('')}<tspan x="${x.toFixed(1)}" y="${(top+lines.length*12+5).toFixed(1)}" class="rd-v" fill="${GAMES[id].color}">${p?levelPct(id):'·'}</tspan></text>`}).join('');
-  return `<svg class="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Brain profile by skill">
+  const lab=GROUPS.map(([name,,col],i)=>{const [x,y0]=pt(i,1.14);const anc=Math.abs(x-cx)<8?'middle':x>cx?'start':'end';const on=gv[i]!=null;
+    const w=name.split(' & '),lines=w.length>1&&anc!=='middle'?[w[0]+' &',w[1]]:[name];const top=anc==='middle'?(y0<cy?y0-20:y0+8):y0-lines.length*7;
+    return `<text text-anchor="${anc}" class="rd-l${on?'':' off'}">${lines.map((t,k)=>`<tspan x="${x.toFixed(1)}" y="${(top+k*14+4).toFixed(1)}">${t.replace('&','&amp;')}</tspan>`).join('')}<tspan x="${x.toFixed(1)}" y="${(top+lines.length*14+5).toFixed(1)}" class="rd-v" fill="${on?col:'var(--dim)'}">${on?gv[i]:'not played'}</tspan></text>`}).join('');
+  return `<svg class="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Brain profile: ${GROUPS.map((g,i)=>`${g[0].replace('&','and')} ${gv[i]==null?'not played':gv[i]}`).join(', ')}">
     <defs><radialGradient id="rdg"><stop offset="0" stop-color="#7CF2C6" stop-opacity=".55"/><stop offset="1" stop-color="#8AB4FF" stop-opacity=".22"/></radialGradient></defs>
     ${[.25,.5,.75,1].map(f=>`<polygon points="${ring(f)}" class="rd-ring"/>`).join('')}
-    ${ids.map((_,i)=>{const [x,y]=pt(i,1);return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rd-ax"/>`}).join('')}
+    ${GROUPS.map((_,i)=>{const [x,y]=pt(i,1);return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rd-ax"/>`}).join('')}
     <g class="rd-shape" style="transform-origin:${cx}px ${cy}px"><polygon points="${poly}" fill="url(#rdg)" stroke="#7CF2C6" stroke-width="2" stroke-linejoin="round"/>
-    ${vals.map((v,i)=>v?`<circle cx="${pt(i,v)[0].toFixed(1)}" cy="${pt(i,v)[1].toFixed(1)}" r="4.5" fill="${GAMES[ids[i]].color}"/>`:'').join('')}</g>${lab}</svg>`;
+    ${vals.map((v,i)=>v?`<circle cx="${pt(i,v)[0].toFixed(1)}" cy="${pt(i,v)[1].toFixed(1)}" r="5" fill="${GROUPS[i][2]}"/>`:'').join('')}</g>${lab}</svg>`;
 }
 
 /* ---------- achievements (worked out from history, nothing extra is stored) ---------- */
@@ -1638,6 +2003,9 @@ function achievements(){
     ['ser','∑','Pattern master','Number Logic tier 5',S.levels.series.tier>=5||(peak('series',r=>num(r.lv1))||0)>=5],
     ['trl','✧','Long trail','Repeat a 7-tile trail',(peak('trail',r=>r.extra&&r.extra.best)||0)>=7],
     ['rot','⟳','Shape shifter','Turn & Match at 6 blocks',S.levels.rotate.cells>=6],
+    ['r3d','⬚','Third dimension','Turn & Match with 3D shapes',S.levels.rotate.cells>=8],
+    ['nam','☺','Good with names','6 faces in Word Pairs',S.levels.pairs.f>=6],
+    ['sw3','⇆','Three rules at once','Rule Switch stage 3',S.levels.switch.st>=3],
     ['trk','◉','Eagle eye','Track 5 dots in Swarm Watch',S.levels.track.k>=5],
     ['hnt','⚑','Rule breaker','Rule Hunter level 5',S.levels.hunt.lv>=5],
     ['mtx','▣','Missing link','Missing Piece tier 5',S.levels.matrix.tier>=5],
@@ -1677,11 +2045,12 @@ function lastWeekMinutes(){const m=mondayKey(),p=addDays(m,-7);return S.sessions
 
 /* ---------- games tab ---------- */
 function renderGames(){
-  const cards=Object.values(GAMES).map(g=>{const best=bestScore(g.id),p=played(g.id),n=S.sessions.reduce((a,s)=>a+s.games.filter(r=>r.g===g.id).length,0);
-    return `<button class="gcard" data-play="${g.id}" style="--gc:${g.color}"><span class="gc-ic">${g.icon}</span><span class="gc-t"><b>${g.name}</b><small>${DOMAIN[g.id]} · ${g.label()}</small></span><span class="gc-r">${p?`<b>${levelPct(g.id)}</b><small>${n} play${n===1?'':'s'}</small>`:'<em>New</em>'}</span></button>`}).join('');
-  app.innerHTML=`<header class="hd"><div><div class="date">${Object.keys(GAMES).length} games · ${Object.keys(GAMES).length} skills</div><h1>Games</h1></div><div class="sync ${syncState}" id="sync">${syncHTML()}</div></header>
-    <div class="card"><h3>Your brain profile</h3>${radar()}<div class="note">Each axis is your current level in that game, scaled 0 to 100 (100 ≈ the top of the game's range). It shows where you're strong and where there's room, inside these games. It isn't an IQ score.</div></div>
-    <div class="card"><h3>Play one game</h3><div class="note" style="margin:-4px 0 10px">Short on time, or want to work on one skill? A single game counts toward your streak and weekly minutes.</div><div class="gcards">${cards}</div></div>`;
+  const card=g=>{const p=played(g.id),n=S.sessions.reduce((a,s)=>a+s.games.filter(r=>r.g===g.id).length,0);
+    return `<button class="gcard" data-play="${g.id}" style="--gc:${g.color}"><span class="gc-ic">${g.icon}</span><span class="gc-t"><b>${g.name}</b><small>${DOMAIN[g.id]} · ${g.label()}</small></span><span class="gc-r">${p?`<b>${levelPct(g.id)}</b><small>${n} play${n===1?'':'s'}</small>`:'<em>New</em>'}</span></button>`};
+  const cards=GROUPS.map(([name,ids])=>`<div class="gh"><span>${name.replace('&','&amp;')}</span><span>${groupPct(ids)??''}</span></div><div class="gcards">${ids.map(id=>card(GAMES[id])).join('')}</div>`).join('');
+  app.innerHTML=`<header class="hd"><div><div class="date">${Object.keys(GAMES).length} games · ${GROUPS.length} areas</div><h1>Games</h1></div><div class="sync ${syncState}" id="sync">${syncHTML()}</div></header>
+    <div class="card"><h3>Your brain profile</h3>${radar()}<div class="note">The average level of the games you've played in each area, from 0 to 100 (100 is about the top of the games' range). It shows where there's room, inside these games. It isn't an IQ score.</div></div>
+    <div class="card"><h3>Play one game</h3><div class="note" style="margin:-4px 0 10px">A single game counts toward your streak and weekly minutes.</div>${cards}</div>`;
   app.onclick=e=>{const b=e.target.closest('[data-play]');if(b)runSession('single',b.dataset.play)};
 }
 
@@ -1710,7 +2079,7 @@ function weekFocus(){const m=mondayKey();try{const o=JSON.parse(localStorage.get
 function focusCard(){const f=weekFocus();if(!f)return '';const g=GAMES[f],m=mondayKey();
   const n=S.sessions.filter(s=>s.date>=m&&s.games.some(r=>r.g===f)).length,goal=3;
   return `<div class="card focus" style="--gc:${g.color}"><div class="fc-h"><span class="dot"></span><div><div class="mu" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase">This week's focus</div><b>${g.name}</b></div><div class="fc-n">${Math.min(n,goal)}/${goal}</div></div>
-    <div class="mu" style="font-size:13px;margin:6px 0 10px">${DOMAIN[f]||g.trains} is your lowest area right now (level ${levelPct(f)}%). ${ROT.includes(f)?'It shows up in your daily session every other day':'It is already in every daily session'}; a few extra rounds this week help most.</div>
+    <div class="mu" style="font-size:13px;margin:6px 0 10px">${DOMAIN[f]||g.trains} is your lowest area right now (level ${levelPct(f)}%). ${ROT.includes(f)||FOC.includes(f)?'It shows up in your daily session every other day':'It is already in every daily session'}; a few extra rounds this week help most.</div>
     <div class="fc-bar"><i style="width:${Math.round(Math.min(n,goal)/goal*100)}%"></i></div>
     <button class="small-btn" id="fc-go">Play ${g.name} · ~2 min</button></div>`}
 function last7Card(){const td=todayKey(),c=[0,1,2,3,4,5,6].map(i=>addDays(td,-i)),p=[7,8,9,10,11,12,13].map(i=>addDays(td,-i));
@@ -1729,13 +2098,13 @@ function renderHome(){
   const h=new Date().getHours();const greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   app.innerHTML=`
     <header class="hd"><div><div class="date">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div><h1>${greet}</h1></div><div class="sync ${syncState}" id="sync">${syncHTML()}</div></header>
-    <div class="card hero">${weekRing(weekMinutes())}<div class="hero-s"><div><b>${calcStreak()}</b><span>day streak${calcStreak()&&calcStreak()>=longestStreak()?' · your best':''}<br><small class="mu" style="font-size:11px">2 rest days a week are fine</small></span></div><div><b>${S.sessions.length}</b><span>session${S.sessions.length===1?'':'s'}</span></div><div><b>${achievements().filter(a=>a.got).length}<small style="font-size:14px;color:var(--mu)">/${achievements().length}</small></b><span>achievements</span></div></div></div>
-    ${bd==='baseline'?`<div class="card callout"><b>Start with a baseline</b><div class="mu" style="font-size:14px;margin:4px 0 12px">Two quick tasks (about 4 min) that you never train on. Retaking them every 4 weeks shows whether your gains carry beyond the games.</div><button class="small-btn" id="bm">Take baseline</button></div>`:''}
-    <div class="card"><h3>${un?`Today · ${un.games.length} of ${un.plan.length} games done`:'Today · about 8 min'}</h3>
-      <ul class="glist">${list.map((k,i)=>{const g=GAMES[k];return `<li style="--gc:${g.color}"><span class="dot"></span><div><div class="gl-n">${g.name}${un&&i<un.games.length?' <span style="color:var(--ok)">✓</span>':''}${i===3&&!un?` <span class="mu" style="font-size:11px;font-weight:500">· ${k===weekFocus()&&k!==rotating()?'this week\'s focus':'rotates daily'}</span>`:''}</div><div class="gl-t">${g.trains}</div></div><div class="gl-l">${g.label()}</div></li>`}).join('')}</ul>
+    <div class="card hero">${weekRing(weekMinutes())}<div class="hero-s"><div><b>${calcStreak()}</b><span>day streak${calcStreak()&&calcStreak()>=longestStreak()?' · your best':''}</span></div><div><b>${S.sessions.length}</b><span>session${S.sessions.length===1?'':'s'} so far</span></div><div><b>${achievements().filter(a=>a.got).length}</b><span>of ${achievements().length} achievements</span></div></div></div>
+    <div class="card today"><h3>${un?`Today · ${un.games.length} of ${un.plan.length} games done`:'Today · about 8 min'}</h3>
+      <ul class="glist">${list.map((k,i)=>{const g=GAMES[k];return `<li style="--gc:${g.color}"><span class="dot"></span><div><div class="gl-n">${g.name}${un&&i<un.games.length?' <span style="color:var(--ok)">✓</span>':''}${(i===2||i===3)&&!un?` <span class="tag">· ${k===weekFocus()?'this week\'s focus':'changes daily'}</span>`:''}</div><div class="gl-t">${g.trains}</div></div><div class="gl-l">${played(k)?g.label():'New'}</div></li>`}).join('')}</ul>
       <button class="primary" id="go">${un?`Continue · ${un.plan.length-un.games.length} game${un.plan.length-un.games.length===1?'':'s'} left`:done?'Play again':'Start session'}</button>${un?'<button class="link" id="fresh" style="width:100%;margin-top:6px">Start a new session instead</button>':''}${done?'<div class="done">✓ Done for today</div>':''}
     </div>
     <button class="ghost" id="deep">Deep session · 8 games · ~18 min</button>
+    ${bd==='baseline'?`<div class="card callout"><b>Take a baseline when you have 4 minutes</b><div class="mu" style="font-size:14px;margin:4px 0 12px">Two quick tasks that you never train on. Retaking them every 4 weeks shows whether your gains carry beyond the games.</div><button class="small-btn" id="bm">Take baseline</button></div>`:''}
     ${focusCard()}${last7Card()}
     <div class="card">${phase()}</div>
     ${bd==='due'?`<div class="card callout"><b>Benchmark due</b><div class="mu" style="font-size:14px;margin:4px 0 12px">It's been 4 weeks. About 4 minutes. Best done rested, at your usual time of day.</div><button class="small-btn" id="bm">Take benchmark</button></div>`:''}`;
@@ -1780,16 +2149,19 @@ function renderScience(){
   <div class="card sci"><h3>Design choices</h3><ul>
     <li><b>Split Focus</b> is modeled on speed-of-processing training, the one arm of the NIH ACTIVE trial (about 2,800 older adults) linked to roughly 25% lower dementia diagnoses over 20 years. That benefit only showed up with booster sessions. The trial was in adults 65+, so treat it as a signal, not a promise.</li>
     <li><b>Adaptive difficulty</b> in every game keeps you at about 80% correct. Adaptive, tailored training beats fixed difficulty.</li>
-    <li><b>Sixteen skills</b>: speed, working memory, focus, flexibility, reasoning, word memory, spatial reasoning, spatial memory, tracking, rule finding, abstract reasoning, visual search, impulse control, planning, word fluency and number sense. Three core games every day, the fourth slot rotates, and deep sessions pick the games you've played least lately.</li>
+    <li><b>Sixteen skills</b>: speed, working memory, focus, flexibility, reasoning, word memory, spatial reasoning, spatial memory, tracking, rule finding, abstract reasoning, visual search, impulse control, planning, word fluency and number sense. Every day has speed and working memory, one attention game and one from the rest. Deep sessions add the games you've played least lately.</li>
     <li><b>Swarm Watch</b> is multiple-object tracking (Pylyshyn and Storm, 1988), the task behind NeuroTracker. Practice reliably improves tracking itself; one controlled study (Harris and colleagues, 2020) found a small gain on an n-back test but no carry-over to a real-world monitoring task.</li>
     <li><b>Rule Hunter</b> follows the Wisconsin Card Sorting Test, a standard clinical measure of set shifting. It counts how often you stick to a rule after it stops working.</li>
     <li><b>Missing Piece</b> uses the format of Raven's matrices. The answer options are built so that guessing the most common feature never works; only the rules do. Matrix practice makes you better at matrices, not smarter in general.</li>
+    <li><b>Arrow Storm</b> is the flanker task (Eriksen and Eriksen, 1974). The gap between trials where the arrows agree and disagree shows how much distraction costs you.</li>
+    <li><b>Rule Switch</b> measures the switch cost, the extra time a change of rule takes (Rogers and Monsell, 1995).</li>
     <li><b>Hold It</b> is the stop-signal task (Logan and Cowan, 1984; consensus guide by Verbruggen and colleagues, 2019). The red signal comes later each time you stop and earlier each time you don't, so you stop about half the time. That lets the game estimate your stop-signal reaction time (SSRT), a standard measure of response inhibition.</li>
     <li><b>Peg Planner</b> follows the Tower of London (Shallice, 1982), a classic test of planning. Thinking before the first move is part of the skill: people who plan the whole route make fewer extra moves.</li>
     <li><b>Word Forge</b> trains fast word retrieval with anagrams, and doubles as English spelling and vocabulary practice. Gains are mostly specific to word puzzles.</li>
     <li><b>Dot Flash</b> taps the approximate number system, the "number sense" you use to tell which line is shorter at a glance. In a small trial (Park and Brannon, 2013), adults who practiced adding and subtracting dot arrays got better at ordinary arithmetic, though later studies found mixed results.</li>
-    <li><b>Odd One Out</b> is the classic T-among-L search (Treisman's and Wolfe's work on attention). It shows your search cost in ms per item, which falls with practice.</li>
-    <li><b>Turn &amp; Match</b> is a classic mental-rotation task (Shepard and Metzler, 1971). A large review (Uttal and colleagues, 2013) found spatial skills improve with practice and the gains tend to last.</li>
+    <li><b>Odd One Out</b> uses visual search tasks from attention research, such as a T among Ls, a Q among Os, and one color-and-shape pair among near matches (Treisman and Gelade, 1980). Some differences pop out and others need a careful sweep. You get faster with practice, mostly on the kinds you practice.</li>
+    <li><b>Word Pairs</b> practices linking two things, including names to faces, which is hard for most people. The late check at the end uses the testing effect: recalling something after a gap makes it stick better than reading it again (Roediger and Karpicke, 2006).</li>
+    <li><b>Turn &amp; Match</b> is a classic mental-rotation task (Shepard and Metzler, 1971). The solid 3D shapes at the top levels follow their original figures. A large review (Uttal and colleagues, 2013) found spatial skills improve with practice and the gains tend to last.</li>
     <li><b>Glow Trail</b> is based on the Corsi block-tapping test, a standard measure of visuospatial working memory.</li>
     <li><b>Blocks and boosters</b>: 6 weeks of training, then 2 weeks of maintenance, then a new block.</li>
     <li><b>Untrained benchmarks</b> every 4 weeks, the honest test of whether anything carries over.</li>
@@ -1797,7 +2169,7 @@ function renderScience(){
   <div class="card sci"><h3>What makes a brain-training app worth it</h3><ul>
     <li><b>Adaptive difficulty</b> near your limit, not fixed levels. Every Edge game adjusts trial by trial.</li>
     <li><b>Clear feedback on performance.</b> In a survey of older adults (Roque and Harrell, 2020) this was the feature people most wanted, followed by control over difficulty and new things to unlock.</li>
-    <li><b>Variety</b> to stay engaged, without diluting the dose. Edge keeps three core games daily and rotates the rest.</li>
+    <li><b>Variety</b> to stay engaged, without diluting the dose. Edge keeps speed and working memory daily, rotates the rest, and changes the puzzles inside each game.</li>
     <li><b>Honest claims.</b> In 2016 Lumosity's maker paid $2 million to settle FTC charges that it claimed, without proof, that its games delay dementia and boost school and work performance. Edge measures transfer with untrained benchmarks instead of promising it.</li></ul></div>
   <div class="card sci"><h3>The bigger levers</h3>
     <p>In the U.S. POINTER trial (JAMA, 2025), cognition improved most with a <i>combined</i> program: aerobic exercise about 4 times a week, the MIND diet, brain training 3 times a week, social and intellectual challenge, and health monitoring. Sleep and exercise likely matter more than any game. The check-in lets you test that on yourself.</p></div>
