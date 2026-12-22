@@ -118,7 +118,7 @@ h3{font-size:15px;margin:0 0 10px;color:var(--mu);font-weight:600;text-transform
 /* nback */
 .nbwrap{display:flex;flex-direction:column;align-items:center;gap:14px}
 .nbn{font-size:13px;color:var(--mu);font-weight:600}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(78vw,330px,46vh);aspect-ratio:1}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;width:min(78vw,330px,46vh);aspect-ratio:1}
 .cell{background:var(--card2);border-radius:16px;display:grid;place-items:center;font:700 34px "Space Grotesk";color:#0b0e13;transition:background .08s}
 .cell.on{background:var(--nback)}
 /* flanker */
@@ -346,8 +346,7 @@ h1{font-size:31px;background:linear-gradient(95deg,#fff 15%,var(--ac) 62%,var(--
 .st-c{width:min(52vw,200px,30vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 64px "Space Grotesk",system-ui;color:var(--mu);background:var(--card);border:2px solid var(--line);transition:background .05s}
 .st-c.on{color:var(--tx);border-color:color-mix(in srgb,var(--stop) 60%,transparent);box-shadow:0 0 34px -10px var(--stop)}
 .st-c.red{background:#B91C1C;border-color:#FF6B6B;color:#fff;box-shadow:0 0 40px -6px #FF3B3B}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.grid3{align-items:start}.grid3 .big{min-height:0;height:58px;font-size:16px}
+.tw-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tw-btns .big{min-height:0;height:58px;font-size:16px}
 .tw{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:400px}
 .tw-g{width:62%;max-width:230px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 6px 0;text-align:center}
 .tw-g span{font-size:11px;color:var(--mu);font-weight:600}
@@ -362,11 +361,13 @@ h1{font-size:31px;background:linear-gradient(95deg,#fff 15%,var(--ac) 62%,var(--
 .wf-ans i{width:min(10vw,40px);height:min(12vw,48px);border-bottom:3px solid var(--line);display:grid;place-items:center;font:700 26px "Space Grotesk",system-ui;font-style:normal;color:var(--tx)}
 .wf-ans i.ok{color:var(--ok);border-color:var(--ok)}.wf-ans i.no{color:var(--bad);border-color:var(--bad)}.wf-ans i.show{color:var(--anagram);border-color:var(--anagram)}
 .wf-tiles{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;max-width:360px}
-.wf-t{width:min(10.5vw,48px);aspect-ratio:1;border-radius:12px;background:var(--card2);border:1.5px solid color-mix(in srgb,var(--anagram) 45%,var(--line));font:700 24px "Space Grotesk",system-ui;color:var(--tx);transition:transform .06s,opacity .15s}
-.wf-t:active{transform:scale(.92)}.wf-t.used{opacity:.22;pointer-events:none}
+.wf-t{width:min(15vw,56px);aspect-ratio:1;border-radius:12px;background:var(--card2);border:1.5px solid color-mix(in srgb,var(--anagram) 45%,var(--line));font:700 24px "Space Grotesk",system-ui;color:var(--tx);transition:transform .06s,opacity .15s}
+.wf-t:active{transform:scale(.92)}.wf-tiles.n6 .wf-t{width:min(13.2vw,50px)}.wf-t.used{opacity:.22;pointer-events:none}
 .dt{border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .dt svg{width:100%;height:100%;display:block}
 .dt-mask{font:700 64px "Space Grotesk",system-ui;color:var(--dim)}
+.why{position:absolute;left:12px;right:12px;bottom:4px;text-align:center;font-size:15px;color:var(--mu)}.why b{color:var(--tx);font-weight:600}
+.set{gap:12px}.tog,.set .small-btn{flex:none}
 </style>
 </head>
 <body>
@@ -392,19 +393,22 @@ const pct=x=>Number.isFinite(x)?Math.round(x*100)+'%':'—';
 /* ---------- state ---------- */
 const LKEY='edge.v1';
 const DEF_LEVELS=()=>({split:{ms:350,stage:1},nback:{n:1},flanker:{d:1100},switch:{d:1800},series:{tier:1,streak:0},pairs:{k:4},rotate:{d:3400,cells:4},trail:{span:3},track:{k:3,sp:.24},hunt:{lv:1},matrix:{tier:1,streak:0},search:{lv:1},stop:{ssd:250,ssrt:0},tower:{mv:2,streak:0},anagram:{len:4},dots:{r:1.6,ms:900}});
-const DEFAULT=()=>({v:1,updatedAt:0,createdAt:Date.now(),blockStart:todayKey(),levels:DEF_LEVELS(),settings:{sound:true,haptics:true},sessions:[],benchmarks:[]});
+const DEFAULT=()=>({v:1,updatedAt:0,createdAt:Date.now(),blockStart:todayKey(),levels:DEF_LEVELS(),settings:{sound:true,haptics:true},sessions:[],benchmarks:[],lvAt:{},resetAt:0});
 function normalize(x){
+  /* synced copies are read-only objects: always work on our own copy */
+  if(x)x=JSON.parse(JSON.stringify(x));
   const d=DEFAULT(),o=Object.assign(d,x||{});
   const L=DEF_LEVELS();for(const k in L)o.levels[k]=Object.assign(L[k],(x&&x.levels&&x.levels[k])||{});
   o.settings=Object.assign({sound:true,haptics:true},o.settings||{});
-  o.sessions=Array.isArray(o.sessions)?o.sessions:[];o.benchmarks=Array.isArray(o.benchmarks)?o.benchmarks:[];
+  o.lvAt=Object.assign({},o.lvAt||{});o.resetAt=+o.resetAt||0;
+  o.sessions=(Array.isArray(o.sessions)?o.sessions:[]).filter(s=>s&&s.id&&s.date&&Array.isArray(s.games));o.benchmarks=Array.isArray(o.benchmarks)?o.benchmarks:[];
   return o;
 }
 let S=(()=>{try{const r=localStorage.getItem(LKEY);if(r)return normalize(JSON.parse(r))}catch(e){}return DEFAULT()})();
 function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}idbLater()}
 /* Saving on the web version: every change goes to localStorage AND to IndexedDB on this device.
    If one copy is lost, the newer one wins at the next start. */
-const APP_VERSION='20261217-1522';let PERSISTED=null,idbT=null;
+const APP_VERSION='20261222-1443';let PERSISTED=null,idbT=null;
 const IDB={db:null,
   open(){if(this.db)return Promise.resolve(this.db);return new Promise(res=>{try{const r=indexedDB.open('edge',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res(this.db)};r.onerror=r.onblocked=()=>res(null)}catch(e){res(null)}})},
   async req(mode,fn){const db=await this.open();if(!db)return null;return new Promise(res=>{try{const tx=db.transaction('kv',mode);const q=fn(tx.objectStore('kv'));tx.oncomplete=()=>res(q&&q.result!==undefined?q.result:true);tx.onerror=tx.onabort=()=>res(null)}catch(e){res(null)}})},
@@ -425,7 +429,7 @@ function fileDownload(name,text,type){try{const u=URL.createObjectURL(new Blob([
 let DB=null,UID=null,syncState='local';
 function setSync(s){syncState=s;const el=$('#sync');if(el){el.className='sync '+s;el.innerHTML=syncHTML()}}
 function syncHTML(){return '<i></i>'+({local:'This device',syncing:'Syncing…',synced:'Synced',offline:'Offline · saved here'}[syncState])}
-const stateDoc=()=>({v:1,updatedAt:S.updatedAt,createdAt:S.createdAt,blockStart:S.blockStart,levels:S.levels,settings:S.settings,benchmarks:S.benchmarks});
+const stateDoc=()=>({v:1,updatedAt:S.updatedAt,createdAt:S.createdAt,blockStart:S.blockStart,levels:S.levels,settings:S.settings,benchmarks:S.benchmarks,lvAt:S.lvAt||{},resetAt:S.resetAt||0});
 async function initSync(){
   try{
     if(!window.claude||typeof claude.use!=='function')return;
@@ -434,40 +438,67 @@ async function initSync(){
     const id=await user.id();if(!id)return;
     DB=db;UID=id;setSync('syncing');
     const timer=setTimeout(()=>{if(syncState==='syncing')setSync('offline')},10000);
-    const snap=await db.collection('data/users/'+id).get();
-    clearTimeout(timer);
-    let rs=null;const rSess=[];
-    snap.docs.forEach(d=>{const x=d.data()||{};if(d.id==='state')rs=x;else if(d.id.startsWith('m-'))rSess.push(...(x.sessions||[]))});
-    const localIds=new Set(S.sessions.map(s=>s.id));
-    const remoteIds=new Set(rSess.map(s=>s.id));
-    const dirtyMonths=new Set(S.sessions.filter(s=>!remoteIds.has(s.id)).map(s=>s.date.slice(0,7)));
-    rSess.forEach(s=>{if(!localIds.has(s.id))S.sessions.push(s)});
-    S.sessions.sort((a,b)=>a.ts-b.ts);
-    let pushState=true;
-    if(rs){
-      const bIds=new Set(S.benchmarks.map(b=>b.id));const rb=rs.benchmarks||[];
-      const extraLocalB=S.benchmarks.some(b=>!rb.find(x=>x.id===b.id));
-      if((rs.updatedAt||0)>(S.updatedAt||0)){
-        const keepB=S.benchmarks;S=normalize(Object.assign({},rs,{sessions:S.sessions,benchmarks:rb}));
-        keepB.forEach(b=>{if(!S.benchmarks.find(x=>x.id===b.id))S.benchmarks.push(b)});
-        pushState=extraLocalB;
-      }else{rb.forEach(b=>{if(!bIds.has(b.id))S.benchmarks.push(b)})}
-      S.benchmarks.sort((a,b)=>a.ts-b.ts);
-    }
-    saveLocal();
-    if(pushState||dirtyMonths.size)await pushNow([...dirtyMonths],pushState);
-    setSync('synced');
-    if(currentTab)renderTab(currentTab);
+    await pull();clearTimeout(timer);
   }catch(e){setSync(DB?'offline':'local')}
 }
+/* Read the synced copy and merge it with this device. Sessions and benchmarks are joined by id; each game's level comes from the device
+   that played that game last (lvAt); settings and training block from the newer copy; a reset (resetAt) also clears older sessions elsewhere. */
+let lastPull=0,pulling=null,pulled=false;
+function pull(){return pulling||(pulling=pull0().finally(()=>{pulling=null}))}
+async function pull0(){
+  if(!DB)return;lastPull=Date.now();const before=JSON.stringify([S.levels,S.sessions.length,S.benchmarks.length,S.settings,S.blockStart]);
+  const snap=await DB.collection('data/users/'+UID).get();
+  /* a game is running: leave its state alone and merge when it is over */
+  if(PLAYING){lastPull=0;return}
+  pulled=true;let rs=null,rSess=[];
+  snap.docs.forEach(d=>{const x=d.data()||{};if(d.id==='state')rs=x;else if(d.id.startsWith('m-'))rSess.push(...JSON.parse(JSON.stringify(x.sessions||[])))});
+  const m=mergeRemote(S,rs,rSess);S=m.state;saveLocal();
+  if(m.push||m.months.length)await pushNow(m.months,m.push);else setSync('synced');
+  if(currentTab&&!PLAYING&&!document.querySelector('.overlay')&&(currentTab!=='settings'||!$('#bkbox')||$('#bkbox').hidden)&&JSON.stringify([S.levels,S.sessions.length,S.benchmarks.length,S.settings,S.blockStart])!==before)renderTab(currentTab);
+}
+function mergeRemote(L,rs,rSess){
+  L=normalize(L);let push=true;const R=rs?normalize(Object.assign({},rs,{sessions:[]})):null;
+  rSess=rSess.filter(s=>s&&s.id&&s.date&&Array.isArray(s.games));
+  const newer=R&&(R.updatedAt||0)>(L.updatedAt||0);
+  const cut=newer?R.resetAt:L.resetAt,keep=x=>!cut||(x.ts||0)>=cut;
+  const loc=L.sessions.filter(keep),rem=rSess.filter(keep);
+  const byId=new Map(rem.map(x=>[x.id,x]));const months=new Set();
+  loc.forEach(x=>{const y=byId.get(x.id);if(!y||(x.games.length>y.games.length)){byId.set(x.id,x);months.add(x.date.slice(0,7))}});
+  if(!newer)rSess.filter(x=>!keep(x)).forEach(x=>months.add(x.date.slice(0,7)));
+  const sessions=[...byId.values()].sort((a,b)=>a.ts-b.ts);
+  if(!R)return {state:Object.assign(L,{sessions}),months:[...months],push};
+  const base=newer?R:L,other=newer?L:R;
+  const levels={},lvAt={};
+  for(const k in base.levels){const a=base.lvAt[k]||0,b=other.lvAt[k]||0;const o=b>a&&b>=(cut||0);levels[k]=(o?other:base).levels[k];const t=o?b:a;if(t)lvAt[k]=t}
+  const bm=new Map();[...R.benchmarks,...L.benchmarks].forEach(b=>{if(b&&b.id&&keep(b)&&!bm.has(b.id))bm.set(b.id,b)});
+  const state=Object.assign(base,{levels,lvAt,sessions,benchmarks:[...bm.values()].sort((a,b)=>a.ts-b.ts),createdAt:Math.min(L.createdAt||Infinity,R.createdAt||Infinity)||Date.now()});
+  push=!newer||JSON.stringify([levels,state.benchmarks.length])!==JSON.stringify([R.levels,R.benchmarks.length]);
+  if(!newer&&R.updatedAt===L.updatedAt&&!months.size&&JSON.stringify([levels,state.benchmarks.length])===JSON.stringify([R.levels,R.benchmarks.length]))push=false;
+  return {state,months:[...months],push};
+}
+/* back in the app after a while: another device may have played in between */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DB&&!PLAYING&&(Date.now()-lastPull>60000||syncState==='offline'))pull().catch(()=>setSync('offline'))});
+addEventListener('online',()=>{if(DB&&!PLAYING)pull().catch(()=>setSync('offline'))});
 let wq=Promise.resolve();
 function pushNow(months,withState=true){
-  if(!DB)return Promise.resolve();
+  if(!DB||!pulled)return Promise.resolve();
   wq=wq.then(async()=>{
     try{
       setSync('syncing');const base='data/users/'+UID;
-      if(withState)await DB.doc(base+'/state').set(stateDoc());
-      for(const m of months)await DB.doc(base+'/m-'+m).set({sessions:S.sessions.filter(s=>s.date.slice(0,7)===m)});
+      if(withState){
+        /* another device may have played since this one last looked: keep its newer levels and benchmarks */
+        const x=await DB.doc(base+'/state').get().then(d=>{const v=d&&d.data&&d.data();return v&&JSON.parse(JSON.stringify(v))});
+        if(x&&x.lvAt&&!(x.updatedAt>S.updatedAt))for(const k in S.levels)if((x.lvAt[k]||0)>(S.lvAt[k]||0)&&x.lvAt[k]>=(S.resetAt||0)&&x.levels[k]&&!PLAYING){S.levels[k]=x.levels[k];S.lvAt[k]=x.lvAt[k]}
+        if(x)(x.benchmarks||[]).forEach(b=>{if(b&&b.id&&(b.ts||0)>=(S.resetAt||0)&&!S.benchmarks.some(y=>y.id===b.id))S.benchmarks.push(b)});
+        await DB.doc(base+'/state').set(stateDoc());saveLocal();
+      }
+      for(const m of months){
+        /* never drop sessions that another device saved in the same month */
+        const old=await DB.doc(base+'/m-'+m).get().then(d=>JSON.parse(JSON.stringify(((d&&d.data&&d.data())||{}).sessions||[])));
+        const have=new Set(S.sessions.map(s=>s.id));const extra=old.filter(s=>s&&s.id&&s.date&&Array.isArray(s.games)&&!have.has(s.id)&&(s.ts||0)>=(S.resetAt||0));
+        if(extra.length){S.sessions=S.sessions.concat(extra).sort((a,b)=>a.ts-b.ts);saveLocal()}
+        await DB.doc(base+'/m-'+m).set({sessions:S.sessions.filter(s=>s.date.slice(0,7)===m)});
+      }
       setSync('synced');
     }catch(e){setSync('offline')}
   });
@@ -504,10 +535,10 @@ class Run{
 let CUR_RUN=null;
 function waitTap(el,timeout,run,keymap){
   return new Promise((res,rej)=>{
-    const t0=performance.now();let done=false,to=null;
+    const t0=run.now();let done=false,to=null;
     const fin=k=>{if(done)return;done=true;el.removeEventListener('pointerdown',ph);window.removeEventListener('keydown',kh);if(to)clearTimeout(to);run.off(ab);
-      if(k==='__abort')rej(new Error('abort'));else res({k,rt:performance.now()-t0})};
-    const ph=e=>{const b=e.target.closest('[data-k]');if(!b||!el.contains(b))return;e.preventDefault();fin(b.dataset.k)};
+      if(k==='__abort')rej(new Error('abort'));else res({k,rt:run.now()-t0})};
+    const ph=e=>{const b=e.target.closest('[data-k]');if(!b||!el.contains(b)||run.paused)return;e.preventDefault();fin(b.dataset.k)};
     const kh=e=>{if(run.paused)return;if(keymap&&keymap[e.key]!==undefined){e.preventDefault();fin(keymap[e.key])}};
     const ab=()=>fin('__abort');
     el.addEventListener('pointerdown',ph);window.addEventListener('keydown',kh);
@@ -603,7 +634,7 @@ async function gameSplit(ctx){
     ctx.setLevel();
     await run.wait(700);
   }
-  const thr=r0(mean(shown.slice(-8)));
+  const last8=shown.slice(-8).sort((a,b)=>a-b),thr=r0(last8[last8.length>>1]);
   return {acc:ok/n,score:(L.stage-1)*100+100*Math.log(500/L.ms)/Math.log(500/33),extra:{thr,stage:L.stage,trials:n},
     insight:`You caught the center shape and the ★ position from flashes of about <b>${thr} ms</b> (stage ${L.stage}). In the ACTIVE trial, this kind of speed training was the one that lasted.`};
 }
@@ -724,23 +755,27 @@ async function gameSwitch(ctx){
 /* Number Logic — series completion */
 function genSeries(tier){
   const R=(a,b)=>a+rand(b-a+1);const I=[0,1,2,3,4,5];
-  const lin=(a,k)=>I.map(i=>a+k*i);
-  const rec=(a,f)=>{const s=[a];for(let i=1;i<6;i++)s.push(f(s[i-1],i));return s};
+  const lin=(a,k)=>[I.map(i=>a+k*i),k<0?`subtract ${-k} each time`:`add ${k} each time`];
+  const rec=(a,f,why)=>{const s=[a];for(let i=1;i<6;i++)s.push(f(s[i-1],i));return [s,why]};
   const T={
     1:[()=>lin(R(1,20),R(2,9)),()=>lin(R(60,99),-R(2,9)),()=>lin(R(0,9),R(10,15))],
-    2:[()=>rec(R(1,4),x=>x*2),()=>rec(R(1,3),x=>x*3),()=>{const p=R(4,9),q=R(1,3);return rec(R(5,20),(x,i)=>i%2?x+p:x-q)},()=>lin(R(10,40),R(12,25))],
-    3:[()=>{let d=R(1,4);const dd=R(1,3);return rec(R(1,10),x=>{const y=x+d;d+=dd;return y})},
-       ()=>{const a=R(1,9),k=R(2,5),b=R(30,50),m=R(2,5);return [a,b,a+k,b-m,a+2*k,b-2*m]},
-       ()=>{const c=R(-1,4);return [1,2,3,4,5,6].map(i=>i*i+c)}],
-    4:[()=>{const s=[R(1,5),R(2,7)];while(s.length<6)s.push(s[s.length-1]+s[s.length-2]);return s},
-       ()=>{const k=R(2,3),c=[-1,1,2,3][rand(4)];return rec(R(1,4),x=>x*k+c)},
-       ()=>{const c=R(1,5);return rec(R(1,5),(x,i)=>i%2?x*2:x+c)},
-       ()=>{const st=R(1,4);return I.map(i=>{const n=st+i;return n*(n+1)/2})}],
-    5:[()=>{const st=R(1,3);return I.map(i=>(st+i)**3)},
-       ()=>{let d=R(1,3);return rec(R(1,9),x=>{const y=x+d;d*=2;return y})},
-       ()=>{const P=[2,3,5,7,11,13,17,19,23,29,31,37];const o=rand(5);return P.slice(o,o+6)},
-       ()=>{const a=R(2,5);return rec(a,(x,i)=>i%2?x*x-x:x+i)},
-       ()=>{const k=R(2,4);return rec(R(2,6),(x,i)=>x*k-i)}],
+    2:[()=>rec(R(1,4),x=>x*2,'double each time'),()=>rec(R(1,3),x=>x*3,'multiply by 3 each time'),
+       ()=>{const p=R(4,9),q=R(1,3);return rec(R(5,20),(x,i)=>i%2?x+p:x-q,`add ${p}, then subtract ${q}, and repeat`)},()=>lin(R(10,40),R(12,25)),
+       ()=>{const k=R(2,6);return rec(k*32,x=>x/2,'halve each time')}],
+    3:[()=>{let d=R(1,4);const d0=d,dd=R(1,3);return rec(R(1,10),x=>{const y=x+d;d+=dd;return y},`the step starts at ${d0} and grows by ${dd} each time`)},
+       ()=>{const a=R(1,9),k=R(2,5),b=R(30,50),m=R(2,5);return [[a,b,a+k,b-m,a+2*k,b-2*m],`two sequences take turns: one adds ${k}, the other subtracts ${m}`]},
+       ()=>{const c=R(-1,4);return [[1,2,3,4,5,6].map(i=>i*i+c),`square numbers (1, 4, 9, 16…)${c?`, ${c>0?'plus':'minus'} ${Math.abs(c)}`:''}`]},
+       ()=>{let d=R(12,18);const d0=d,dd=R(1,2);return rec(R(80,99),x=>{const y=x-d;d-=dd;return y},`subtract ${d0}, then ${dd} less each time`)}],
+    4:[()=>{const s=[R(1,5),R(2,7)];while(s.length<6)s.push(s[s.length-1]+s[s.length-2]);return [s,'each number is the sum of the two before it']},
+       ()=>{const k=R(2,3),c=[-1,1,2,3][rand(4)];return rec(R(2,4),x=>x*k+c,`multiply by ${k}, then ${c<0?'subtract':'add'} ${Math.abs(c)}`)},
+       ()=>{const c=R(1,5);return rec(R(1,5),(x,i)=>i%2?x*2:x+c,`double, then add ${c}, and repeat`)},
+       ()=>{const st=R(1,4);return [I.map(i=>{const n=st+i;return n*(n+1)/2}),'triangle numbers: the step grows by 1 each time']}],
+    5:[()=>{const st=R(1,3);return [I.map(i=>(st+i)**3),'cube numbers: 1, 8, 27, 64…']},
+       ()=>{let d=R(1,3);const d0=d;return rec(R(1,9),x=>{const y=x+d;d*=2;return y},`the step starts at ${d0} and doubles each time`)},
+       ()=>{const P=[2,3,5,7,11,13,17,19,23,29,31,37];const o=rand(7);return [P.slice(o,o+6),'prime numbers in order']},
+       ()=>{const c=R(1,2);return rec(R(3,6),(x,i)=>i%2?x*3:x-c,`multiply by 3, then subtract ${c}, and repeat`)},
+       ()=>{const k=R(2,3);return rec(R(3,6),(x,i)=>x*k-i,`multiply by ${k}, then subtract 1, 2, 3, 4…`)},
+       ()=>{const a=R(1,4),k=R(3,6),b=R(2,4);return [[a,b,a+k,b*2,a+2*k,b*4],`two sequences take turns: one adds ${k}, the other doubles`]}],
   };
   return T[tier][rand(T[tier].length)]();
 }
@@ -756,18 +791,18 @@ async function gameSeries(ctx){
   const t0=run.now(),DUR=120000;let pts=0,n=0,ok=0,ws=0;
   while(run.now()-t0<DUR){
     ctx.setProgress((run.now()-t0)/DUR);
-    const s=genSeries(L.tier),opts=seriesOptions(s);
-    stage.innerHTML=`<div class="series">${s.slice(0,5).map(v=>`<span>${v}</span>`).join('')}<span class="qm">?</span></div>`;
+    const [s,why]=genSeries(L.tier),opts=seriesOptions(s);
+    stage.innerHTML=`<div class="series">${s.slice(0,5).map(v=>`<span>${v}</span>`).join('')}<span class="qm">?</span></div><div class="why" id="why"></div>`;
     controls.innerHTML=`<div class="grid2">${opts.map(v=>`<button class="big opt" data-k="${v}">${v}</button>`).join('')}</div>`;
     const km={};opts.forEach((v,i)=>km[String(i+1)]=String(v));
     const r=await waitTap(controls,30000,run,km);n++;
     const good=r.k!==null&&+r.k===s[5];
     controls.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.k===s[5])b.classList.add('ok');else if(b.dataset.k===r.k)b.classList.add('no')});
-    $('.qm',stage).textContent=s[5];
+    $('.qm',stage).textContent=s[5];if(!good)$('#why').innerHTML=`Rule: <b>${why}</b>`;
     if(good){ok++;pts+=L.tier;goodFx();ws=0;if(++L.streak>=2){L.streak=0;if(L.tier<5){L.tier++;ctx.toast(`Tier ${L.tier} unlocked`)}}}
     else{badFx();L.streak=0;if(++ws>=2&&L.tier>1){L.tier--;ws=0;ctx.toast(`Back to tier ${L.tier}`)}}
     ctx.setLevel();
-    await run.wait(good?750:1700);
+    await run.wait(good?750:3200);
   }
   return {acc:ok/Math.max(1,n),score:pts,extra:{items:n,correct:ok,tier:L.tier},insight:`${ok} of ${n} patterns solved, worth ${pts} points (harder tiers score more).`};
 }
@@ -985,7 +1020,7 @@ async function gameHunt(ctx){
     const lv=HUNT_LV[L.lv];
     const rr=await waitTap(stage,lv.d||0,run,{'1':'0','2':'1','3':'2','4':'3'});
     const pickI=rr.k===null?-1:+rr.k;const ok=pickI===want;
-    const pv=prev!==null&&afterSwitch&&pickI>=0&&pickI===(prev===0?card.c:prev===1?card.s:card.n-1);
+    const pv=prev!==null&&afterSwitch&&toFind>0&&pickI>=0&&pickI===(prev===0?card.c:prev===1?card.s:card.n-1);
     if(pv)persev++;
     log.push({ok,rt:rr.k!==null?rr.rt:null,pv});if(afterSwitch)toFind++;
     if(pickI>=0)refs[pickI].classList.add(ok?'ok':'no');
@@ -1061,8 +1096,8 @@ async function gameMatrix(ctx){
     const q=$('.mx-q',stage);q.classList.add(good?'ok':'no');q.innerHTML=mxCell(G.A);
     if(good){ok++;pts+=L.tier;rts.push(r.rt);goodFx();ws=0;if(++L.streak>=2){L.streak=0;if(L.tier<5){L.tier++;ctx.toast(`Tier ${L.tier}: ${Math.min(4,L.tier)} features change`)}}}
     else{badFx();L.streak=0;if(++ws>=2&&L.tier>1){L.tier--;ws=0;ctx.toast(`Back to tier ${L.tier}`)}}
-    controls.querySelector('.q').textContent=good?'Correct':r.k===null?'Time\'s up':'Not quite. Check each feature along the rows.';controls.querySelector('.q').className='q '+(good?'okc':'noc');
-    ctx.setLevel();await run.wait(good?900:2200);
+    const ft={sh:'shape',n:'number',co:'color',sz:'size',fi:'filled or empty'};controls.querySelector('.q').textContent=good?'Correct':(r.k===null?'Time\'s up':'Not quite')+'. What changed here: '+G.varying.map(k=>ft[k]).join(', ')+'.';controls.querySelector('.q').className='q '+(good?'okc':'noc');
+    ctx.setLevel();await run.wait(good?900:3000);
   }
   return {acc:ok/Math.max(1,n),score:pts,kv:[String(pts),'points'],extra:{items:n,correct:ok,tier:L.tier,rt:r0(mean(rts))},
     insight:`${ok} of ${n} grids solved, worth <b>${pts} points</b> (harder tiers score more). Tip: take one feature at a time (number, shape, color, size, fill) and ask what it does along each row.`};
@@ -1136,7 +1171,7 @@ async function gameStop(ctx){
     if(isStop){
       const stopped=r.k===null;st.push({ok:stopped,ssd});
       if(stopped){sq.textContent='Held it';sq.className='q okc';beep(760,.05,'sine',.03);ssd=Math.min(900,ssd+50)}
-      else{sq.textContent=fired?'Too late to stop':'It turned red';sq.className='q noc';badFx();ssd=Math.max(50,ssd-50)}
+      else{sq.textContent=fired?'Too late to stop':'Red was about to come';sq.className='q noc';badFx();ssd=Math.max(50,ssd-50)}
     }else{
       const ok=r.k===dir;go.push({ok,rt:r.k!==null?r.rt:null,miss:r.k===null});
       if(ok){sq.textContent=Math.round(r.rt)+' ms';sq.className='q okc'}
@@ -1180,9 +1215,9 @@ async function gameTower(ctx){
   const t0=run.now(),DUR=150000;let pts=0,n=0,perfect=0,solved=0,ws=0;const plans=[];
   while(run.now()-t0<DUR){
     ctx.setProgress((run.now()-t0)/DUR);
-    const P=towProblem(L.mv);let cur=P.start.map(p=>p.slice()),sel=null,moves=0,first=null;const pt0=run.now();
+    const P=towProblem(L.mv);let cur=P.start.map(p=>p.slice()),sel=null,moves=0,first=null,again=0;const pt0=run.now();
     stage.innerHTML=`<div class="tw"><div class="tw-g"><span>Make it look like this</span>${towSVG(P.goal,true)}</div><div class="tw-b" id="twb"></div></div>`;
-    controls.innerHTML=`<div class="q" id="tq">Solve in ${L.mv} move${L.mv>1?'s':''} · plan first</div><div class="grid3"><button class="big" data-k="0">Peg 1</button><button class="big" data-k="1">Peg 2</button><button class="big" data-k="2">Peg 3</button></div><div class="tw-row"><span id="tmv">Moves 0 / ${L.mv}</span><button class="link" data-k="reset">Start over</button></div>`;
+    controls.innerHTML=`<div class="q" id="tq">Solve in ${L.mv} move${L.mv>1?'s':''} · plan first</div><div class="tw-btns"><button class="big" data-k="0">Peg 1</button><button class="big" data-k="1">Peg 2</button><button class="big" data-k="2">Peg 3</button></div><div class="tw-row"><span id="tmv">Moves 0 / ${L.mv}</span><button class="link" data-k="reset">Start over</button></div>`;
     const tq=$('#tq'),tmv=$('#tmv'),twb=$('#twb');
     const draw=()=>{twb.innerHTML=towSVG(cur,false,sel!==null?[sel]:null)+'<div class="tw-hits"><button data-k="0" aria-label="Peg 1"></button><button data-k="1" aria-label="Peg 2"></button><button data-k="2" aria-label="Peg 3"></button></div>'};draw();
     const root=$('.game')||stage.parentElement;
@@ -1191,7 +1226,7 @@ async function gameTower(ctx){
       const left=60000-(run.now()-pt0);if(left<=0)break;
       const r=await waitTap(root,left,run,{'1':'0','2':'1','3':'2'});
       if(r.k===null)break;
-      if(r.k==='reset'){cur=P.start.map(p=>p.slice());sel=null;moves=0;tmv.textContent=`Moves 0 / ${L.mv}`;draw();continue}
+      if(r.k==='reset'){if(moves)again++;cur=P.start.map(p=>p.slice());sel=null;moves=0;tmv.textContent=`Moves 0 / ${L.mv}`;draw();continue}
       const k=+r.k;
       if(sel===null){if(!cur[k].length){beep(220,.05,'triangle',.03);continue}sel=k;beep(600,.03,'sine',.02);draw();continue}
       if(k===sel){sel=null;draw();continue}
@@ -1199,14 +1234,14 @@ async function gameTower(ctx){
       if(first===null){first=run.now()-pt0;}
       cur[k].push(cur[sel].pop());sel=null;moves++;vib(5);beep(520,.03,'sine',.02);tq.className='q';tq.textContent=`Solve in ${L.mv} move${L.mv>1?'s':''}`;
       tmv.textContent=`Moves ${moves} / ${L.mv}`;draw();
-      if(towKey(cur)===towKey(P.goal)){result=moves===L.mv?'perfect':'solved';break}
+      if(towKey(cur)===towKey(P.goal)){result=moves===L.mv&&!again?'perfect':'solved';break}
       if(moves>=L.mv*2+2){result='over';break}
     }
     n++;if(first!==null)plans.push(first);
     const mv0=L.mv;
     if(result==='perfect'){perfect++;solved++;pts+=mv0*2;goodFx();tq.textContent=`Perfect: ${mv0} moves`;tq.className='q okc';ws=0;
       if(++L.streak>=2){L.streak=0;if(L.mv<8){L.mv++;ctx.toast(`Now ${L.mv}-move problems`)}}}
-    else if(result==='solved'){solved++;pts+=mv0;goodFx(true);tq.textContent=`Solved in ${moves}. It can be done in ${mv0}.`;tq.className='q';L.streak=0}
+    else if(result==='solved'){solved++;pts+=mv0;goodFx(true);tq.textContent=moves===mv0?'Solved after starting over. Next time, plan it all first.':`Solved in ${moves}. It can be done in ${mv0}.`;tq.className='q';L.streak=0}
     else{badFx();L.streak=0;tq.textContent=result==='over'?'Too many moves. Plan the first step before you touch.':'Time\'s up';tq.className='q noc';if(++ws>=2&&L.mv>2){L.mv--;ws=0;ctx.toast(`Back to ${L.mv}-move problems`)}}
     ctx.setLevel();await run.wait(result==='perfect'?1000:2000);
   }
@@ -1217,12 +1252,14 @@ async function gameTower(ctx){
 
 /* Word Forge — anagrams (verbal fluency, English vocabulary) */
 const WF={
- 4:'BEAR BIRD BOAT CAKE CALM CITY COAT COLD DARK DOOR DUST EASY FARM FISH FLAG FOOD GIFT GOLD HAND HEAT HILL HOPE IRON JUMP KIND LAKE LAMB LEAF LOUD MILK MOON NEST NOSE PARK PINK RAIN ROAD ROCK ROOF SAND SHIP SNOW SOAP SOFT TALL TREE WARM WIND WOLF YARD',
- 5:'APPLE BEACH BLOOD BRAIN BREAD CHAIR CHALK CLOCK CLOUD DANCE DREAM EARTH FAITH FIELD FLAME FRUIT GHOST GRAPE GRASS HAPPY HEART HORSE HOTEL JUICE KNIFE LAUGH LEMON LIGHT MONEY MOUSE MUSIC NIGHT OCEAN PAPER PIANO PLANT QUEEN RIVER ROBOT ROUND SHEEP SMILE SNAKE SPOON STORM SUGAR TIGER TOWEL WATER WHALE WORLD',
- 6:'ANCHOR BASKET BOTTLE BRIDGE BUTTER CAMERA CANDLE CASTLE CIRCLE COFFEE DOCTOR DRAGON FAMILY FLOWER FOREST FRIEND GARDEN GUITAR HAMMER HEALTH ISLAND JACKET JUNGLE KITTEN LADDER LIZARD MARKET MIRROR MONKEY NEEDLE ORANGE PEPPER PILLOW PLANET POCKET RABBIT ROCKET SCHOOL SHADOW SPIDER SPRING SUMMER TICKET TOMATO TURTLE VALLEY WINDOW WINTER YELLOW',
- 7:'BALANCE BLANKET CABBAGE CAPTAIN CHICKEN CONCERT COUNTRY CRYSTAL DIAMOND DOLPHIN EVENING FREEDOM GLACIER HARVEST HOLIDAY JOURNEY KITCHEN LANTERN LIBRARY MACHINE MORNING MUSTARD NETWORK OCTOPUS PATIENT PICTURE PRESENT RAINBOW SCIENCE SHOWERS STATION TEACHER THUNDER TRUMPET VILLAGE VOLCANO WEATHER WHISPER',
- 8:'AIRPLANE BIRTHDAY BLUEBIRD CHAMPION CHILDREN COMPUTER DAUGHTER DINOSAUR ELEPHANT FESTIVAL FOOTBALL HOSPITAL KANGAROO LANGUAGE MOUNTAIN MUSHROOM NOTEBOOK PAINTING PINEAPPLE QUESTION SANDWICH SHOULDER SQUIRREL STRENGTH SUNLIGHT TOGETHER TREASURE UMBRELLA UNIVERSE VACATION'
+ 4:'BEAR BIRD BOAT CAKE CALM CITY COAT COLD DARK DOOR DUST EASY FARM FISH FLAG FOOD GIFT GOLD HAND HEAT HILL HOPE IRON JUMP KIND LAKE LAMB LEAF LOUD MILK MOON NEST NOSE PARK PINK RAIN ROAD ROCK ROOF SAND SHIP SNOW SOAP SOFT TALL TREE WARM WIND WOLF YARD BABY BACK BALL BATH BELL BLUE BODY BONE BOOK BUSY CARD CHIN CLAY COIN COOK CORN CROW DATE DEEP DESK DUCK FACE FAST FIRE FOOT FROG GAME GATE GIRL GOAT GOOD HAIR HARD HELP HOLE HOME IDEA JAZZ KEEP KING KNEE KNOW LADY LONG LUCK MAIL MATH MIND NAIL NECK NICE PAGE PATH PLAN PUSH RICE RING SAFE SALT SEED SHOE SIGN SKIN SLOW SOUP STAR SWIM TENT TIME TOWN TRUE VOTE WALK WAVE WEEK WING WOOD WORD',
+ 5:'APPLE BEACH BLOOD BRAIN BREAD CHAIR CHALK CLOCK CLOUD DANCE DREAM EARTH FAITH FIELD FLAME FRUIT GHOST GRAPE GRASS HAPPY HEART HORSE HOTEL JUICE KNIFE LAUGH LEMON LIGHT MONEY MOUSE MUSIC NIGHT OCEAN PAPER PIANO PLANT QUEEN RIVER ROBOT ROUND SHEEP SMILE SNAKE SPOON STORM SUGAR TIGER TOWEL WATER WHALE WORLD ADULT AGENT ANGRY ARROW BASIC BLANK BOARD BRAVE BRICK BROWN BRUSH BUILD CABIN CANDY CARRY CHEEK CHESS CHEST CHILD CLEAN CLIMB CLOTH COACH COUNT CROWD CROWN DAILY DIRTY DOUBT DRINK DRIVE ELBOW ENJOY EMPTY ENTRY EVENT FANCY FENCE FEVER FLOOR FRESH FRONT GIANT GLASS GLOVE GUEST GUIDE HONEY HOUSE HUMAN IMAGE KNOCK LARGE LAYER LOCAL LUCKY LUNCH MAGIC MARCH METAL MONTH MOUTH NOISE NURSE OFFER ONION OPERA PARTY PATCH PEACH PHONE PILOT PLATE POINT PRICE PRIZE PROUD QUICK QUIET RADIO REPLY SALAD SCARF SHARP SHELF SHIRT SKILL SLEEP SMART SMOKE SOLID SOUND SPACE SPEAK SPORT STAGE STAND STONE SWEET SWORD TABLE TEETH TOAST TOOTH TOUCH TRAIN TRUCK TRUST UNCLE VISIT VOICE WHEEL WHITE WOMAN YOUNG',
+ 6:'ANCHOR BASKET BOTTLE BRIDGE BUTTER CAMERA CANDLE CASTLE CIRCLE COFFEE DOCTOR DRAGON FAMILY FLOWER FOREST FRIEND GARDEN GUITAR HAMMER HEALTH ISLAND JACKET JUNGLE KITTEN LADDER LIZARD MARKET MIRROR MONKEY NEEDLE ORANGE PEPPER PILLOW PLANET POCKET RABBIT ROCKET SCHOOL SHADOW SPIDER SPRING SUMMER TICKET TOMATO TURTLE VALLEY WINDOW WINTER YELLOW ACCENT ADVICE ALMOND ANIMAL ARTIST AUTUMN BAKERY BANANA BEAUTY BORDER BREATH BRIGHT BROKEN BUTTON CARROT CEREAL CHANGE CHEESE CHOICE CHURCH CLINIC COLUMN COMMON COUSIN DANGER DECIDE DESERT DINNER DOUBLE DRIVER EASILY EFFORT ENERGY ENGINE EXPERT FABRIC FACTOR FATHER FINGER FOLLOW FREEZE FUTURE GENTLE GINGER GLOBAL GROUND GROWTH HANDLE HEIGHT HONEST HUNGRY INJURY INSECT JUNIOR KETTLE LAWYER LEADER LESSON LETTER LIQUID LISTEN LITTLE LOVELY MANAGE MEMORY MIDDLE MINUTE MOTHER MUSCLE NATURE NOTICE NUMBER OFFICE OXYGEN PALACE PARENT PENCIL PEOPLE PERSON PHRASE POLICE POTATO PROFIT PUZZLE REASON RECIPE REPEAT RESULT RHYTHM SAFETY SALMON SECRET SENIOR SILVER SIMPLE SINGLE SISTER SMOOTH SPEECH SQUARE STREET STRONG SUDDEN SUPPER SWITCH TEMPLE THEORY THREAD THROAT TONGUE TRAVEL TUNNEL VISION WEALTH WEIGHT WISDOM WONDER',
+ 7:'BALANCE BLANKET CABBAGE CAPTAIN CHICKEN CONCERT COUNTRY CRYSTAL DIAMOND DOLPHIN EVENING FREEDOM GLACIER HARVEST HOLIDAY JOURNEY KITCHEN LANTERN LIBRARY MACHINE MORNING MUSTARD NETWORK OCTOPUS PATIENT PICTURE PRESENT RAINBOW SCIENCE SHOWERS STATION TEACHER THUNDER TRUMPET VILLAGE VOLCANO WEATHER WHISPER ACCOUNT ADDRESS AIRPORT ANCIENT ANXIETY ARTICLE AVERAGE BALCONY BATTERY BECAUSE BEDROOM BELIEVE BICYCLE BIOLOGY BROTHER CAREFUL CENTURY CHAPTER CLIMATE CLOTHES COLLEGE COMPANY COURAGE CULTURE CURTAIN CUSHION DENTIST DISTANT ECONOMY EXAMPLE FACTORY FASHION FEATHER FEATURE FICTION FOREIGN FORTUNE FURTHER GALLERY GRAVITY HEALTHY HISTORY IMAGINE INITIAL JUSTICE LECTURE LEISURE MEASURE MEDICAL MESSAGE MINERAL MISSING MIXTURE MYSTERY NATURAL NOTHING OBVIOUS OPINION PACKAGE PASSION PERFECT PROBLEM PROGRAM PROJECT PROTECT PURPOSE QUALITY QUARTER REALITY RECOVER REGULAR RESPECT ROUTINE SEVERAL SHELTER SILENCE SOCIETY SOLDIER SPECIAL STADIUM STOMACH STRANGE STUDENT SUCCESS SUPPORT SURGEON SWEATER THEATER TONIGHT TRAFFIC TROUBLE VACCINE VARIETY VICTORY WARNING WEDDING WELCOME WORKING WRITTEN',
+ 8:'AIRPLANE BIRTHDAY BLUEBIRD CHAMPION CHILDREN COMPUTER DAUGHTER DINOSAUR ELEPHANT FESTIVAL FOOTBALL HOSPITAL KANGAROO LANGUAGE MOUNTAIN MUSHROOM NOTEBOOK PAINTING QUESTION SANDWICH SHOULDER SQUIRREL STRENGTH SUNLIGHT TOGETHER TREASURE UMBRELLA UNIVERSE VACATION ABSOLUTE ACCIDENT ACTIVITY ADVANCED AMBITION ANNOUNCE APPROACH ATHLETIC AUDIENCE BACKPACK BACTERIA BUILDING BUSINESS CALENDAR CAMPAIGN CHEMICAL CLINICAL CONFUSED CONSIDER CREATIVE CRITICAL CUSTOMER DECEMBER DECISION DECREASE DELICATE DESCRIBE DIABETES DISCOVER DISTANCE EDUCATED ELECTRIC EMPLOYEE ENORMOUS ENTRANCE EVALUATE EVERYDAY EVIDENCE EXERCISE FEEDBACK FEMININE FRACTION FREQUENT FRIENDLY FUNCTION GENEROUS GRADUATE GRATEFUL GUARDIAN HANDSOME HEADACHE HOMEWORK HUMIDITY IDENTITY INCREASE INDUSTRY INFINITE INFORMAL INTEREST KEYBOARD LAUGHTER LEARNING LIFETIME MAGAZINE MAJORITY MARRIAGE MEDICINE MIDNIGHT MOLECULE MOVEMENT NAVIGATE NORTHERN NOVEMBER OBSTACLE OPPOSITE ORDINARY OVERCOME PATIENCE PHARMACY PHYSICAL PLATFORM PLEASANT POSITIVE POSSIBLE POWERFUL PRACTICE PREGNANT PRESSURE PRIORITY PROBABLY PROGRESS PROPERTY PROTOCOL QUANTITY RAILROAD RELATIVE RELIABLE RESEARCH RESIDENT RESOURCE RESPONSE REVISION ROMANTIC SCHEDULE SECURITY SENTENCE SEPARATE SOLUTION SOUTHERN SPECIFIC STANDARD STRAIGHT STRATEGY SUDDENLY SUITCASE SURGICAL SURPRISE SURVIVAL SYMPTOMS TEACHING TERRIBLE THOUSAND TOMORROW TROPICAL VERTICAL WEAKNESS WILDLIFE WORKSHOP YOURSELF'
 };
+/* other real words made from the same letters: also right (BEAR / BARE) */
+const WF_ALT=new Set('ABLET ABORD ABRIN ACNED ACYL ADRY AGNAME AIDE AIRN ALCHEMIC ALEF ALERCE ALLERGY ALMAIN ALTS ANCLE ANDS ANIL ANTIMUON APOS APPEL APSO ARCHON ARDEB ARGENTS ARGLE ARGUS ARMED AROID ARPENT ARSENO ARTS ASPERATE ATOC AUNTER AUSTERER AYES BAHT BAIRN BALM BARDE BARDO BARE BARED BATHER BEADIEST BEARD BEGIRD BELOW BERTHA BHAT BLAM BLATE BLEAT BLUID BOKO BOREDOM BOTA BOULTER BOWEL BRAE BROAD BROOMED BUHRS BUYS CAFE CAMELID CANED CANOE CAPES CAPITAN CERTES CHACO CHAPE CHAPT CHARM CHEAP CHEATER CHEATING CHEEPS CHETNIK CHOLOS CHOUT CINE CINEREAS CION CIRE CLAIMED CLAM CLEATS CLERIC CLOD CODRIVES COIFFE COMEOVER CONI COPOUTS CORK COSTUMER COULD COUTH COVERER CRIPE CUPRITE DAALS DANCIEST DANCY DANS DANTS DAULT DEALER DEARTH DEBAR DECIMAL DECLAIM DEES DEICED DERMA DETERS DINK DIOLS DISTENT DIVER DIVORCES DOBRA DOBY DOLMAN DORBA DOWNER DRAC DRAY DRIB DROW DROWS DUMAIST DURMAST EARLY EATH EBON ECHOIC ECLATS EECHES EEVNING EGMA EIGHTH ELINTS EMIT ENDRIN ENLIST ENRAPT ENTRAP EONS EOSIN ERECTS ERIC ERVILS ESCRIBED ETHNOS EWEST EXEMPLA EYAS FATS FAYEST FEAL FELID FEMAL FETORS FIER FILED FINDER FLEA FLEAM FLESH FLIED FLOW FORCAT FORMALIN FORPIT FORTES FOSTER FOWL FOWLER FRINGE GAMIC GANDER GAPE GAPER GARNETS GATES GAURS GEAT GEATS GETA GETAS GINK GINS GIRN GLARE GOSHT GOTHS GRACILE GRANDE GREENY GRIN GUARS GYRENE HAET HAFTER HANDOUTS HARPS HATE HATER HATRED HECTARE HELO HELOT HEPARS HEROS HIPS HOERS HOES HOSE HOSER HOTTING HUPS HUSTLING HYALOID HYOIDAL ICER ICON ICONISED IDOLS IMPELS INCEST INCH INERTEST INGLES INGS INKS INLETS INRO INSERTED INSETTER INTELS INTRA IRATELY IRONES ITEM KALE KANES KEDS KEECH KEEN KILLS KINS KOBO LACETS LACY LAERED LAGER LAIN LAMINA LANCE LANCED LANDRACE LARDED LARGELY LAST LATS LAVEERS LAWK LEAK LEAPT LEARED LEARY LEAVERS LEEPS LEPTA LETTRE LEVIRATE LICENSE LIDOS LIGNES LIMA LIMES LIVERS LIVRES LOIDS LOWS LUBE LUDO LUSTER LUSTRE LUTERS MADRE MAGE MALI MALICED MANILA MANLIER MARLINE MARTS MAWR MEGA MEGASSE MELON MEOUS METICAL MILDED MILES MINUET MITE MOKES MONALS MONO MONOECY MOORWORT MORTS MOUES MUNITE MUTINE NADS NEMOROUS NERDIEST NETS NETT NGATI NICEST NIGGER NODUS NOES NOETIC NOIR NOOPS NORI NOSIER NOTES NOWS NOWT OCTA ODOR ONAGER ONES ONSET OPUS ORAD ORDO OUCHT OULD OUPS OWLET OWLS OWNS PACES PAGER PALET PANGAMIC PANTER PAREO PARGE PARITOR PATCHER PATINING PEAG PEAKS PEED PEEK PEELS PEKE PELES PELMET PELTA PENSTER PEPLA PERUSERS PETAL PHARES PHAT PHEON PHESE PHIS PIECER PIERCE PINOT PINTO PISH PITON PLAICES PLATANES PLATEN PLEAT PLYER POAS POONS PORAE PORTS POTIN PRATY PREFECT PREONS PRIDES PRISED PRONES PROST PUDOR PUZZEL QUITE RADDLE RAGUS RAILMEN RANCHO RANGED RANGY RANI RAPHES RAPPE RAST RATHE RATS RAYLE REACHERS REACTIVE RECEPTS RECHATE RECHEAT RECITAL RECOURES RECOURSE REDEAL REDFIN REDIPS REFFO REFIND REFLOW REGAL REGALLY REIF REISTS RELACE RELAY REPATCH REPENTS RESECT RESHOWS RESIANCE RESIST RESITS RESTED RETAPE RETE RETEACH RETEST REVEALS RIANT RIFE RISPED RIVED RIVELS ROIN ROOD ROOTWORM RUNES RUSTLE SAFT SAUCIEST SCAPE SCEPTER SCEPTRE SCIENT SCLATE SCREET SEARCHER SECHS SELENIC SENORA SENT SERAPH SERPENT SETON SETTER SHAPER SHERPA SHOER SHORE SHRUB SHTOOM SILENT SING SINK SINTERED SITTAR SKEAN SLAGS SLAT SLIME SLIVER SLOID SNEAK SNIG SNOOP SOFTER SOLDI SOLIDER SONE SONERI SOWL SOWN SPAKE SPECTER SPECTRE SPEEL SPHAER SPHEAR SPIRED SPURRIES STEN STENO STERNITE STINTED STIRES STOAT STRAIT STRATI STROP STRUT STUD STUNTED STURT SUTLER TACO TAED TALCIER TANGI TARS TAULD TAWER TEAD TEARILY TECHS TEER TEGUS TENS TEPAL TERCES TEREFAH TESTER THAE THEATRE THEREAT THETE THETICAL THICKEN THING THOLE THRAE THRAVES THRONNER TINSEL TOGA TONES TRAITS TRAMS TREFAH TRENDIES TREPAN TRIENTES TROCAR TSAR TURACIN TWINER TWINTER UDONS ULSTER UMBELLAR UNGORD UNSOD UPPERS UPRISERS VAGINATE VARLET VEALERS VETO VIRED VISIONER VOLLEY WEEST WEETS WHEAL WHEREAT WITHE WOLFER WONK WONS WONT WORDS WORMROOT WRATE WREATHE YALD YEAS YRAPT YRENT'.split(' '));
 const WF_L={};Object.keys(WF).forEach(k=>WF_L[k]=WF[k].split(' ').filter(w=>w.length===+k));
 const wfSort=w=>w.split('').sort().join('');
 const WF_SET=new Set(Object.values(WF_L).flat());
@@ -1234,11 +1271,11 @@ async function gameAnagram(ctx){
     const pool=WF_L[L.len].filter(w=>!seen.has(w));const word=(pool.length?pool:WF_L[L.len])[rand((pool.length?pool:WF_L[L.len]).length)];seen.add(word);
     let letters;do{letters=shuffle(word.split(''))}while(letters.join('')===word);
     const used=[];const pt0=run.now();let hinted=false;
-    stage.innerHTML=`<div class="wf"><div class="wf-ans" id="wfa">${letters.map(()=>'<i></i>').join('')}</div><div class="wf-tiles">${letters.map((c,i)=>`<button class="wf-t" data-k="${i}">${c}</button>`).join('')}</div></div>`;
+    stage.innerHTML=`<div class="wf"><div class="wf-ans" id="wfa">${letters.map(()=>'<i></i>').join('')}</div><div class="wf-tiles n${letters.length}" style="${letters.length>6?'max-width:min(70vw,250px)':''}">${letters.map((c,i)=>`<button class="wf-t" data-k="${i}">${c}</button>`).join('')}</div></div>`;
     controls.innerHTML=`<div class="q" id="wq">Unscramble the word</div><div class="grid2"><button class="big" data-k="back">⌫<small>undo letter</small></button><button class="big" data-k="skip">⤼<small>show me</small></button></div>`;
     const wq=$('#wq'),ans=$('#wfa'),tiles=[...stage.querySelectorAll('.wf-t')];
     const paint=()=>{[...ans.children].forEach((e,i)=>{e.textContent=used[i]!==undefined?letters[used[i]]:'';e.className=''});tiles.forEach((t,i)=>t.classList.toggle('used',used.includes(i)))};
-    let res='skip';
+    let res='skip',got='';
     while(true){
       const left=40000-(run.now()-pt0);if(left<=0){res='time';break}
       if(!hinted&&run.now()-pt0>15000){hinted=true;wq.innerHTML=`Hint: it starts with <b>${word[0]}</b>`}
@@ -1248,12 +1285,12 @@ async function gameAnagram(ctx){
       if(r.k==='back'){used.pop();paint();continue}
       const i=+r.k;if(used.includes(i))continue;used.push(i);beep(560+used.length*40,.03,'sine',.02);paint();
       if(used.length===letters.length){const w=used.map(j=>letters[j]).join('');
-        if(w===word||(WF_SET.has(w)&&wfSort(w)===wfSort(word))){res='ok';break}
+        if(w===word||WF_SET.has(w)||WF_ALT.has(w)){res='ok';got=w;break}
         [...ans.children].forEach(e=>e.className='no');badFx();wq.textContent='Not a word I know. Try another order.';await run.wait(700);used.length=0;paint()}
     }
     n++;const tt=run.now()-pt0;
-    [...ans.children].forEach((e,i)=>{e.textContent=word[i];e.className=res==='ok'?'ok':'show'});tiles.forEach(t=>t.classList.add('used'));
-    if(res==='ok'){ok++;times.push(tt);pts+=L.len-3;goodFx();wq.textContent=`${(tt/1000).toFixed(1)} s`;wq.className='q okc';down=0;
+    [...ans.children].forEach((e,i)=>{e.textContent=(got||word)[i];e.className=res==='ok'?'ok':'show'});tiles.forEach(t=>t.classList.add('used'));
+    if(res==='ok'){ok++;times.push(tt);pts+=L.len-3;goodFx();wq.textContent=`${(tt/1000).toFixed(1)} s${got!==word?` · ${word} works too`:''}`;wq.className='q okc';down=0;
       if(tt<20000&&++up>=2){up=0;if(L.len<8){L.len++;ctx.toast(`Now ${L.len}-letter words`)}}}
     else{badFx();up=0;wq.textContent=res==='time'?'Time\'s up':'Here it is';wq.className='q noc';if(++down>=2&&L.len>4){L.len--;down=0;ctx.toast(`Back to ${L.len}-letter words`)}}
     ctx.setLevel();await run.wait(res==='ok'?900:1800);
@@ -1265,14 +1302,14 @@ async function gameAnagram(ctx){
 /* Dot Flash — approximate number sense */
 async function gameDots(ctx){
   const {stage,controls,run}=ctx;const L=S.levels.dots;
-  const t0=run.now(),DUR=80000;const log=[];let up=0;let finest=L.r;
+  const t0=run.now(),DUR=80000;const log=[];let up=0;let finest=Infinity,okPair=0;
   const YC='#FACC15',BC='#60A5FA';
   controls.innerHTML=`<div class="q" id="dq">Which color has more dots?</div><div class="grid2"><button class="big" data-k="Y" style="color:${YC}">●<small>yellow</small></button><button class="big" data-k="B" style="color:${BC}">●<small>blue</small></button></div>`;
   const dq=$('#dq');
   while(run.now()-t0<DUR){
     ctx.setProgress((run.now()-t0)/DUR);
     const W=Math.max(220,Math.min(stage.clientWidth-8,stage.clientHeight-8,360));
-    const small=8+rand(9),big=Math.max(small+1,Math.round(small*L.r));const yMore=Math.random()<.5;
+    const small=L.r<1.12?18+rand(7):L.r<1.25?12+rand(7):8+rand(9),big=Math.max(small+1,Math.round(small*L.r)),real=big/small;const yMore=Math.random()<.5;
     const ny=yMore?big:small,nb=yMore?small:big;
     const cong=Math.random()<.5;
     const rad=(cnt,isMore)=>{const base=W*.028;if(cong)return base;return isMore?base*Math.sqrt(small/big)*.95:base};
@@ -1287,13 +1324,13 @@ async function gameDots(ctx){
     if(!r){stage.firstElementChild.innerHTML='<div class="dt-mask">?</div>';await tap}
     const want=yMore?'Y':'B',good=r.k===want;log.push({ok:good,ratio:L.r,cong});
     controls.querySelector(`[data-k="${want}"]`).classList.add('ok');if(!good)controls.querySelector(`[data-k="${r.k}"]`).classList.add('no');
-    if(good){beep(760,.05,'sine',.03);vib(6);dq.textContent=`${ny} yellow · ${nb} blue`;dq.className='q okc';
-      if(++up>=2){up=0;finest=Math.min(finest,L.r);if(L.r>1.06){L.r=Math.max(1.05,+(1+(L.r-1)*.85).toFixed(3))}else if(L.ms>250){L.ms=Math.max(250,L.ms-100);ctx.toast('Shorter flash')}}}
+    if(good){beep(760,.05,'sine',.03);vib(6);dq.textContent=`${ny} yellow · ${nb} blue`;dq.className='q okc';okPair=up?Math.max(okPair,real):real;
+      if(++up>=2){up=0;finest=Math.min(finest,okPair);if(L.r>1.06){L.r=Math.max(1.05,+(1+(L.r-1)*.85).toFixed(3))}else if(L.ms>250){L.ms=Math.max(250,L.ms-100);ctx.toast('Shorter flash')}}}
     else{badFx();up=0;dq.textContent=`${ny} yellow · ${nb} blue`;dq.className='q noc';L.r=Math.min(2,+(1+(L.r-1)/.85).toFixed(3))}
     ctx.setLevel();await run.wait(good?600:1300);dq.textContent='Which color has more dots?';dq.className='q';
   }
   const ci=log.filter(x=>!x.cong),cc=log.filter(x=>x.cong);const ac=a=>a.length?a.filter(x=>x.ok).length/a.length:null;
-  const ratio=Math.min(finest,L.r);
+  const ratio=Number.isFinite(finest)?finest:Math.max(L.r,1.05);
   return {acc:ac(log)||0,score:Math.round(100*Math.log(2)/Math.log(ratio))||1,kv:[`${Math.round((ratio-1)*100)}%`,'smallest difference'],extra:{trials:log.length,r:L.r,finest:ratio,ms:L.ms,accCong:ac(cc),accIncong:ac(ci)},
     insight:`You could tell the groups apart when one had about <b>${Math.round((ratio-1)*100)}% more dots</b>. That's your number-sense acuity (adults are often around 12 to 20%). ${ac(ci)!=null&&ac(cc)!=null&&ac(cc)-ac(ci)>.15?'You did worse when the bigger group used smaller dots, so size is fooling you a little. Count by "how many", not "how much ink".':'Dot size didn\'t fool you much.'}`};
 }
@@ -1443,48 +1480,52 @@ function checkin(){
     $('#cg').onclick=()=>done(ck);$('#cs').onclick=()=>done(null);$('#cx').onclick=()=>done('cancel');
   });
 }
-async function runSession(kind,only){PLAYING++;try{return await runSession0(kind,only)}finally{PLAYING--}}
-async function runSession0(kind,only){
+async function runSession(kind,only,cont){PLAYING++;try{return await runSession0(kind,only,cont)}finally{PLAYING--;if(DB&&!lastPull&&!PLAYING)pull().catch(()=>setSync('offline'))}}
+/* today's daily or deep session that was stopped before its last game */
+function unfinished(){for(let i=S.sessions.length-1;i>=0;i--){const s=S.sessions[i];if(s.date!==todayKey())return null;if(s.kind!=='single'&&Array.isArray(s.plan)&&s.games.length<s.plan.length)return s;if(s.kind!=='single')return null}return null}
+async function runSession0(kind,only,cont){
   const back=kind==='single'?'games':'home';
-  const list=kind==='single'?[only]:kind==='deep'?deepList():dailyList();
+  const list=cont?cont.plan:kind==='single'?[only]:kind==='deep'?deepList():dailyList();
   const before=new Set(achievements().filter(a=>a.got).map(a=>a.id));
-  const ck=kind==='single'?null:await checkin();if(ck==='cancel')return nav(back);
-  const start=Date.now();const results=[];
-  for(let i=0;i<list.length;i++){
+  let act=0;const timed=async(p,cap)=>{const t=Date.now();const v=await p;act+=Math.min(cap,Date.now()-t);return v};
+  const ck=cont?cont.ck:kind==='single'?null:await timed(checkin(),60000);if(ck==='cancel')return nav(back);
+  let sess=cont||null;const first=cont?cont.games.length:0,dur0=cont?cont.dur:0;const start=Date.now();let n=0;
+  for(let i=first;i<list.length;i++){
     const g=GAMES[list[i]];
-    if(!await intro(g,i,list.length))break;
+    if(!await timed(intro(g,i,list.length),45000))break;
     const snap=JSON.stringify(S.levels[g.id]);const lv0=g.label();const p0=levelPct(g.id,true);
-    const run=new Run();const ctx=gameScreen(g,i,list.length,run);
+    const run=new Run();const ctx=gameScreen(g,i,list.length,run);const r0t=run.now();
     try{
       await countdown(ctx);
-      const s0=Object.assign({},S.levels[g.id]);
-      const res=await g.run(ctx);
+      const res=await g.run(ctx);act+=run.now()-r0t;
       res.g=g.id;res.lv0=lv0;res.lv1=g.label();
-      res._s0=prevScore(g.id,res.score);res._p0=p0;res._pb=bestScore(g.id);
-      results.push(res);commit([]);
-      await resultCard(g,res,lv0,i<list.length-1?GAMES[list[i+1]].name:null);
+      res._p0=p0;res._pb=bestScore(g.id);
+      /* saved after every game, so closing the app in the middle of a session loses nothing */
+      if(!sess){sess={id:uid(),date:todayKey(),ts:start,kind,dur:0,ck:ck||null,games:[]};if(kind!=='single')sess.plan=list;S.sessions.push(sess)}
+      sess.games.push({g:res.g,lv0:res.lv0,lv1:res.lv1,acc:Number.isFinite(res.acc)?+res.acc.toFixed(3):null,rt:res.rt||null,score:+(+res.score).toFixed(3),extra:res.extra});n++;
+      sess.dur=Math.round(dur0+act/1000);S.lvAt[g.id]=Date.now();
+      const id=sess.id;commit([sess.date.slice(0,7)]);
+      await timed(resultCard(g,res,lv0,i<list.length-1?GAMES[list[i+1]].name:null),60000);
+      sess=S.sessions.find(x=>x.id===id)||sess;
     }catch(e){
-      if(e&&e.message==='abort'){S.levels[g.id]=JSON.parse(snap);break}
-      console.error(e);S.levels[g.id]=JSON.parse(snap);break;
+      if(!(e&&e.message==='abort'))console.error(e);
+      S.levels[g.id]=JSON.parse(snap);break;
     }
   }
-  if(!results.length){saveLocal();return nav(back)}
-  const sess={id:uid(),date:todayKey(),ts:start,kind,dur:Math.round((Date.now()-start)/1000),ck:ck||null,
-    games:results.map(r=>({g:r.g,lv0:r.lv0,lv1:r.lv1,acc:Number.isFinite(r.acc)?+r.acc.toFixed(3):null,rt:r.rt||null,score:+(+r.score).toFixed(3),extra:r.extra}))};
-  S.sessions.push(sess);commit([sess.date.slice(0,7)]);
+  if(!n){saveLocal();return nav(back)}
+  sess.dur=Math.round(dur0+act/1000);commit([sess.date.slice(0,7)]);
   summary(sess,achievements().filter(a=>a.got&&!before.has(a.id)),back);
 }
-function prevScore(g,cur){const a=[];S.sessions.forEach(s=>s.games.forEach(r=>{if(r.g===g)a.push(r.score)}));return a.length?a[a.length-1]:cur}
 function summary(sess,fresh=[],back='home'){
   const st=calcStreak();
   app.innerHTML=`<div class="intro">
-    <div class="i-top"><span>${sess.kind==='deep'?'Deep session':sess.kind==='single'?'Game':'Daily session'} complete</span><span></span></div>
+    <div class="i-top"><span>${sess.kind==='deep'?'Deep session':sess.kind==='single'?'Game':'Daily session'} ${sess.plan&&sess.games.length<sess.plan.length?`· ${sess.games.length} of ${sess.plan.length} games`:'complete'}</span><span></span></div>
     <div class="i-badge" style="--gc:var(--ac)">✓</div>
     <h2>Nice work.</h2>
     <div class="mu">${Math.max(1,Math.round(sess.dur/60))} min · ${st} day streak · ${Math.round(weekMinutes())} of 60 min this week</div>
     <ul class="glist" style="margin-top:18px">${sess.games.map(r=>{const g=GAMES[r.g];return `<li style="--gc:${g.color}"><span class="dot"></span><div><div class="gl-n">${g.name}</div><div class="gl-t">${pct(r.acc)} accuracy</div></div><div class="gl-l">${r.lv0}<br><b style="color:var(--tx)">→ ${r.lv1}</b></div></li>`}).join('')}</ul>
     ${fresh.length?`<div class="newb"><b>New achievement${fresh.length>1?'s':''}</b>${badgesHTML(fresh).replace('class="badges"','class="badges" style="margin-top:10px"')}</div>`:''}
-    <div class="note" style="margin-top:14px">The games get harder as you improve, so a level that holds steady is still training you. Watch the long-term trend in Progress, and the benchmarks for anything beyond the games.</div>
+    <div class="note" style="margin-top:14px">${sess.plan&&sess.games.length<sess.plan.length?'You can finish the other games later today from the Today tab. ':''}The games get harder as you improve, so a level that holds steady is still training you. Watch the long-term trend in Progress, and the benchmarks for anything beyond the games.</div>
     <div style="margin-top:auto"></div>
     <button class="primary" id="hm">Done</button></div>`;
   $('#hm').onclick=()=>nav(back);if(fresh.length)setTimeout(confetti,300);
@@ -1517,12 +1558,18 @@ async function runBenchmark0(){
 }
 
 /* ---------- derived stats ---------- */
-function calcStreak(){
-  const days=new Set(S.sessions.map(s=>s.date));let d=todayKey(),n=0;
-  if(!days.has(d))d=addDays(d,-1);
-  while(days.has(d)){n++;d=addDays(d,-1)}
-  return n;
+/* streak = days trained, with up to 2 rest days in each Monday-to-Sunday week (the plan is 5 sessions a week, so a rest day doesn't break it) */
+const weekOf=k=>{const d=parseKey(k);return addDays(k,-((d.getDay()+6)%7))};
+function streaks(){
+  const days=new Set(S.sessions.map(s=>s.date));if(!days.size)return {now:0,best:0};
+  const td=todayKey();let d=[...days].sort()[0],n=0,best=0,wk='',rest=0;
+  for(let i=0;i<5000&&d<=td;i++,d=addDays(d,1)){
+    const w=weekOf(d);if(w!==wk){wk=w;rest=0}
+    if(days.has(d)){n++;best=Math.max(best,n)}else if(d!==td&&n){if(++rest>2)n=0}
+  }
+  return {now:n,best};
 }
+const calcStreak=()=>streaks().now;
 function mondayKey(){const d=new Date();const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd);return todayKey(d)}
 function weekMinutes(){const m=mondayKey();return S.sessions.filter(s=>s.date>=m).reduce((a,s)=>a+s.dur/60,0)}
 function benchDue(){if(!S.benchmarks.length)return 'baseline';const l=S.benchmarks[S.benchmarks.length-1];return daysBetween(l.date,todayKey())>=28?'due':null}
@@ -1588,8 +1635,7 @@ function radar(){
 }
 
 /* ---------- achievements (worked out from history, nothing extra is stored) ---------- */
-function longestStreak(){const ds=[...new Set(S.sessions.map(s=>s.date))].sort();let best=0,cur=0,prev=null;
-  ds.forEach(d=>{cur=prev&&daysBetween(prev,d)===1?cur+1:1;best=Math.max(best,cur);prev=d});return best}
+const longestStreak=()=>streaks().best;
 function peak(id,f){let b=null;S.sessions.forEach(s=>s.games.forEach(r=>{if(r.g===id){const v=f(r);if(v!=null&&(b==null||v>b))b=v}}));return b}
 const num=s=>{const m=String(s||'').match(/[\d.]+/);return m?+m[0]:null};
 function achievements(){
@@ -1659,15 +1705,28 @@ function renderGames(){
   app.onclick=e=>{const b=e.target.closest('[data-play]');if(b)runSession('single',b.dataset.play)};
 }
 
+/* ---------- Back button ---------- */
+let GUARD=!!(history.state&&history.state.g),SKIP=false,AWAY=false;
+function backGuard(on){AWAY=on;if(on){if(!GUARD&&!SKIP){GUARD=true;history.pushState({g:1},'')}}else if(GUARD){GUARD=false;SKIP=true;history.back()}}
+addEventListener('popstate',()=>{
+  if(SKIP){SKIP=false;if(AWAY){GUARD=true;history.pushState({g:1},'')}return}
+  GUARD=false;if(!AWAY)return;
+  const again=()=>{GUARD=true;history.pushState({g:1},'')};
+  if(document.querySelector('.overlay'))return again();
+  if($('#quit')){again();$('#quit').click();return}
+  const b=$('#iq')||$('#cx')||$('#hm');if(b){again();b.click();return}
+  if($('#nx'))return again();
+  nav('home')});
+
 /* ---------- tabs ---------- */
 let currentTab=null;
-function hideTabs(){currentTab=null;const t=$('.tabs');if(t)t.remove();app.onclick=null}
+function hideTabs(){backGuard(true);currentTab=null;const t=$('.tabs');if(t)t.remove();app.onclick=null}
 function tabsBar(active){
   let t=$('.tabs');if(!t){t=document.createElement('nav');t.className='tabs';document.body.appendChild(t)}
   t.innerHTML=`<div>${[['home','◉','Today'],['games','◇','Games'],['progress','↗','Progress'],['science','◈','Science'],['settings','⚙','Settings']].map(([k,i,l])=>`<button data-t="${k}" class="${k===active?'on':''}"><span>${i}</span>${l}</button>`).join('')}</div>`;
   t.onclick=e=>{const b=e.target.closest('[data-t]');if(b)nav(b.dataset.t)};
 }
-function nav(tab){currentTab=tab;app.onclick=null;renderTab(tab);window.scrollTo(0,0)}
+function nav(tab){backGuard(tab!=='home');currentTab=tab;app.onclick=null;renderTab(tab);window.scrollTo(0,0)}
 function renderTab(tab){({home:renderHome,games:renderGames,progress:renderProgress,science:renderScience,settings:renderSettings}[tab])();tabsBar(tab)}
 
 
@@ -1684,7 +1743,7 @@ function weekFocus(){const m=mondayKey();try{const o=JSON.parse(localStorage.get
 function focusCard(){const f=weekFocus();if(!f)return '';const g=GAMES[f],m=mondayKey();
   const n=S.sessions.filter(s=>s.date>=m&&s.games.some(r=>r.g===f)).length,goal=3;
   return `<div class="card focus" style="--gc:${g.color}"><div class="fc-h"><span class="dot"></span><div><div class="mu" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase">This week's focus</div><b>${g.name}</b></div><div class="fc-n">${Math.min(n,goal)}/${goal}</div></div>
-    <div class="mu" style="font-size:13px;margin:6px 0 10px">${DOMAIN[f]||g.trains} is your lowest area right now (level ${levelPct(f)}%). It shows up in your daily session every other day; a few extra rounds this week help most.</div>
+    <div class="mu" style="font-size:13px;margin:6px 0 10px">${DOMAIN[f]||g.trains} is your lowest area right now (level ${levelPct(f)}%). ${ROT.includes(f)?'It shows up in your daily session every other day':'It is already in every daily session'}; a few extra rounds this week help most.</div>
     <div class="fc-bar"><i style="width:${Math.round(Math.min(n,goal)/goal*100)}%"></i></div>
     <button class="small-btn" id="fc-go">Play ${g.name} · ~2 min</button></div>`}
 function last7Card(){const td=todayKey(),c=[0,1,2,3,4,5,6].map(i=>addDays(td,-i)),p=[7,8,9,10,11,12,13].map(i=>addDays(td,-i));
@@ -1699,22 +1758,22 @@ function last7Card(){const td=todayKey(),c=[0,1,2,3,4,5,6].map(i=>addDays(td,-i)
     <div class="l7-grid">${cell('Days trained',days(a),days(b))}${cell('Minutes',mins(a),mins(b),'min')}${cell('Games played',games(a),games(b))}${cell('Average accuracy',acc(a),acc(b),'%')}</div></div>`}
 
 function renderHome(){
-  const td=todayKey(),done=S.sessions.some(s=>s.date===td),list=dailyList(),bd=benchDue();
+  const td=todayKey(),un=unfinished(),done=!un&&S.sessions.some(s=>s.date===td&&s.kind!=='single'),list=un?un.plan:dailyList(),bd=benchDue();
   const h=new Date().getHours();const greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   app.innerHTML=`
     <header class="hd"><div><div class="date">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div><h1>${greet}</h1></div><div class="sync ${syncState}" id="sync">${syncHTML()}</div></header>
-    <div class="card hero">${weekRing(weekMinutes())}<div class="hero-s"><div><b>${calcStreak()}</b><span>day streak${calcStreak()&&calcStreak()>=longestStreak()?' · your best':''}</span></div><div><b>${S.sessions.length}</b><span>sessions</span></div><div><b>${achievements().filter(a=>a.got).length}<small style="font-size:14px;color:var(--mu)">/${achievements().length}</small></b><span>achievements</span></div></div></div>
+    <div class="card hero">${weekRing(weekMinutes())}<div class="hero-s"><div><b>${calcStreak()}</b><span>day streak${calcStreak()&&calcStreak()>=longestStreak()?' · your best':''}<br><small class="mu" style="font-size:11px">2 rest days a week are fine</small></span></div><div><b>${S.sessions.length}</b><span>session${S.sessions.length===1?'':'s'}</span></div><div><b>${achievements().filter(a=>a.got).length}<small style="font-size:14px;color:var(--mu)">/${achievements().length}</small></b><span>achievements</span></div></div></div>
     ${!S.sessions.length?`<div class="card callout"><b>Coming from the Claude version?</b><div class="mu" style="font-size:14px;margin:4px 0 12px">In Claude, open Edge, then Settings, Backup, and tap Download backup. Then here: Settings, Restore, and pick that file. Your levels and history come over.</div><button class="small-btn" id="toRestore">Restore my progress</button></div>`:''}
     ${bd==='baseline'?`<div class="card callout"><b>Start with a baseline</b><div class="mu" style="font-size:14px;margin:4px 0 12px">Two quick tasks (about 4 min) that you never train on. Retaking them every 4 weeks shows whether your gains carry beyond the games.</div><button class="small-btn" id="bm">Take baseline</button></div>`:''}
-    <div class="card"><h3>Today · about 8 min</h3>
-      <ul class="glist">${list.map((k,i)=>{const g=GAMES[k];return `<li style="--gc:${g.color}"><span class="dot"></span><div><div class="gl-n">${g.name}${i===3?` <span class="mu" style="font-size:11px;font-weight:500">· ${k===weekFocus()&&k!==rotating()?'this week\'s focus':'rotates daily'}</span>`:''}</div><div class="gl-t">${g.trains}</div></div><div class="gl-l">${g.label()}</div></li>`}).join('')}</ul>
-      <button class="primary" id="go">${done?'Play again':'Start session'}</button>${done?'<div class="done">✓ Done for today</div>':''}
+    <div class="card"><h3>${un?`Today · ${un.games.length} of ${un.plan.length} games done`:'Today · about 8 min'}</h3>
+      <ul class="glist">${list.map((k,i)=>{const g=GAMES[k];return `<li style="--gc:${g.color}"><span class="dot"></span><div><div class="gl-n">${g.name}${un&&i<un.games.length?' <span style="color:var(--ok)">✓</span>':''}${i===3&&!un?` <span class="mu" style="font-size:11px;font-weight:500">· ${k===weekFocus()&&k!==rotating()?'this week\'s focus':'rotates daily'}</span>`:''}</div><div class="gl-t">${g.trains}</div></div><div class="gl-l">${g.label()}</div></li>`}).join('')}</ul>
+      <button class="primary" id="go">${un?`Continue · ${un.plan.length-un.games.length} game${un.plan.length-un.games.length===1?'':'s'} left`:done?'Play again':'Start session'}</button>${un?'<button class="link" id="fresh" style="width:100%;margin-top:6px">Start a new session instead</button>':''}${done?'<div class="done">✓ Done for today</div>':''}
     </div>
     <button class="ghost" id="deep">Deep session · 8 games · ~18 min</button>
     ${focusCard()}${last7Card()}
     <div class="card">${phase()}</div>
     ${bd==='due'?`<div class="card callout"><b>Benchmark due</b><div class="mu" style="font-size:14px;margin:4px 0 12px">It's been 4 weeks. About 4 minutes. Best done rested, at your usual time of day.</div><button class="small-btn" id="bm">Take benchmark</button></div>`:''}`;
-  $('#go').onclick=()=>runSession('daily');$('#deep').onclick=()=>runSession('deep');
+  $('#go').onclick=()=>un?runSession(un.kind,null,un):runSession('daily');if($('#fresh'))$('#fresh').onclick=()=>runSession('daily');$('#deep').onclick=()=>runSession('deep');
   {const f=$('#fc-go');if(f)f.onclick=()=>runSession('single',weekFocus())}
   const bm=$('#bm');if(bm)bm.onclick=runBenchmark;
   {const tr=$('#toRestore');if(tr)tr.onclick=()=>{nav('settings');const b=$('#bkbox');if(b){b.hidden=false;b.scrollIntoView({block:'center'})}}}
@@ -1801,7 +1860,7 @@ function renderSettings(){
       <div class="row2"><button class="btn2" id="bkx">Download backup</button><button class="btn2" id="bki">Restore…</button></div>
       <div id="bkbox" hidden style="margin-top:10px"><input type="file" id="bkf" accept=".json,application/json,text/plain" style="margin-bottom:8px;color:var(--mu);max-width:100%"><textarea id="bkt" placeholder="…or paste backup text" aria-label="Backup text" style="width:100%;min-height:80px;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit"></textarea><button class="btn2" id="bkg" style="width:100%;margin-top:8px">Restore now</button></div>
       <div class="note" id="bkm" role="status" style="margin-top:8px"></div></div>
-    <div class="card"><div class="set"><div><div style="font-weight:600;color:var(--bad)">Reset all data</div><div class="note">Clears levels, sessions and benchmarks.</div></div><button class="small-btn" id="rs">Reset</button></div></div>
+    <div class="card"><div class="set"><div><div style="font-weight:600;color:var(--bad)">Reset all data</div><div class="note">Clears levels, sessions and benchmarks.</div></div><button class="small-btn" id="rs">Reset</button></div>${localStorage.getItem(LKEY+'.undo')?'<button class="btn2" id="un" style="width:100%;margin-top:10px">Undo the last reset</button>':''}</div>
     <div class="note" style="text-align:center;margin-top:16px">Tip: on Android, open this page in Chrome, tap ⋮, then "Add to Home screen". On iPhone, use Safari: Share, then "Add to Home Screen".</div>`;
   app.onclick=e=>{const t=e.target.closest('[data-tog]');if(t){const k=t.dataset.tog;S.settings[k]=!S.settings[k];t.classList.toggle('on',S.settings[k]);commit([])}};
   $('#rb').onclick=()=>overlay('Restart training block?','Starts a new 6-week block today. Levels and history are kept.','Cancel','Restart',()=>{S.blockStart=todayKey();commit([]);renderTab('settings')},false);
@@ -1810,8 +1869,12 @@ function renderSettings(){
   $('#bki').onclick=()=>{$('#bkbox').hidden=!$('#bkbox').hidden};
   $('#bkf').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('#bkt').value=rd.result;$('#bkm').textContent='File loaded. Tap Restore now.'};rd.readAsText(f)};
   $('#bkg').onclick=()=>importJSON($('#bkt').value.trim(),$('#bkm'));
-  $('#rs').onclick=()=>overlay('Reset everything?','This deletes all levels, sessions and benchmarks, here and in sync. It can\'t be undone.','Cancel','Delete all',async()=>{
-    const months=[...new Set(S.sessions.map(s=>s.date.slice(0,7)))];S=DEFAULT();S.updatedAt=Date.now();saveLocal();
+  if($('#un'))$('#un').onclick=()=>{try{const o=normalize(JSON.parse(localStorage.getItem(LKEY+'.undo')));localStorage.removeItem(LKEY+'.undo');
+      const now=S.sessions.filter(x=>!o.sessions.some(y=>y.id===x.id)),nb=S.benchmarks.filter(x=>!o.benchmarks.some(y=>y.id===x.id));
+      o.sessions=o.sessions.concat(now).sort((a,b)=>a.ts-b.ts);o.benchmarks=o.benchmarks.concat(nb).sort((a,b)=>a.ts-b.ts);o.resetAt=0;S=o;commit([...new Set(S.sessions.map(x=>x.date.slice(0,7)))]);renderTab('settings')}catch(e){}};
+  $('#rs').onclick=()=>overlay('Reset everything?','This deletes all levels, sessions and benchmarks, here and in sync. You can undo it once, on this device, from Settings.','Cancel','Delete all',async()=>{
+    const months=[...new Set(S.sessions.map(s=>s.date.slice(0,7)))];try{localStorage.setItem(LKEY+'.undo',JSON.stringify(S))}catch(e){}
+    S=DEFAULT();S.updatedAt=S.resetAt=Date.now();saveLocal();
     if(DB){try{for(const m of months)await DB.doc('data/users/'+UID+'/m-'+m).delete()}catch(e){}pushNow([],true)}
     renderTab('settings')});
 }
@@ -1832,9 +1895,10 @@ function importJSON(text,m){
   let o;try{o=JSON.parse(text)}catch(e){m.textContent='That doesn\'t look like a backup file.';return}
   const st=o&&o.state?o.state:o;if(!st||!Array.isArray(st.sessions)||!st.levels){m.textContent='That isn\'t an Edge backup.';return}
   const wasEmpty=!S.sessions.length;
-  const ids=new Set(S.sessions.map(s=>s.id));const add=st.sessions.filter(s=>s&&s.id&&s.date&&!ids.has(s.id));S.sessions.push(...add);S.sessions.sort((a,b)=>a.ts-b.ts);
+  const ids=new Set(S.sessions.map(s=>s.id));const add=st.sessions.filter(s=>s&&s.id&&s.date&&Array.isArray(s.games)&&!ids.has(s.id));S.sessions.push(...add);S.sessions.sort((a,b)=>a.ts-b.ts);
   const bids=new Set(S.benchmarks.map(b=>b.id));(st.benchmarks||[]).forEach(b=>{if(b&&b.id&&!bids.has(b.id))S.benchmarks.push(b)});S.benchmarks.sort((a,b)=>a.ts-b.ts);
-  if(wasEmpty||(st.updatedAt||0)>(S.updatedAt||0)){const n=normalize(st);S.levels=n.levels;S.blockStart=n.blockStart}
+  if(wasEmpty||(st.updatedAt||0)>(S.updatedAt||0)){const n=normalize(st);S.levels=n.levels;S.lvAt=n.lvAt;S.blockStart=n.blockStart}
+  if(add.some(s=>s.ts<(S.resetAt||0)))S.resetAt=0;
   commit([...new Set(add.map(s=>s.date.slice(0,7)))]);
   m.textContent=`Restored ${add.length} session${add.length===1?'':'s'}. Everything you already had was kept.`;
 }

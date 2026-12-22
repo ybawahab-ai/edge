@@ -51,5 +51,22 @@ rep("""nav('home');
 initSync();""","""nav('home');
 initStore();
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));""")
+# the phone's Back button (web only): one history entry is kept while you are away from the Today tab
+rep("function hideTabs(){currentTab=null;","function hideTabs(){backGuard(true);currentTab=null;")
+rep("function nav(tab){currentTab=tab;","function nav(tab){backGuard(tab!=='home');currentTab=tab;")
+rep("/* ---------- tabs ---------- */",r"""/* ---------- Back button ---------- */
+let GUARD=!!(history.state&&history.state.g),SKIP=false,AWAY=false;
+function backGuard(on){AWAY=on;if(on){if(!GUARD&&!SKIP){GUARD=true;history.pushState({g:1},'')}}else if(GUARD){GUARD=false;SKIP=true;history.back()}}
+addEventListener('popstate',()=>{
+  if(SKIP){SKIP=false;if(AWAY){GUARD=true;history.pushState({g:1},'')}return}
+  GUARD=false;if(!AWAY)return;
+  const again=()=>{GUARD=true;history.pushState({g:1},'')};
+  if(document.querySelector('.overlay'))return again();
+  if($('#quit')){again();$('#quit').click();return}
+  const b=$('#iq')||$('#cx')||$('#hm');if(b){again();b.click();return}
+  if($('#nx'))return again();
+  nav('home')});
+
+/* ---------- tabs ---------- */""")
 assert 'claude.use' in src  # initSync still defined but never called
 open(sys.argv[2],'w',encoding='utf-8').write(src);print('ok')

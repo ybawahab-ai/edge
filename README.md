@@ -11,3 +11,8 @@ This is the web version of the Edge app that also lives as a Claude artifact. It
 
 ## How it's built
 `index.html` is generated from the artifact's HTML (`tools/artifact.html`) by `tools/build.sh`, which runs `tools/build_web.py` (swaps Claude-only parts for web ones: IndexedDB copy, file downloads, service worker, self-hosted fonts) and stamps a version into `index.html` and `sw.js`. `tools/patch.py`, `new.js` and `new.css` added the four December 2026 games to the artifact.
+
+## Notes for changes (Dec 22, 2026)
+- Edit `tools/artifact.html`, update the Claude artifact with it, then run `tools/build.sh`, so both versions stay in step.
+- A session is saved after every game (`plan` = its game list); an unfinished one from today can be continued. `lvAt[game]` = when that level last changed; the sync merge takes each level from the device that played it last. `resetAt` makes a reset stick on other devices.
+- Streak: up to 2 rest days per Monday-to-Sunday week.
